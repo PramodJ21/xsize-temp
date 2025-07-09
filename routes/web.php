@@ -28,5 +28,6 @@ Route::group(['middleware' => 'auth:admin'], function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
 

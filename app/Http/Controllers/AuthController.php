@@ -7,6 +7,7 @@ use Illuminate\support\Facades\Validator;
 use Illuminate\support\Facades\Auth;
 use App\Models\Admin;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 
 class AuthController extends Controller
 {
@@ -81,5 +82,16 @@ class AuthController extends Controller
                 ->withErrors($validator)
                 ->withInput($request->only('email'));
         }
+    }
+
+
+    public function logout(Request $request)
+    {
+        $sessionId = $request->session()->getId();
+        Auth::guard('admin')->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        DB::table('sessions')->where('id', $sessionId)->delete();
+        return redirect()->route('login')->with('success', 'Logged out successfully.');
     }
 }
