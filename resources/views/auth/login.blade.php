@@ -1,4 +1,4 @@
-@extends('admin.layouts.guest')
+@extends('layouts.guest')
 @section('content')
     <div class="row justify-content-center w-100">
         <div class="col-md-8 col-lg-6 col-xxl-4">
@@ -9,7 +9,7 @@
                     </a>
                     <p class="text-center">Admin Login</p>
                     @include('components.massage')
-                    <form method="POST" action="{{ route('admin.authenticate') }}">
+                    <form method="POST" action="{{ route('authenticate') }}">
                         @csrf
                         <div class="mb-3">
                             <label for="email" class="form-label">Email address</label>
@@ -28,14 +28,14 @@
                             @enderror
                         </div>
                         <!-- <div class="d-flex justify-content-between mb-4">
-                                                                <div class="form-check">
-                                                                    <input class="form-check-input" type="checkbox" name="remember" id="remember">
-                                                                    <label class="form-check-label" for="remember">
-                                                                        Remember me
-                                                                    </label>
-                                                                </div>
-                                                                <a href="#" class="text-primary fw-bold">Forgot Password?</a>
-                                                            </div> -->
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" type="checkbox" name="remember" id="remember">
+                                                                        <label class="form-check-label" for="remember">
+                                                                            Remember me
+                                                                        </label>
+                                                                    </div>
+                                                                    <a href="#" class="text-primary fw-bold">Forgot Password?</a>
+                                                                </div> -->
                         <button type="submit" class="btn btn-primary w-100 py-2 mb-4">Sign In</button>
                     </form>
                 </div>

@@ -18,5 +18,25 @@ class DatabaseSeeder extends Seeder
         //     'name' => 'Test User',
         //     'email' => 'test@example.com',
         // ]);
+        // User::create([
+        //     'name' => 'Super Admin',
+        //     'email' => 'super@admin.com',
+        //     'password' => Hash::make('password'),
+        //     'role' => 'superAdmin'
+        // ]);
+
+        // User::create([
+        //     'name' => 'Admin',
+        //     'email' => 'admin@example.com',
+        //     'password' => Hash::make('password'),
+        //     'role' => 'admin'
+        // ]);
+
+        // User::create([
+        //     'name' => 'User',
+        //     'email' => 'user@example.com',
+        //     'password' => Hash::make('password'),
+        //     'role' => 'user'
+        // ]);
     }
 }

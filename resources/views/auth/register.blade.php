@@ -1,4 +1,4 @@
-@extends('admin.layouts.guest')
+@extends('layouts.guest')
 @section('content')
     <div class="row justify-content-center w-100">
         <div class="col-md-8 col-lg-6 col-xxl-3">
@@ -14,7 +14,7 @@
                             {{ $errors->first() }}
                         </div>
                     @endif
-                    <form method="POST" action="{{ route('admin.registration') }}">
+                    <form method="POST" action="{{ route('registration') }}">
                         @csrf
                         <div class="mb-3">
                             <label for="userName" class="form-label">Name</label>
