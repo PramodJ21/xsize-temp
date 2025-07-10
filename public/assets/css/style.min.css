@@ -41427,7 +41427,7 @@ fieldset:disabled .btn {
     #main-wrapper[data-layout=horizontal][data-sidebar-position=fixed] .body-wrapper>.container-sm,
     #main-wrapper[data-layout=horizontal][data-sidebar-position=fixed] .body-wrapper>.container-xl,
     #main-wrapper[data-layout=horizontal][data-sidebar-position=fixed] .body-wrapper>.container-xxl {
-        padding-top: 200px !important
+        padding-top: 150px !important
     }
 
     #main-wrapper[data-layout=horizontal] .left-sidebar {

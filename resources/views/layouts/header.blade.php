@@ -8,19 +8,22 @@
             </li>
             <li class="nav-item d-none d-xl-block">
                 <a href="index.html" class="text-nowrap nav-link">
-                    <img src="{{ asset('assets/images/logos/dark-logo.svg') }}" class="dark-logo" width="180" alt="" />
+                    <!-- <img src="{{ asset('assets/images/logos/dark-logo.svg') }}" class="dark-logo" width="180" alt="" />
                     <img src="{{ asset('assets/images/logos/light-logo.svg') }}" class="light-logo" width="180"
-                        alt="" />
+                        alt="" /> -->
+                    <h3 class="text-dark fw-bolder " style="text-shadow: 0px 2px 1px lightgrey;">
+                        x-size
+                    </h3>
                 </a>
             </li>
-            <li class="nav-item d-none d-xl-block">
+            <!-- <li class="nav-item d-none d-xl-block">
                 <a class="nav-link nav-icon-hover" href="javascript:void(0)" data-bs-toggle="modal"
                     data-bs-target="#exampleModal">
                     <i class="ti ti-search"></i>
                 </a>
-            </li>
+            </li> -->
         </ul>
-        <ul class="navbar-nav quick-links d-none d-xl-flex">
+        <!-- <ul class="navbar-nav quick-links d-none d-xl-flex">
             <li class="nav-item dropdown hover-dd d-none d-xl-block">
                 <a class="nav-link" href="javascript:void(0)" data-bs-toggle="dropdown">Apps<span class="mt-1"><i
                             class="ti ti-chevron-down"></i></span></a>
@@ -215,7 +218,10 @@
             <li class="nav-item dropdown-hover d-none d-xl-block">
                 <a class="nav-link" href="app-email.html">Email</a>
             </li>
-        </ul>
+        </ul> -->
+        <div class="d-flex w-100 justify-content-center">
+            <h4>Hotel Name (0001)</h4>
+        </div>
         <div class="d-block d-xl-none">
             <a href="index.html" class="text-nowrap nav-link">
                 <img src="{{ asset('assets/images/logos/dark-logo.svg') }}" width="180" alt="" />
@@ -228,6 +234,7 @@
             </span>
         </button>
         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            Welome, {{ Auth::guard()->user()->name}}
             <div class="d-flex align-items-center justify-content-between px-0 px-xl-8">
                 <a href="javascript:void(0)"
                     class="nav-link round-40 p-1 ps-0 d-flex d-xl-none align-items-center justify-content-center"
@@ -236,57 +243,7 @@
                     <i class="ti ti-align-justified fs-7"></i>
                 </a>
                 <ul class="navbar-nav flex-row ms-auto align-items-center justify-content-center">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link nav-icon-hover" href="javascript:void(0)" id="drop2"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="{{ asset('assets/images/svgs/icon-flag-en.svg') }}" alt=""
-                                class="rounded-circle object-fit-cover round-20">
-                        </a>
-                        <div class="dropdown-menu dropdown-menu-end dropdown-menu-animate-up" aria-labelledby="drop2">
-                            <div class="message-body" data-simplebar>
-                                <a href="javascript:void(0)"
-                                    class="d-flex align-items-center gap-2 py-3 px-4 dropdown-item">
-                                    <div class="position-relative">
-                                        <img src="{{ asset('assets/images/svgs/icon-flag-en.svg') }}" alt=""
-                                            class="rounded-circle object-fit-cover round-20">
-                                    </div>
-                                    <p class="mb-0 fs-3">English (UK)</p>
-                                </a>
-                                <a href="javascript:void(0)"
-                                    class="d-flex align-items-center gap-2 py-3 px-4 dropdown-item">
-                                    <div class="position-relative">
-                                        <img src="{{ asset('assets/images/svgs/icon-flag-cn.svg') }}" alt=""
-                                            class="rounded-circle object-fit-cover round-20">
-                                    </div>
-                                    <p class="mb-0 fs-3">中国人 (Chinese)</p>
-                                </a>
-                                <a href="javascript:void(0)"
-                                    class="d-flex align-items-center gap-2 py-3 px-4 dropdown-item">
-                                    <div class="position-relative">
-                                        <img src="{{ asset('assets/images/svgs/icon-flag-fr.svg') }}" alt=""
-                                            class="rounded-circle object-fit-cover round-20">
-                                    </div>
-                                    <p class="mb-0 fs-3">français (French)</p>
-                                </a>
-                                <a href="javascript:void(0)"
-                                    class="d-flex align-items-center gap-2 py-3 px-4 dropdown-item">
-                                    <div class="position-relative">
-                                        <img src="{{ asset('assets/images/svgs/icon-flag-sa.svg') }}" alt=""
-                                            class="rounded-circle object-fit-cover round-20">
-                                    </div>
-                                    <p class="mb-0 fs-3">عربي (Arabic)</p>
-                                </a>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link notify-badge nav-icon-hover" href="javascript:void(0)"
-                            data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
-                            <i class="ti ti-basket"></i>
-                            <span class="badge rounded-pill bg-danger fs-2">2</span>
-                        </a>
-                    </li>
-                    <li class="nav-item dropdown">
+                    <!-- <li class="nav-item dropdown">
                         <a class="nav-link nav-icon-hover" href="javascript:void(0)" id="drop2"
                             data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="ti ti-bell-ringing"></i>
@@ -364,7 +321,7 @@
                                 <button class="btn btn-outline-primary w-100"> See All Notifications </button>
                             </div>
                         </div>
-                    </li>
+                    </li> -->
                     <li class="nav-item dropdown">
                         <a class="nav-link pe-0" href="javascript:void(0)" id="drop1" data-bs-toggle="dropdown"
                             aria-expanded="false">
@@ -385,15 +342,12 @@
                                     <img src="{{ asset('assets/images/profile/user-1.jpg') }}" class="rounded-circle"
                                         width="80" height="80" alt="" />
                                     <div class="ms-3">
-                                        <h5 class="mb-1 fs-3">Mathew Anderson</h5>
-                                        <span class="mb-1 d-block text-dark">Designer</span>
-                                        <p class="mb-0 d-flex text-dark align-items-center gap-2">
-                                            <i class="ti ti-mail fs-4"></i> info@modernize.com
-                                        </p>
+                                        <h5 class="mb-1 fs-3">{{ Auth::guard()->user()->name }}</h5>
+                                        <span class="mb-1 d-block text-dark">{{ Auth::guard()->user()->role }}</span>
                                     </div>
                                 </div>
                                 <div class="message-body">
-                                    <a href="./page-user-profile.html" class="py-8 px-7 mt-8 d-flex align-items-center">
+                                    <a href="{{ route('profile') }}" class="py-8 px-7 mt-8 d-flex align-items-center">
                                         <span
                                             class="d-flex align-items-center justify-content-center bg-light rounded-1 p-6">
                                             <img src="{{ asset('assets/images/svgs/icon-account.svg') }}" alt=""
@@ -428,28 +382,12 @@
                                     </a>
                                 </div>
                                 <div class="d-grid py-4 px-7 pt-8">
-                                    <div
-                                        class="upgrade-plan bg-light-primary position-relative overflow-hidden rounded-4 p-4 mb-9">
-                                        <div class="row">
-                                            <div class="col-6">
-                                                <h5 class="fs-4 mb-3 w-50 fw-semibold text-dark">Unlimited
-                                                    Access</h5>
-                                                <button class="btn btn-primary text-white">Upgrade</button>
-                                            </div>
-                                            <div class="col-6">
-                                                <div class="m-n4">
-                                                    <img src="{{ asset('assets/images/backgrounds/unlimited-bg.png') }}"
-                                                        alt="" class="w-100">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
                                     <!-- <a href="{{ route('logout') }}" class="btn btn-outline-primary">Log
                                         Out</a> -->
                                     <form id="logout-form" action="{{ route('logout') }}" method="POST"
                                         style="display: inline;">
                                         @csrf
-                                        <button type="submit" class="btn btn-outline-primary">Log Out</button>
+                                        <button type="submit" class="btn btn-outline-primary w-100">Log Out</button>
                                     </form>
                                 </div>
                             </div>

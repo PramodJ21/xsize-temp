@@ -14,6 +14,8 @@
     <link rel="shortcut icon" type="image/png" href="{{ asset('assets/images/logos/favicon.ico')}} " />
     <link rel="stylesheet" href="{{ asset('assets/libs/owl.carousel/dist/assets/owl.carousel.min.css')}} ">
     <link id="themeColors" rel="stylesheet" href="{{ asset('assets/css/style.min.css')}} " />
+    @yield('customCss')
+
 </head>
 
 <body>
@@ -27,12 +29,15 @@
         @include('layouts.header')
         <!--  Header End -->
         <!-- Sidebar Start -->
-        @include('layouts.sidebar')
+        @if (
+                Auth::guard('admin')->check() &&
+                (Auth::guard('admin')->user()->role === 'admin' || Auth::guard('admin')->user()->role === 'superAdmin')
+            )
+            @include('layouts.sidebar')
+        @endif
         <!--  Sidebar End -->
         <div class="body-wrapper">
-            <div class="container-fluid">
                 @yield('content')
-            </div>
         </div>
     </div>
     <div class="offcanvas offcanvas-start" data-bs-scroll="true" tabindex="-1" id="mobilenavbar"
@@ -227,7 +232,7 @@
     <!-- current page js files -->
     <script src="{{ asset('assets/libs/owl.carousel/dist/owl.carousel.min.js') }}"></script>
     <script src="{{ asset('assets/libs/apexcharts/dist/apexcharts.min.js') }}"></script>
-    <script src="{{ asset('assets/js/dashboard.js') }}"></script>
+    @yield('customJs')
 </body>
 
 </html>
