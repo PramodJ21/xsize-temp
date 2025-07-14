@@ -23,7 +23,7 @@ use App\Http\Controllers\mgmt\MgmtUserController;
 //     return view('welcome');
 // });
 
-Route::get('/', [AuthController::class, 'userIndex'])->name('userLogin');
+Route::get('/', [AuthController::class, 'index'])->name('login');
 Route::get('/login', [AuthController::class, 'index'])->name('login');
 Route::get('/register', [AuthController::class, 'register'])->name('register');
 Route::post('/authenticate', [AuthController::class, 'authenticate'])->name('authenticate');
