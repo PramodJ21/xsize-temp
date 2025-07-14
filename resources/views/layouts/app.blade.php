@@ -31,13 +31,13 @@
         <!-- Sidebar Start -->
         @if (
                 Auth::guard('admin')->check() &&
-                (Auth::guard('admin')->user()->role === 'admin' || Auth::guard('admin')->user()->role === 'superAdmin')
+                (Auth::guard('admin')->user()->role === 'superAdmin')
             )
             @include('layouts.sidebar')
         @endif
         <!--  Sidebar End -->
         <div class="body-wrapper">
-                @yield('content')
+            @yield('content')
         </div>
     </div>
     <div class="offcanvas offcanvas-start" data-bs-scroll="true" tabindex="-1" id="mobilenavbar"

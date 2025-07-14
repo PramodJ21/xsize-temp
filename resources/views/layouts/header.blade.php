@@ -7,7 +7,7 @@
                 </a>
             </li>
             <li class="nav-item d-none d-xl-block">
-                <a href="index.html" class="text-nowrap nav-link">
+                <a href="{{ route('dashboard') }}" class="text-nowrap nav-link">
                     <!-- <img src="{{ asset('assets/images/logos/dark-logo.svg') }}" class="dark-logo" width="180" alt="" />
                     <img src="{{ asset('assets/images/logos/light-logo.svg') }}" class="light-logo" width="180"
                         alt="" /> -->
@@ -234,7 +234,7 @@
             </span>
         </button>
         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-            Welome, {{ Auth::guard()->user()->name}}
+            <h6 class="mb-0 text-nowrap"> Welcome, {{ Auth::guard()->user()->name}}</h6>
             <div class="d-flex align-items-center justify-content-between px-0 px-xl-8">
                 <a href="javascript:void(0)"
                     class="nav-link round-40 p-1 ps-0 d-flex d-xl-none align-items-center justify-content-center"

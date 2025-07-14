@@ -7,6 +7,10 @@
                 <h2 class="fw-semibold text-dark">Profile</h2>
             </div>
         </div>
+        @if (session('success'))
+            <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
+
         <div class="row px-5">
             <div class="col-md-6 col-lg-12">
                 <div class="card shadow-sm">
@@ -89,9 +93,6 @@
                     <div class="card-body">
                         <h4>Active Sessions</h4>
 
-                        @if (session('success'))
-                            <div class="alert alert-success">{{ session('success') }}</div>
-                        @endif
 
                         <ul class="list-group">
                             @foreach ($sessions as $session)

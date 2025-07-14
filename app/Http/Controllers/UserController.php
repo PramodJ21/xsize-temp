@@ -27,6 +27,6 @@ class UserController extends Controller
             ->where('user_id', Auth::guard('admin')->id())
             ->delete();
 
-        return redirect()->route('userProfile')->with('success', 'Session logged out successfully.');
+        return redirect()->route('profile')->with('success', 'Session logged out successfully.');
     }
 }

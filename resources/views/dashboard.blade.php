@@ -10,67 +10,13 @@
 @section('content')
     <div class="container-fluid px-5 " style="max-width: fit-content">
         <div class="row">
-            <!-- Employee Salary -->
-            <div class="col-lg-3 ">
-                <div class="card w-100">
-                    <div class="card-header d-flex justify-content-center">
-                        <h4 class="mb-0">Ganaral</h4>
-                    </div>
-                    <div class="card-body">
-                        <ul>
-                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
-                                <a href="javascript:void(0)" class="">
-                                    <div class="w-75 d-inline-block v-middle">
-                                        <h6 class="mb-1 fw-semibold">Roman Joined the Team!</h6>
-                                    </div>
-                                </a>
-                            </li>
-                            <hr class="m-1">
-                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
-                                <a href="javascript:void(0)" class="">
-                                    <div class="w-75 d-inline-block v-middle">
-                                        <h6 class="mb-1 fw-semibold">New message</h6>
-                                    </div>
-                                </a>
-                            </li>
-                            <hr class="m-1">
-                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
-                                <a href="javascript:void(0)" class="">
-                                    <div class="w-75 d-inline-block v-middle">
-                                        <h6 class="mb-1 fw-semibold">Bianca sent payment</h6>
-                                    </div>
-                                </a>
-                            </li>
-                            <hr class="m-1">
-                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
-                                <a href="javascript:void(0)" class="">
-                                    <div class="w-75 d-inline-block v-middle">
-                                        <h6 class="mb-1 fw-semibold">Jolly completed tasks</h6>
-                                    </div>
-                                </a>
-                            </li>
-                            <hr class="m-1">
-                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
-                                <a href="javascript:void(0)" class="">
-                                    <div class="w-75 d-inline-block v-middle">
-                                        <h6 class="mb-1 fw-semibold">John received payment</h6>
-                                    </div>
-                                </a>
-                            </li>
-                            <hr class="m-1">
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <!-- Project -->
-            <div class="col-lg-3">
 
+            <div class="col-lg-12">
                 <div class="row">
-                    <!-- Customers -->
-                    <div class="col-sm-6">
+                    <div class="col-lg-2 col-sm-4 ">
                         <div class="card">
                             <div class="card-body pb-0 mb-xxl-4 pb-1">
-                                <p class="mb-1 fs-3">Customers</p>
+                                <p class="mb-1 fs-3">Admins</p>
                                 <h4 class="fw-semibold fs-7">36,358</h4>
                                 <div class="d-flex align-items-center mb-3">
                                     <span
@@ -84,7 +30,7 @@
                         </div>
                     </div>
                     <!-- Projects -->
-                    <div class="col-sm-6">
+                    <div class="col-lg-2 col-sm-4 ">
                         <div class="card">
                             <div class="card-body">
                                 <p class="mb-1 fs-3">Projects</p>
@@ -101,57 +47,324 @@
                         </div>
                     </div>
                 </div>
-                <!-- Comming Soon -->
-                <div class="card">
+            </div>
+            <!-- Ganaral -->
+            <div class="col-lg-3 ">
+                <div class="card w-100">
+                    <div class="card-header d-flex justify-content-center">
+                        <h4 class="mb-0">Ganaral</h4>
+                    </div>
                     <div class="card-body">
-                        <div class="d-flex align-items-center mb-7 pb-2">
-                            <div class="me-3 pe-1">
-                                <img src="{{ asset('assets/images/profile/user-1.jpg') }}" class="shadow-warning rounded-2"
-                                    alt="" width="72" height="72" />
-                            </div>
-                            <div>
-                                <h5 class="fw-semibold fs-5 mb-2"> Super awesome, Vue coming soon! </h5>
-                                <p class="fs-3 mb-0">22 March, 2023</p>
-                            </div>
-                        </div>
-                        <div class="d-flex justify-content-between">
-                            <ul class="hstack mb-0">
-                                <li class="ms-n8">
-                                    <a href="javascript:void(0)" class="me-1">
-                                        <img src="{{ asset('assets/images/profile/user-2.jpg') }}"
-                                            class="rounded-circle border border-2 border-white" width="44" height="44"
-                                            alt="" />
-                                    </a>
-                                </li>
-                                <li class="ms-n8">
-                                    <a href="javascript:void(0)" class="me-1">
-                                        <img src="{{ asset('assets/images/profile/user-3.jpg') }}"
-                                            class="rounded-circle border border-2 border-white" width="44" height="44"
-                                            alt="" />
-                                    </a>
-                                </li>
-                                <li class="ms-n8">
-                                    <a href="javascript:void(0)" class="me-1">
-                                        <img src="{{ asset('assets/images/profile/user-4.jpg') }}"
-                                            class="rounded-circle border border-2 border-white" width="44" height="44"
-                                            alt="" />
-                                    </a>
-                                </li>
-                                <li class="ms-n8">
-                                    <a href="javascript:void(0)" class="me-1">
-                                        <img src="{{ asset('assets/images/profile/user-5.jpg') }}"
-                                            class="rounded-circle border border-2 border-white" width="44" height="44"
-                                            alt="" />
-                                    </a>
-                                </li>
-                            </ul>
-                            <a href="#" class="bg-light rounded py-1 px-8 d-flex align-items-center ">
-                                <i class="ti ti-message-2 fs-6 text-primary"></i>
-                            </a>
-                        </div>
+                        <ul>
+                            <!-- <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                                <a href="javascript:void(0)" class="">
+                                                    <div class="w-75 d-inline-block v-middle">
+                                                        <h6 class="mb-1 fw-semibold">Daily Submit</h6>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <hr class="m-1"> -->
+                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                <a href="javascript:void(0)" class="">
+                                    <div class="w-75 d-inline-block v-middle">
+                                        <h6 class="mb-1 fw-semibold">Purchase</h6>
+                                    </div>
+                                </a>
+                            </li>
+                            <hr class="m-1">
+                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                <a href="javascript:void(0)" class="">
+                                    <div class="w-75 d-inline-block v-middle">
+                                        <h6 class="mb-1 fw-semibold">Sale</h6>
+                                    </div>
+                                </a>
+                            </li>
+                            <hr class="m-1">
+                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                <a href="javascript:void(0)" class="">
+                                    <div class="w-75 d-inline-block v-middle">
+                                        <h6 class="mb-1 fw-semibold">Bill</h6>
+                                    </div>
+                                </a>
+                            </li>
+                            <hr class="m-1">
+                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                <a href="javascript:void(0)" class="">
+                                    <div class="w-75 d-inline-block v-middle">
+                                        <h6 class="mb-1 fw-semibold">Bulk TP Uploads</h6>
+                                    </div>
+                                </a>
+                            </li>
+                            <hr class="m-1">
+                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                <a href="javascript:void(0)" class="">
+                                    <div class="w-75 d-inline-block v-middle">
+                                        <h6 class="mb-1 fw-semibold">Bulk Sale Uploads</h6>
+                                    </div>
+                                </a>
+                            </li>
+                            <hr class="m-1">
+                        </ul>
                     </div>
                 </div>
             </div>
+            <!-- Report -->
+            <div class="col-lg-6 ">
+                <div class="card w-100">
+                    <div class="card-header d-flex justify-content-center">
+                        <h4 class="mb-0">Reports</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <ul>
+                                    <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                        <a href="javascript:void(0)" class="">
+                                            <div class="w-75 d-inline-block v-middle">
+                                                <h6 class="mb-1 fw-semibold">FLR - 3A</h6>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <hr class="m-1">
+                                    <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                        <a href="javascript:void(0)" class="">
+                                            <div class="w-75 d-inline-block v-middle">
+                                                <h6 class="mb-1 fw-semibold">FLR - 3 (Chatai)</h6>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <hr class="m-1">
+                                    <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                        <a href="javascript:void(0)" class="">
+                                            <div class="w-75 d-inline-block v-middle">
+                                                <h6 class="mb-1 fw-semibold">FLR - 4</h6>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <hr class="m-1">
+                                    <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                        <a href="javascript:void(0)" class="">
+                                            <div class="w-75 d-inline-block v-middle">
+                                                <h6 class="mb-1 fw-semibold">FLR - 5</h6>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <hr class="m-1">
+                                    <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                        <a href="javascript:void(0)" class="">
+                                            <div class="w-75 d-inline-block v-middle">
+                                                <h6 class="mb-1 fw-semibold">FLR - 6</h6>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <hr class="m-1">
+                                    <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                        <a href="javascript:void(0)" class="">
+                                            <div class="w-75 d-inline-block v-middle">
+                                                <h6 class="mb-1 fw-semibold">TP Analysis</h6>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <hr class="m-1">
+
+                                    <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                        <a href="javascript:void(0)" class="">
+                                            <div class="w-75 d-inline-block v-middle">
+                                                <h6 class="mb-1 fw-semibold">Retail Sale (Bulk Ltr)</h6>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <hr class="m-1">
+
+                                </ul>
+                            </div>
+                            <div class="col-lg-6">
+                                <ul>
+                                    <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                        <a href="javascript:void(0)" class="">
+                                            <div class="w-75 d-inline-block v-middle">
+                                                <h6 class="mb-1 fw-semibold">Daily Sale (Bulk Ltr)</h6>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <hr class="m-1">
+                                    <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                        <a href="javascript:void(0)" class="">
+                                            <div class="w-75 d-inline-block v-middle">
+                                                <h6 class="mb-1 fw-semibold">Daily Sale</h6>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <hr class="m-1">
+                                    <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                        <a href="javascript:void(0)" class="">
+                                            <div class="w-75 d-inline-block v-middle">
+                                                <h6 class="mb-1 fw-semibold">Purchase & Sale</h6>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <hr class="m-1">
+                                    <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                        <a href="javascript:void(0)" class="">
+                                            <div class="w-75 d-inline-block v-middle">
+                                                <h6 class="mb-1 fw-semibold">Country Liquor (Brand)</h6>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <hr class="m-1">
+                                    <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                        <a href="javascript:void(0)" class="">
+                                            <div class="w-75 d-inline-block v-middle">
+                                                <h6 class="mb-1 fw-semibold">Country Liquor (Chatai)</h6>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <hr class="m-1">
+                                    <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                        <a href="javascript:void(0)" class="">
+                                            <div class="w-75 d-inline-block v-middle">
+                                                <h6 class="mb-1 fw-semibold">Country Liquor (TP Analysis)</h6>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <hr class="m-1">
+                                    <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                        <a href="javascript:void(0)" class="">
+                                            <div class="w-75 d-inline-block v-middle">
+                                                <h6 class="mb-1 fw-semibold">Country Liquor (Statement)</h6>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <hr class="m-1">
+                                    <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                        <a href="javascript:void(0)" class="">
+                                            <div class="w-75 d-inline-block v-middle">
+                                                <h6 class="mb-1 fw-semibold">Dry Days</h6>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <hr class="m-1">
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!-- setup -->
+            <div class="col-lg-3 ">
+                <div class="card w-100">
+                    <div class="card-header d-flex justify-content-center">
+                        <h4 class="mb-0">Setup</h4>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                <a href="javascript:void(0)" class="">
+                                    <div class="w-75 d-inline-block v-middle">
+                                        <h6 class="mb-1 fw-semibold">My Item List</h6>
+                                    </div>
+                                </a>
+                            </li>
+                            <hr class="m-1">
+                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                <a href="javascript:void(0)" class="">
+                                    <div class="w-75 d-inline-block v-middle">
+                                        <h6 class="mb-1 fw-semibold">Change Company</h6>
+                                    </div>
+                                </a>
+                            </li>
+                            <hr class="m-1">
+                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                <a href="javascript:void(0)" class="">
+                                    <div class="w-75 d-inline-block v-middle">
+                                        <h6 class="mb-1 fw-semibold">Change Password</h6>
+                                    </div>
+                                </a>
+                            </li>
+                            <hr class="m-1">
+                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                <a href="javascript:void(0)" class="">
+                                    <div class="w-75 d-inline-block v-middle">
+                                        <h6 class="mb-1 fw-semibold">User Activities</h6>
+                                    </div>
+                                </a>
+                            </li>
+                            <hr class="m-1">
+                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                <a href="javascript:void(0)" class="">
+                                    <div class="w-75 d-inline-block v-middle">
+                                        <h6 class="mb-1 fw-semibold">Supplier</h6>
+                                    </div>
+                                </a>
+                            </li>
+                            <hr class="m-1">
+                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                <a href="javascript:void(0)" class="">
+                                    <div class="w-75 d-inline-block v-middle">
+                                        <h6 class="mb-1 fw-semibold">Permit Holder List</h6>
+                                    </div>
+                                </a>
+                            </li>
+                            <hr class="m-1">
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- bulk uploads -->
+            <!-- <div class="col-lg-3 ">
+                                <div class="card w-100">
+                                    <div class="card-header d-flex justify-content-center">
+                                        <h4 class="mb-0">Bulk Uploads</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <ul>
+                                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                                <a href="javascript:void(0)" class="">
+                                                    <div class="w-75 d-inline-block v-middle">
+                                                        <h6 class="mb-1 fw-semibold">Roman Joined the Team!</h6>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <hr class="m-1">
+                                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                                <a href="javascript:void(0)" class="">
+                                                    <div class="w-75 d-inline-block v-middle">
+                                                        <h6 class="mb-1 fw-semibold">New message</h6>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <hr class="m-1">
+                                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                                <a href="javascript:void(0)" class="">
+                                                    <div class="w-75 d-inline-block v-middle">
+                                                        <h6 class="mb-1 fw-semibold">Bianca sent payment</h6>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <hr class="m-1">
+                                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                                <a href="javascript:void(0)" class="">
+                                                    <div class="w-75 d-inline-block v-middle">
+                                                        <h6 class="mb-1 fw-semibold">Jolly completed tasks</h6>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <hr class="m-1">
+                                            <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                                <a href="javascript:void(0)" class="">
+                                                    <div class="w-75 d-inline-block v-middle">
+                                                        <h6 class="mb-1 fw-semibold">John received payment</h6>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <hr class="m-1">
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div> -->
+            <!-- Project -->
+
             <!-- Selling Products -->
             <div class="col-lg-3 d-flex align-items-strech">
                 <div class="card bg-primary border-0 w-100">
