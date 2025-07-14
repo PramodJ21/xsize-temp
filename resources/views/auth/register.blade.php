@@ -31,14 +31,6 @@
                                 <p class="invalid-feedback">{{ $message }}</p>
                             @enderror
                         </div>
-                        <div class="mb-3">
-                            <label for="email" class="form-label">Mobile No</label>
-                            <input type="text" class="form-control" name="mobileNo" id="mobileNo"
-                                aria-describedby="emailHelp">
-                            @error('mobileNo')
-                                <p class="invalid-feedback">{{ $message }}</p>
-                            @enderror
-                        </div>
                         <div class="mb-4">
                             <label for="password" class="form-label">Password</label>
                             <input type="password" class="form-control" name="password" id="password">
