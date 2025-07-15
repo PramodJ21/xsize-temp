@@ -162,7 +162,7 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="card-footer text-body-secondary">
+                <div class="card-footer text-body-secondary pb-0">
                     {{ $admins->links() }}
                 </div>
             </div>

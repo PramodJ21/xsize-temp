@@ -1,11 +1,13 @@
 <?php
 
-use App\Http\Controllers\AdminController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\SizeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\mgmt\MgmtAdminController;
 use App\Http\Controllers\mgmt\MgmtUserController;
+use App\Http\Controllers\PermissionController;
 
 
 /*
@@ -29,56 +31,19 @@ Route::get('/register', [AuthController::class, 'register'])->name('register');
 Route::post('/authenticate', [AuthController::class, 'authenticate'])->name('authenticate');
 Route::post('/registration', [AuthController::class, 'registration'])->name('registration');
 
-// Route::get('/userLogin', [AuthController::class, 'userIndex'])->name('userLogin');
-// Route::get('/userRegister', [AuthController::class, 'userRegister'])->name('userRegister');
-// Route::post('/userAuthenticate', [AuthController::class, 'userAuthenticate'])->name('userAuthenticate');
-// Route::post('/userRegistration', [AuthController::class, 'userRegistration'])->name('userRegistration');
-
-// Route::middleware('redirectIfAuthenticated')->group(function () {
-//     Route::get('/', [AuthController::class, 'userIndex'])->name('userLogin');
-//     Route::get('/login', [AuthController::class, 'index'])->name('login');
-//     Route::get('/userLogin', [AuthController::class, 'userIndex'])->name('userLogin');
-//     Route::get('/register', [AuthController::class, 'register'])->name('register');
-//     Route::get('/userRegister', [AuthController::class, 'userRegister'])->name('userRegister');
-// });
-
-
-// Route::group(['middleware' => 'multi.auth'], function () {
-//     Route::get('/dashboard', function () {
-//         return view('dashboard');
-//     })->name('dashboard');
-
-//     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-// });
-
 
 Route::group(['middleware' => 'auth:admin'], function () {
-    // Route::group(['middleware' => 'multi.auth'], function () {
-
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 
-    // ANCHOR - user profile
-    // Route::group(['prefix' => 'profile'], function () {
-    // Route::get('/profile/adminProfile', [AdminController::class, 'index'])->name('adminProfile');
-    // Route::put('/profile', [AdminController::class, 'update'])->name('profile.update');
-    // Route::put('/profile/password', [AdminController::class, 'updatePassword'])->name('password.update');
-    // Route::delete('/profile', [AdminController::class, 'destroy'])->name('profile.destroy');
-    // Route::delete('/adminProfile/sessions/{id}', [AdminController::class, 'destroySession'])->name('adminSessions.destroy');
-
     Route::get('/profile', [UserController::class, 'index'])->name('profile');
     Route::put('/profile', [UserController::class, 'update'])->name('profile.update');
     Route::put('/profile/password', [UserController::class, 'updatePassword'])->name('password.update');
     Route::delete('/profile', [UserController::class, 'destroy'])->name('profile.destroy');
     Route::delete('/userProfile/sessions/{id}', [UserController::class, 'destroySession'])->name('userSessions.destroy');
-    // });
-
-    // ANCHOR - user profile
-    // Route::group(['prefix' => 'user'], function () {
-    // });
 
     //ANCHOR - Management
     Route::group(['prefix' => 'mgmt'], function () {
@@ -93,7 +58,27 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::post('/users', [MgmtUserController::class, 'store'])->name('mgmt-users.store');
         Route::put('/users/{id}', [MgmtUserController::class, 'update'])->name('mgmt-users.update');
         Route::delete('/users/delete', [MgmtUserController::class, 'delete'])->name('mgmt-users.delete');
+
+        //sizes
+        Route::get('/sizes', [SizeController::class, 'index'])->name('mgmt-sizes');
+        Route::post('/sizes', [SizeController::class, 'store'])->name('mgmt-sizes.store');
+        Route::put('/sizes/{id}', [SizeController::class, 'update'])->name('mgmt-sizes.update');
+        Route::delete('/sizes/delete', [SizeController::class, 'delete'])->name('mgmt-users.delete');
     });
+
+    //ANCHOR - Roles & Permissions
+    Route::get('/permissions', [PermissionController::class, 'index'])->name('permissions');
+    Route::post('/permissions', [PermissionController::class, 'store'])->name('permissions.store');
+    Route::put('/permissions/{id}', [PermissionController::class, 'update'])->name('permissions.update');
+    Route::delete('/permissions/delete', [PermissionController::class, 'delete'])->name('permissions.delete');
+
+
+    Route::get('/roles', [RoleController::class, 'index'])->name('roles');
+    Route::post('/roles', [RoleController::class, 'store'])->name('Roles.store');
+    Route::put('/roles/{id}', [RoleController::class, 'update'])->name('Roles.update');
+    Route::delete('/roles/delete', [RoleController::class, 'delete'])->name('Roles.delete');
+
+
 
 });
 

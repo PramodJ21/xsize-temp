@@ -19,37 +19,41 @@ class DatabaseSeeder extends Seeder
         //     'name' => 'Test User',
         //     'email' => 'test@example.com',
         // ]);
-        $superAdmin = User::create([
-            'name' => 'SuperAdmin',
-            'email' => 'superadmin@xsize.com',
-            'password' => Hash::make('1234'),
-            'role' => 'superAdmin',
-        ]);
 
-        // Create Admin under SuperAdmin
-        $admin = User::create([
-            'name' => 'Admin',
-            'email' => 'admin@xsize.com',
-            'password' => Hash::make('1234'),
-            'role' => 'admin',
-            'parent_id' => $superAdmin->id,
+        $this->call([
+            RoleAndPermissionSeeder::class,
         ]);
+        // $superAdmin = User::create([
+        //     'name' => 'SuperAdmin',
+        //     'email' => 'superadmin@xsize.com',
+        //     'password' => Hash::make('1234'),
+        //     'role' => 'superAdmin',
+        // ]);
 
-        // Create User under Admin
-        $user = User::create([
-            'name' => 'User',
-            'email' => 'user@xsize.com',
-            'password' => Hash::make('1234'),
-            'role' => 'user',
-            'parent_id' => $admin->id,
-        ]);
+        // // Create Admin under SuperAdmin
+        // $admin = User::create([
+        //     'name' => 'Admin',
+        //     'email' => 'admin@xsize.com',
+        //     'password' => Hash::make('1234'),
+        //     'role' => 'admin',
+        //     'parent_id' => $superAdmin->id,
+        // ]);
 
-        $user = User::create([
-            'name' => 'User2',
-            'email' => 'user2@xsize.com',
-            'password' => Hash::make('1234'),
-            'role' => 'user',
-            'parent_id' => $admin->id,
-        ]);
+        // // Create User under Admin
+        // $user = User::create([
+        //     'name' => 'User',
+        //     'email' => 'user@xsize.com',
+        //     'password' => Hash::make('1234'),
+        //     'role' => 'user',
+        //     'parent_id' => $admin->id,
+        // ]);
+
+        // $user = User::create([
+        //     'name' => 'User2',
+        //     'email' => 'user2@xsize.com',
+        //     'password' => Hash::make('1234'),
+        //     'role' => 'user',
+        //     'parent_id' => $admin->id,
+        // ]);
     }
 }

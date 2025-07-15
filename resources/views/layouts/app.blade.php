@@ -14,6 +14,8 @@
     <link rel="shortcut icon" type="image/png" href="{{ asset('assets/images/logos/favicon.ico')}} " />
     <link rel="stylesheet" href="{{ asset('assets/libs/owl.carousel/dist/assets/owl.carousel.min.css')}} ">
     <link id="themeColors" rel="stylesheet" href="{{ asset('assets/css/style.min.css')}} " />
+    <link rel="stylesheet" href="{{ asset('assets/libs/sweet-alert/sweetalert2.min.css') }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     @yield('customCss')
 
 </head>
@@ -31,9 +33,10 @@
         <!-- Sidebar Start -->
         @if (
                 Auth::guard('admin')->check() &&
-                (Auth::guard('admin')->user()->role === 'superAdmin')
+                (Auth::guard('admin')->user()->role === 'superAdmin' ||
+                    Auth::guard('admin')->user()->role === 'admin')
             )
-            @include('layouts.sidebar')
+                    @include('layouts.sidebar')
         @endif
         <!--  Sidebar End -->
         <div class="body-wrapper">
@@ -232,6 +235,9 @@
     <!-- current page js files -->
     <script src="{{ asset('assets/libs/owl.carousel/dist/owl.carousel.min.js') }}"></script>
     <script src="{{ asset('assets/libs/apexcharts/dist/apexcharts.min.js') }}"></script>
+    <script src="{{ asset('assets/libs/sweet-alert/sweetalert2.min.js') }}"></script>
+    <script src="{{ asset('assets/libs/sweet-alert/sweet-alert.init.js') }}"></script>
+
     @yield('customJs')
 </body>
 
