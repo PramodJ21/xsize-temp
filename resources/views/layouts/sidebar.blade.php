@@ -43,7 +43,7 @@
                             </a>
                         </li>
                         <li class="sidebar-item">
-                            <a href="./form-checkbox-radio.html" class="sidebar-link">
+                            <a href="{{ route('mgmt-sizes') }}" class="sidebar-link">
                                 <i class="ti ti-circle"></i>
                                 <span class="hide-menu">Size</span>
                             </a>
@@ -104,47 +104,23 @@
                 <!-- Dashboard -->
                 <!-- =================== -->
                 <li class="sidebar-item">
-                    <a class="sidebar-link has-arrow" href="./index.html" aria-expanded="false">
+                    <a class="sidebar-link has-arrow" href="#" aria-expanded="false">
                         <span>
                             <i class="ti ti-home-2"></i>
                         </span>
-                        <span class="hide-menu">Dashboard</span>
+                        <span class="hide-menu">Roles & Permissions </span>
                     </a>
                     <ul aria-expanded="false" class="collapse first-level">
                         <li class="sidebar-item">
-                            <a href="index.html" class="sidebar-link">
+                            <a href="{{ route('roles') }}" class="sidebar-link">
                                 <i class="ti ti-aperture"></i>
-                                <span class="hide-menu">Modern</span>
+                                <span class="hide-menu">Roles</span>
                             </a>
                         </li>
                         <li class="sidebar-item">
-                            <a href="./index2.html" class="sidebar-link">
+                            <a href="{{ route('permissions') }}" class="sidebar-link">
                                 <i class="ti ti-shopping-cart"></i>
-                                <span class="hide-menu">eCommerce</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-item">
-                            <a href="index3.html" class="sidebar-link">
-                                <i class="ti ti-currency-dollar"></i>
-                                <span class="hide-menu">NFT</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-item">
-                            <a href="index4.html" class="sidebar-link">
-                                <i class="ti ti-cpu"></i>
-                                <span class="hide-menu">Crypto</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-item">
-                            <a href="index5.html" class="sidebar-link">
-                                <i class="ti ti-activity-heartbeat"></i>
-                                <span class="hide-menu">General</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-item">
-                            <a href="index6.html" class="sidebar-link">
-                                <i class="ti ti-playlist"></i>
-                                <span class="hide-menu">Music</span>
+                                <span class="hide-menu">Permissions</span>
                             </a>
                         </li>
                     </ul>

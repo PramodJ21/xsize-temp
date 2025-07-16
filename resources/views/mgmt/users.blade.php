@@ -48,7 +48,7 @@
                                 <th scope="col">Sr.No</th>
                                 <th scope="col">Name</th>
                                 <th scope="col">Email</th>
-                                <th scope="col">Project Name</th>
+                                <th scope="col">Admin</th>
                                 <th scope="col">Actions</th>
                             </tr>
                         </thead>
@@ -70,7 +70,7 @@
                                         <td>
                                             <div class="d-flex justify-content-center align-items-center gap-2">
                                                 <span
-                                                    class="badge bg-{{ $us->status == 1 ? 'success' : 'danger' }} rounded-3 fw-semibold">{{ $us->status == 1 ? 'Active' : 'Block' }}</span>
+                                                    class="badge bg-success rounded-3 fw-semibold">{{ $us->parentAdmin->name }}</span>
                                             </div>
                                         </td>
                                         <td>
@@ -82,65 +82,87 @@
                                                 <ul class="dropdown-menu">
                                                     <li>
                                                         <a class="dropdown-item text-primary" data-bs-toggle="modal"
-                                                            data-bs-target="#edit{{ $us->usId }}" href="javascript:void(0)">
+                                                            data-bs-target="#edit{{ $us->id }}" href="javascript:void(0)">
                                                             <i class="ti ti-pencil"></i> Edit
                                                         </a>
                                                     </li>
                                                     <li>
-                                                        <a class="dropdown-item text-danger sa-confirm" data-id="{{ $us->usId }}"
-                                                            data-name="{{ $us->usName }}"><i class="ti ti-trash"></i> Delete</a>
+                                                        <a class="dropdown-item text-danger sa-confirm" data-id="{{ $us->id }}"
+                                                            data-name="{{ $us->name }}"><i class="ti ti-trash"></i> Delete</a>
                                                     </li>
                                                 </ul>
                                             </div>
                                         </td>
                                     </tr>
-                                    <div class="modal fade" id="edit{{ $us->usId }}" tabindex="-1"
-                                        aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                    <div class="modal fade" id="edit{{ $us->id }}" tabindex="-1" aria-labelledby="exampleModalLabel"
+                                        aria-hidden="true">
                                         <div class="modal-dialog">
                                             <div class="modal-content">
                                                 <div class="modal-header">
-                                                    <h5 class="modal-title" id="exampleModalLabel">New Category</h5>
+                                                    <h5 class="modal-title" id="exampleModalLabel">Edit User</h5>
                                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                         aria-label="Close"></button>
                                                 </div>
-                                                <form method="post" enctype="multipart/form-data" action="">
+                                                <form method="post" enctype="multipart/form-data"
+                                                    action="{{ route('mgmt-users.update', $us->id) }}">
                                                     @csrf
                                                     @method('PUT')
                                                     <div class="modal-body">
                                                         <div class="mb-3">
                                                             <label for="name" class="form-label">Name</label>
-                                                            <input type="text" name="name" value="{{ old('name', $us->catName) }}"
+                                                            <input type="text" name="name" value="{{ old('name', $us->name) }}"
                                                                 class="form-control @error('name') is-invalid @enderror">
                                                             @error('name')
                                                                 <div class="invalid-feedback">{{ $message }}</div>
                                                             @enderror
-                                                            <input type="hidden" name="id" value="{{ $us->catId }}">
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label for="email" class="form-label">Email</label>
+                                                            <input type="email" name="email" id="email{{ $us->id }}"
+                                                                value="{{ old('email', $us->email) }}"
+                                                                class="form-control @error('email') is-invalid @enderror">
+                                                            @error('email')
+                                                                <div class="invalid-feedback">{{ $message }}</div>
+                                                            @enderror
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label for="current_password" class="form-label">Current
+                                                                Password</label>
+                                                            <input type="password" class="form-control"
+                                                                id="current_password{{ $us->id }}" name="current_password">
                                                         </div>
 
+                                                        <div class="mb-3">
+                                                            <label for="password" class="form-label">New Password</label>
+                                                            <input type="password" class="form-control" id="password{{ $us->id }}"
+                                                                name="password">
+                                                        </div>
 
                                                         <div class="mb-3">
-                                                            <label for="image" class="form-label">Image</label>
-                                                            <input hidden type="text" name="image" id="image-{{ $us->catId }}"
-                                                                value="{{ old('image', $us->catImg) }}"
-                                                                class="form-control @error('image') is-invalid @enderror">
-                                                            @error('image')
-                                                                <div class="invalid-feedback d-block">{{ $message }}</div>
-                                                            @enderror
+                                                            <label for="password_confirmation" class="form-label">Confirm New
+                                                                Password</label>
+                                                            <input type="password" class="form-control"
+                                                                id="password_confirmation{{ $us->id }}"
+                                                                name="password_confirmation">
+                                                        </div>
 
-                                                            <div class="dropzone dz-clickable mb-2 flex-wrap"
-                                                                id="dropzone-{{ $us->catId }}" data-cat-id="{{ $us->catId }}">
-                                                                <div class="dz-default dz-message">
-                                                                    <button class="dz-button" type="button">Drop files here or click
-                                                                        to
-                                                                        upload</button>
-                                                                </div>
-                                                            </div>
-                                                            @if (!empty($us->catImg))
-                                                                <img src="{{ asset('uploads/categories/' . $us->catImg) }}"
-                                                                    alt="Category Image" class="rounded-circle" width="50" height="50"
-                                                                    style="object-fit: cover;">
+                                                        <div class="row">
+                                                            <label for="name" class="form-label">Roles</label>
+                                                            @if ($roles->isNotEmpty())
+                                                                @foreach ($roles as $key => $p)
+                                                                    <div class="col-md-3 mb-2">
+                                                                        <div class="form-check">
+                                                                            <input {{ $us->roles->pluck('name')->contains($p->name) ? 'checked' : '' }} type="checkbox" class="form-check-input"
+                                                                                name="role[]" value="{{ $p->name }}" id="perm-{{ $key }}">
+                                                                            <label class="form-check-label"
+                                                                                for="perm-{{ $key }}">{{ $p->name }}</label>
+                                                                        </div>
+                                                                    </div>
+                                                                @endforeach
                                                             @else
-                                                                <span class="text-muted">No Image</span>
+                                                                <div class="col-12">
+                                                                    <h4>No Data Found!</h4>
+                                                                </div>
                                                             @endif
                                                         </div>
                                                     </div>
@@ -162,7 +184,7 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="card-footer text-body-secondary">
+                <div class="card-footer text-body-secondary pb-0">
                     {{ $users->links() }}
                 </div>
             </div>
@@ -172,7 +194,7 @@
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h5 class="modal-title" id="exampleModalLabel">New Category</h5>
+                            <h5 class="modal-title" id="exampleModalLabel">New User</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <form method="post" enctype="multipart/form-data" id="categoryForm" name="categoryForm">
@@ -184,25 +206,40 @@
                                         aria-describedby="emailHelp">
                                     <p></p>
                                 </div>
-
                                 <div class="mb-3">
-                                    <label for="image" class="form-label">Image</label>
-                                    <input hidden type="text" name="image" class="form-control" id="image">
-                                    <div class="dropzone dz-clickable mb-2 flex-wrap" id="myDropzone">
-                                        <div class="dz-default dz-message"><button class="dz-button" type="button">Drop
-                                                files
-                                                here or click to
-                                                upload</button></div>
-                                    </div>
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" name="email" id="email" class="form-control">
+                                    <p></p>
                                 </div>
-
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">Password</label>
+                                    <input type="password" name="password" id="password" class="form-control">
+                                    <p></p>
+                                </div>
+                                <div class="row">
+                                    <label for="name" class="form-label">Roles</label>
+                                    @if ($roles->isNotEmpty())
+                                        @foreach ($roles as $key => $p)
+                                            <div class="col-md-3 mb-2">
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" name="role[]"
+                                                        value="{{ $p->name }}" id="perm-{{ $key }}">
+                                                    <label class="form-check-label" for="perm-{{ $key }}">{{ $p->name }}</label>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    @else
+                                        <div class="col-12">
+                                            <h4>No Data Found!</h4>
+                                        </div>
+                                    @endif
+                                </div>
                             </div>
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
                                 <button type="submit" class="btn btn-primary">Save</button>
                             </div>
                         </form>
-
                     </div>
                 </div>
             </div>
@@ -217,7 +254,7 @@
             const Name = $(this).data("name");
             Swal.fire({
                 title: "Are you sure?",
-                text: `You want to delete '${Name}' Category!`,
+                text: `You want to delete '${Name}' User!`,
                 icon: "warning",
                 showCancelButton: true,
                 confirmButtonColor: "#3085d6",
@@ -226,7 +263,7 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     $.ajax({
-                        url: "pro",
+                        url: "{{ route('mgmt-users.delete') }}",
                         type: "POST",
                         dataType: "json",
                         data: {
@@ -259,14 +296,14 @@
             var form = this;
             var formData = new FormData(form);
             $.ajax({
-                url: "",
+                url: "{{ route('mgmt-users.store') }}",
                 type: "POST",
                 data: formData,
                 processData: false,
                 contentType: false,
                 dataType: "json",
                 success: function (response) {
-                    if (response["status"] == true) {
+                    if (response["success"] == true) {
                         Swal.fire("Success!", response['message'], "success").then(() => {
                             $(form).closest('.modal').modal('hide');
                             location.reload();

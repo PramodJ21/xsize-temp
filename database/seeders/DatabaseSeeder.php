@@ -36,6 +36,12 @@ class DatabaseSeeder extends Seeder
             'parent_id' => 1,
             'role' => 'admin',
         ]);
+        // $superAdmin = User::create([
+        //     'name' => 'SuperAdmin',
+        //     'email' => 'superadmin@xsize.com',
+        //     'password' => Hash::make('1234'),
+        //     'role' => 'superAdmin',
+        // ]);
 
         // Create User under Admin
         $user = User::create([
