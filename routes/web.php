@@ -64,6 +64,29 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::post('/sizes', [SizeController::class, 'store'])->name('mgmt-sizes.store');
         Route::put('/sizes/{id}', [SizeController::class, 'update'])->name('mgmt-sizes.update');
         Route::delete('/sizes/delete', [SizeController::class, 'delete'])->name('mgmt-users.delete');
+
+
+        Route::get('/hotels', function () {
+            return view('mgmt.hotels');
+        })->name('hotels');
+        Route::get('/brands', function () {
+            return view('mgmt.brands');
+        })->name('brands');
+        Route::get('/types', function () {
+            return view('mgmt.types');
+        })->name('types');
+
+        Route::get('/unit', function () {
+            return view('mgmt.unit');
+        })->name('unit');
+
+        Route::get('/sizes', function () {
+            return view('mgmt.sizes');
+        })->name('sizes');
+
+        Route::get('/dryDay', function () {
+            return view('mgmt.dryDay');
+        })->name('dryDay');
     });
 
     //ANCHOR - Roles & Permissions
@@ -81,6 +104,4 @@ Route::group(['middleware' => 'auth:admin'], function () {
     Route::delete('/roles/delete', [RoleController::class, 'delete'])->name('roles.delete');
 
 
-
 });
-

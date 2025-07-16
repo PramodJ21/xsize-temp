@@ -37,7 +37,7 @@
                             </a>
                         </li>
                         <li class="sidebar-item">
-                            <a href="./form-input-grid.html" class="sidebar-link">
+                            <a href="{{ route('hotels') }}" class="sidebar-link">
                                 <i class="ti ti-circle"></i>
                                 <span class="hide-menu">Hotels</span>
                             </a>
@@ -49,7 +49,7 @@
                             </a>
                         </li>
                         <li class="sidebar-item">
-                            <a href="./form-dual-listbox.html" class="sidebar-link">
+                            <a href="{{ route('types') }}" class="sidebar-link">
                                 <i class="ti ti-circle"></i>
                                 <span class="hide-menu">Types</span>
                             </a>
@@ -61,20 +61,20 @@
                             </a>
                         </li>
                         <li class="sidebar-item">
-                            <a href="./form-bootstrap-touchspin.html" class="sidebar-link">
+                            <a href="{{ route('unit') }}" class="sidebar-link">
                                 <i class="ti ti-circle"></i>
                                 <span class="hide-menu">Units</span>
                             </a>
                         </li>
                         <li class="sidebar-item">
-                            <a href="./form-bootstrap-switch.html" class="sidebar-link">
+                            <a href="{{ route('brands') }}" class="sidebar-link">
                                 <i class="ti ti-circle"></i>
                                 <span class="hide-menu">Brands</span>
                             </a>
                         </li>
                         <!-- form inputs -->
                         <li class="sidebar-item">
-                            <a href="./form-basic.html" class="sidebar-link">
+                            <a href="{{ route('sizes') }}" class="sidebar-link">
                                 <i class="ti ti-circle"></i>
                                 <span class="hide-menu">Sizes</span>
                             </a>
@@ -86,7 +86,7 @@
                             </a>
                         </li>
                         <li class="sidebar-item">
-                            <a href="./form-horizontal.html" class="sidebar-link">
+                            <a href="{{ route('dryDay') }}" class="sidebar-link">
                                 <i class="ti ti-circle"></i>
                                 <span class="hide-menu">Dry Days</span>
                             </a>
