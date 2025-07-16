@@ -4,6 +4,95 @@
         <!-- Sidebar navigation-->
         <nav class="sidebar-nav scroll-sidebar container-fluid">
             <ul id="sidebarnav">
+
+                <!-- ============================= -->
+                <!-- Management -->
+                <!-- ============================= -->
+                <li class="nav-small-cap">
+                    <i class="ti ti-dots nav-small-cap-icon fs-4"></i>
+                    <span class="hide-menu">Management</span>
+                </li>
+                <!-- =================== -->
+                <!-- Management -->
+                <!-- =================== -->
+                <li class="sidebar-item">
+                    <a class="sidebar-link two-column has-arrow" href="#" aria-expanded="false">
+                        <span class="rounded-3">
+                            <i class="ti ti-file-text"></i>
+                        </span>
+                        <span class="hide-menu">Management</span>
+                    </a>
+                    <ul aria-expanded="false" class="collapse first-level">
+                        <!-- form elements -->
+                        <li class="sidebar-item">
+                            <a href="{{ route('mgmt-admins') }}" class="sidebar-link">
+                                <i class="ti ti-circle"></i>
+                                <span class="hide-menu">Admins</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="{{ route('mgmt-users') }}" class="sidebar-link">
+                                <i class="ti ti-circle"></i>
+                                <span class="hide-menu">Users</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="./form-input-grid.html" class="sidebar-link">
+                                <i class="ti ti-circle"></i>
+                                <span class="hide-menu">Hotels</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="./form-checkbox-radio.html" class="sidebar-link">
+                                <i class="ti ti-circle"></i>
+                                <span class="hide-menu">Size</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="./form-dual-listbox.html" class="sidebar-link">
+                                <i class="ti ti-circle"></i>
+                                <span class="hide-menu">Types</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="./form-select2.html" class="sidebar-link">
+                                <i class="ti ti-circle"></i>
+                                <span class="hide-menu">Qualities</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="./form-bootstrap-touchspin.html" class="sidebar-link">
+                                <i class="ti ti-circle"></i>
+                                <span class="hide-menu">Units</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="./form-bootstrap-switch.html" class="sidebar-link">
+                                <i class="ti ti-circle"></i>
+                                <span class="hide-menu">Brands</span>
+                            </a>
+                        </li>
+                        <!-- form inputs -->
+                        <li class="sidebar-item">
+                            <a href="./form-basic.html" class="sidebar-link">
+                                <i class="ti ti-circle"></i>
+                                <span class="hide-menu">Sizes</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="./form-vertical.html" class="sidebar-link">
+                                <i class="ti ti-circle"></i>
+                                <span class="hide-menu">Mfg State</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="./form-horizontal.html" class="sidebar-link">
+                                <i class="ti ti-circle"></i>
+                                <span class="hide-menu">Dry Days</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
                 <!-- ============================= -->
                 <!-- Home -->
                 <!-- ============================= -->

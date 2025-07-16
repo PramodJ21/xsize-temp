@@ -17,7 +17,10 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->string('role')->nullable();
+            $table->enum('role', ['superAdmin','admin','user'])->default('admin');
+            $table->unsignedBigInteger('parent_id')->nullable(); 
+            $table->boolean('isActive')->default(1);
+            $table->boolean('isVisible')->default(1);
             $table->rememberToken();
             $table->timestamps();
         });

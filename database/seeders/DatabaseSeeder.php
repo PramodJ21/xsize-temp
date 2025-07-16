@@ -3,10 +3,11 @@
 namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\User;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Hash;use Illuminate\Support\Facades\Hash;
 
 
 class DatabaseSeeder extends Seeder
@@ -22,25 +23,37 @@ class DatabaseSeeder extends Seeder
         //     'name' => 'Test User',
         //     'email' => 'test@example.com',
         // ]);
-        User::create([
-            'name' => 'Super Admin',
-            'email' => 'super@admin.com',
-            'password' => Hash::make('password'),
-            'role' => 'superAdmin'
+        $superAdmin = User::create([
+            'name' => 'SuperAdmin',
+            'email' => 'superadmin@xsize.com',
+            'password' => Hash::make('1234'),
+            'role' => 'superAdmin',
         ]);
 
-        User::create([
+        // Create Admin under SuperAdmin
+        $admin = User::create([
             'name' => 'Admin',
-            'email' => 'admin@example.com',
-            'password' => Hash::make('password'),
-            'role' => 'admin'
+            'email' => 'admin@xsize.com',
+            'password' => Hash::make('1234'),
+            'role' => 'admin',
+            'parent_id' => $superAdmin->id,
         ]);
 
-        User::create([
+        // Create User under Admin
+        $user = User::create([
             'name' => 'User',
-            'email' => 'user@example.com',
-            'password' => Hash::make('password'),
-            'role' => 'user'
+            'email' => 'user@xsize.com',
+            'password' => Hash::make('1234'),
+            'role' => 'user',
+            'parent_id' => $admin->id,
+        ]);
+
+        $user = User::create([
+            'name' => 'User2',
+            'email' => 'user2@xsize.com',
+            'password' => Hash::make('1234'),
+            'role' => 'user',
+            'parent_id' => $admin->id,
         ]);
     }
 }
