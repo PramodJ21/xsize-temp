@@ -108,12 +108,25 @@ Route::group(['middleware' => 'auth:admin'], function () {
             return view('mgmt.unit');
         })->name('unit');
 
-        Route::get('/sizes', function () {
-            return view('mgmt.sizes');
-        })->name('sizes');
 
         Route::get('/dryDay', function () {
             return view('mgmt.dryDay');
         })->name('dryDay');
+
+        Route::get('/mfgState', function () {
+            return view('mgmt.mfgState');
+        })->name('mfgState');
+
+        Route::get('/quality', function () {
+            return view('mgmt.quality');
+        })->name('quality');
     });
+
+    Route::get('/globalItem/index', function () {
+        return view('globalItem.index');
+    })->name('globalItem.index');
+
+    Route::get('/globalItem/create', function () {
+        return view('globalItem.create');
+    })->name('globalItem.create');
 });
