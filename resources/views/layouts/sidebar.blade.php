@@ -43,7 +43,7 @@
                             </a>
                         </li>
                         <li class="sidebar-item">
-                            <a href="./form-checkbox-radio.html" class="sidebar-link">
+                            <a href="{{ route('mgmt-sizes') }}" class="sidebar-link">
                                 <i class="ti ti-circle"></i>
                                 <span class="hide-menu">Size</span>
                             </a>
@@ -80,12 +80,7 @@
                         </a>
                 </li>
                 --}}
-                <li class="sidebar-item">
-                    <a href="{{ route('mfgState') }}" class="sidebar-link">
-                        <i class="ti ti-circle"></i>
-                        <span class="hide-menu">Mfg State</span>
-                    </a>
-                </li>
+                
                 <li class="sidebar-item">
                     <a href="{{ route('dryDay') }}" class="sidebar-link">
                         <i class="ti ti-circle"></i>
@@ -94,6 +89,33 @@
                 </li>
             </ul>
             </li>
+
+            <li class="sidebar-item">
+                    <a href="{{ route('mfgState') }}" class="sidebar-link">
+                        <i class="ti ti-circle"></i>
+                        <span class="hide-menu">Mfg State</span>
+                    </a>
+                    <a class="sidebar-link has-arrow" href="#" aria-expanded="false">
+                        <span>
+                            <i class="ti ti-home-2"></i>
+                        </span>
+                        <span class="hide-menu">Roles & Permissions </span>
+                    </a>
+                    <ul aria-expanded="false" class="collapse first-level">
+                        <li class="sidebar-item">
+                            <a href="{{ route('roles') }}" class="sidebar-link">
+                                <i class="ti ti-aperture"></i>
+                                <span class="hide-menu">Roles</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="{{ route('permissions') }}" class="sidebar-link">
+                                <i class="ti ti-shopping-cart"></i>
+                                <span class="hide-menu">Permissions</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
             <!-- ============================= -->
             <!-- Home -->
             <!-- ============================= -->

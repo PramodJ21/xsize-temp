@@ -1,8 +1,9 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\mgmt;
 
-use App\Models\Type;
+use App\Http\Controllers\Controller;
+use App\Models\mgmt\Type;
 use Illuminate\Http\Request;
 
 class TypeController extends Controller
@@ -25,6 +26,8 @@ class TypeController extends Controller
             'modifyBy' => 'required|integer',
             'isVisible' => 'required|boolean'
         ]);
+
+        
 
         return Type::create($validated);
     }
