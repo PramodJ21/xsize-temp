@@ -51,7 +51,7 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::get('/admins', [MgmtAdminController::class, 'index'])->name('mgmt-admins');
         Route::post('/admins', [MgmtAdminController::class, 'store'])->name('mgmt-admins.store');
         Route::put('/admins/{id}', [MgmtAdminController::class, 'update'])->name('mgmt-admins.update');
-        Route::delete('/admins/delete', [MgmtAdminController::class, 'delete'])->name('mgmt-admins.delete');
+        Route::post('/admins/delete', [MgmtAdminController::class, 'delete'])->name('mgmt-admins.delete');
 
         //users
         Route::get('/users', [MgmtUserController::class, 'index'])->name('mgmt-users');
@@ -74,9 +74,11 @@ Route::group(['middleware' => 'auth:admin'], function () {
 
 
     Route::get('/roles', [RoleController::class, 'index'])->name('roles');
-    Route::post('/roles', [RoleController::class, 'store'])->name('Roles.store');
-    Route::put('/roles/{id}', [RoleController::class, 'update'])->name('Roles.update');
-    Route::delete('/roles/delete', [RoleController::class, 'delete'])->name('Roles.delete');
+    Route::get('/roles/create', [RoleController::class, 'create'])->name('roles.create');
+    Route::post('/roles', [RoleController::class, 'store'])->name('roles.store');
+    Route::get('/roles/edit/{id}', [RoleController::class, 'edit'])->name('roles.edit');
+    Route::put('/roles/{id}', [RoleController::class, 'update'])->name('roles.update');
+    Route::delete('/roles/delete', [RoleController::class, 'delete'])->name('roles.delete');
 
 
 

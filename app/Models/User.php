@@ -43,4 +43,15 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+
+    public function parentAdmin()
+    {
+        return $this->belongsTo(Admin::class, 'parent_id');
+    }
+
+    public function guardName()
+    {
+        return 'admin';
+    }
 }

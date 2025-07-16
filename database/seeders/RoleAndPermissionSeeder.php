@@ -12,17 +12,58 @@ class RoleAndPermissionSeeder extends Seeder
 {
     public function run(): void
     {
+
+        $superAdmin = User::create([
+            'name' => 'SuperAdmin',
+            'email' => 'superadmin@xsize.com',
+            'password' => Hash::make('1234'),
+            'role' => 'superAdmin',
+            'userType' => 'superAdmin',
+        ]);
+
+        $admin = User::create([
+            'name' => 'Admin',
+            'email' => 'admin@xsize.com',
+            'password' => Hash::make('1234'),
+            'role' => 'admin',
+            'userType' => 'admin',
+            'parent_id' => $superAdmin->id,
+        ]);
+
+        $user = User::create([
+            'name' => 'User',
+            'email' => 'user@xsize.com',
+            'password' => Hash::make('1234'),
+            'role' => 'user',
+            'userType' => 'user',
+            'parent_id' => $admin->id,
+        ]);
+
+        $user2 = User::create([
+            'name' => 'User2',
+            'email' => 'user2@xsize.com',
+            'password' => Hash::make('1234'),
+            'role' => 'user',
+            'userType' => 'user',
+            'parent_id' => $admin->id,
+        ]);
+
+        // --------------------------------------------------
+        // 5. Assign the Spatie Role to Each User
+        // --------------------------------------------------
+        // Loop over users and assign roles based on the 'role' field in the users table.
+
         // --------------------------------------------------
         // 1. Create Roles with guard_name set to 'web'
         // --------------------------------------------------
         $superAdminRole = Role::firstOrCreate(
-            ['name' => 'superAdmin', 'guard_name' => 'web']
+            ['name' => 'superAdmin', 'guard_name' => 'web', 'admin_id' => 1]
         );
         $adminRole = Role::firstOrCreate(
-            ['name' => 'admin', 'guard_name' => 'web']
+            ['name' => 'admin', 'guard_name' => 'web', 'admin_id' => 1]
         );
         $userRole = Role::firstOrCreate(
-            ['name' => 'user', 'guard_name' => 'web']
+            ['name' => 'user', 'guard_name' => 'web', 'admin_id' => 1]
         );
 
         // --------------------------------------------------
@@ -57,48 +98,11 @@ class RoleAndPermissionSeeder extends Seeder
         // 4. Create Sample Users (if needed)
         // --------------------------------------------------
         // Uncomment or modify the below code if you need to recreate the sample users.
-        /*
-        $superAdmin = User::create([
-            'name' => 'SuperAdmin',
-            'email' => 'superadmin@xsize.com',
-            'password' => Hash::make('1234'),
-            'role' => 'superAdmin',
-        ]);
-
-        $admin = User::create([
-            'name' => 'Admin',
-            'email' => 'admin@xsize.com',
-            'password' => Hash::make('1234'),
-            'role' => 'admin',
-            'parent_id' => $superAdmin->id,
-        ]);
-
-        $user = User::create([
-            'name' => 'User',
-            'email' => 'user@xsize.com',
-            'password' => Hash::make('1234'),
-            'role' => 'user',
-            'parent_id' => $admin->id,
-        ]);
-
-        $user2 = User::create([
-            'name' => 'User2',
-            'email' => 'user2@xsize.com',
-            'password' => Hash::make('1234'),
-            'role' => 'user',
-            'parent_id' => $admin->id,
-        ]);
-        */
-
-        // --------------------------------------------------
-        // 5. Assign the Spatie Role to Each User
-        // --------------------------------------------------
-        // Loop over users and assign roles based on the 'role' field in the users table.
-        $users = User::all();
-        foreach ($users as $user) {
-            if ($user->role) {
-                $user->assignRole($user->role);
-            }
-        }
+        // $users = User::all();
+        // foreach ($users as $user) {
+        //     if ($user->role) {
+        //         $user->assignRole($user->role);
+        //     }
+        // }
     }
 }

@@ -10,8 +10,11 @@
                     </div>
                     <div class="col-3">
                         <div class="text-center">
-                            <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#Add"
-                                href="javascript:void(0)"><i class="ti ti-plus"></i> Add New Role</a>
+                            <!-- <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#Add"
+                                                href="javascript:void(0)"><i class="ti ti-plus"></i> Add New Role</a> -->
+
+                            <a class="btn btn-primary" href="{{ route('roles.create') }}"><i class="ti ti-plus"></i> Add New
+                                Role</a>
                         </div>
                     </div>
                 </div>
@@ -75,8 +78,8 @@
                                                 </a>
                                                 <ul class="dropdown-menu">
                                                     <li>
-                                                        <a class="dropdown-item text-primary" data-bs-toggle="modal"
-                                                            data-bs-target="#edit{{ $us->id }}" href="javascript:void(0)">
+                                                        <a class="dropdown-item text-primary"
+                                                            href="{{ route('roles.edit', $us->id) }}">
                                                             <i class="ti ti-pencil"></i> Edit
                                                         </a>
                                                     </li>
@@ -98,7 +101,7 @@
                                                         aria-label="Close"></button>
                                                 </div>
                                                 <form method="post" enctype="multipart/form-data"
-                                                    action="{{ route('Roles.update', $us->id) }}">
+                                                    action="{{ route('roles.update', $us->id) }}">
                                                     @csrf
                                                     @method('PUT')
                                                     <div class="modal-body">
@@ -136,34 +139,6 @@
                     {{ $roles->links() }}
                 </div>
             </div>
-
-
-            <div class="modal fade" id="Add" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="exampleModalLabel">New Role</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <form method="post" enctype="multipart/form-data" id="RoleForm" name="RoleForm">
-                            @csrf
-                            <div class="modal-body">
-                                <div class="mb-3">
-                                    <label for="name" class="form-label">Role Name</label>
-                                    <input type="text" name="name" id="name" class="form-control"
-                                        aria-describedby="emailHelp">
-                                    <p></p>
-                                </div>
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
-                                <button type="submit" class="btn btn-primary">Save</button>
-                            </div>
-                        </form>
-
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 @endsection
@@ -184,7 +159,7 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     $.ajax({
-                        url: "{{ route('Roles.delete') }}",
+                        url: "{{ route('roles.delete') }}",
                         type: "delete",
                         dataType: "json",
                         data: {
@@ -219,13 +194,15 @@
             var form = this;
             var formData = new FormData(form);
             $.ajax({
-                url: "{{ route('Roles.store') }}",
+                url: "{{ route('roles.store') }}",
                 type: "POST",
                 data: formData,
                 processData: false,
                 contentType: false,
                 dataType: "json",
                 success: function (response) {
+                    console.log(response);
+
                     if (response["success"] == true) {
                         Swal.fire("Success!", response['message'], "success").then(() => {
                             $(form).closest('.modal').modal('hide');

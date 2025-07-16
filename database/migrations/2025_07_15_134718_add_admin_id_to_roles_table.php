@@ -10,12 +10,12 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::table('roles', function (Blueprint $table) {
+        // Schema::table('roles', function (Blueprint $table) {
 
-            $table->foreign('admin_id')
-                ->references('id')->on('users')
-                ->onDelete('cascade');
-        });
+        //     $table->foreign('admin_id')
+        //         ->references('id')->on('users')
+        //         ->onDelete('cascade');
+        // });
     }
 
     /**

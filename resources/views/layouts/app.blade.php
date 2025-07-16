@@ -238,6 +238,14 @@
     <script src="{{ asset('assets/libs/sweet-alert/sweetalert2.min.js') }}"></script>
     <script src="{{ asset('assets/libs/sweet-alert/sweet-alert.init.js') }}"></script>
 
+
+    <script type="text/javascript">
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+    </script>
     @yield('customJs')
 </body>
 
