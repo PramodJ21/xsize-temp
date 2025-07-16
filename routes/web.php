@@ -93,7 +93,27 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::post('/users', [MgmtUserController::class, 'store'])->name('mgmt-users.store');
         Route::put('/users/{id}', [MgmtUserController::class, 'update'])->name('mgmt-users.update');
         Route::delete('/users/delete', [MgmtUserController::class, 'delete'])->name('mgmt-users.delete');
+
+        Route::get('/hotels', function () {
+            return view('mgmt.hotels');
+        })->name('hotels');
+        Route::get('/brands', function () {
+            return view('mgmt.brands');
+        })->name('brands');
+        Route::get('/types', function () {
+            return view('mgmt.types');
+        })->name('types');
+
+        Route::get('/unit', function () {
+            return view('mgmt.unit');
+        })->name('unit');
+
+        Route::get('/sizes', function () {
+            return view('mgmt.sizes');
+        })->name('sizes');
+
+        Route::get('/dryDay', function () {
+            return view('mgmt.dryDay');
+        })->name('dryDay');
     });
-
 });
-
