@@ -80,7 +80,6 @@ Route::group(['middleware' => 'auth:admin'], function () {
             return view('mgmt.unit');
         })->name('unit');
 
-
         Route::get('/dryDay', function () {
             return view('mgmt.dryDay');
         })->name('dryDay');
@@ -101,12 +100,13 @@ Route::group(['middleware' => 'auth:admin'], function () {
     Route::get('/globalItem/create', function () {
         return view('globalItem.create');
     })->name('globalItem.create');
+
+
     //ANCHOR - Roles & Permissions
     Route::get('/permissions', [PermissionController::class, 'index'])->name('permissions');
     Route::post('/permissions', [PermissionController::class, 'store'])->name('permissions.store');
     Route::put('/permissions/{id}', [PermissionController::class, 'update'])->name('permissions.update');
     Route::delete('/permissions/delete', [PermissionController::class, 'delete'])->name('permissions.delete');
-
 
     Route::get('/roles', [RoleController::class, 'index'])->name('roles');
     Route::get('/roles/create', [RoleController::class, 'create'])->name('roles.create');
