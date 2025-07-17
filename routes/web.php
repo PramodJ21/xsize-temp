@@ -64,11 +64,11 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::put('/users/{id}', [MgmtUserController::class, 'update'])->name('mgmt-users.update');
         Route::post('/users/delete', [MgmtUserController::class, 'delete'])->name('mgmt-users.delete');
 
-        //sizes
-        Route::get('/sizes', [SizeController::class, 'index'])->name('mgmt-sizes');
-        Route::post('/sizes', [SizeController::class, 'store'])->name('mgmt-sizes.store');
-        Route::put('/sizes/{id}', [SizeController::class, 'update'])->name('mgmt-sizes.update');
-        Route::post('/sizes/delete', [SizeController::class, 'delete'])->name('mgmt-sizes.delete');
+        // //sizes
+        // Route::get('/sizes', [SizeController::class, 'index'])->name('mgmt-sizes');
+        // Route::post('/sizes', [SizeController::class, 'store'])->name('mgmt-sizes.store');
+        // Route::put('/sizes/{id}', [SizeController::class, 'update'])->name('mgmt-sizes.update');
+        // Route::post('/sizes/delete', [SizeController::class, 'delete'])->name('mgmt-sizes.delete');
 
 
         //quantities
