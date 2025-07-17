@@ -1,4 +1,5 @@
 <?php
+use App\Http\Controllers\mgmt\TypeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
@@ -7,7 +8,9 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\mgmt\MgmtAdminController;
 use App\Http\Controllers\mgmt\MgmtUserController;
 use App\Http\Controllers\mgmt\QualityController;
+use App\Http\Controllers\mgmt\BrandController;
 use App\Http\Controllers\mgmt\SizeController;
+
 
 
 
@@ -75,6 +78,17 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::post('/quality/delete', [QualityController::class, 'delete'])->name('mgmt-quality.delete');
 
 
+        //brands
+        Route::get('/types', [TypeController::class, 'index'])->name('mgmt-types');
+        Route::post('/types', [TypeController::class, 'store'])->name('mgmt-types.store');
+        Route::put('/types/{id}', [TypeController::class, 'update'])->name('mgmt-types.update');
+        Route::post('/types/delete', [TypeController::class, 'delete'])->name('mgmt-types.delete');
+
+        Route::get('/brands', [BrandController::class, 'index'])->name('mgmt-brands');
+        Route::post('/brands', [BrandController::class, 'store'])->name('mgmt-brands.store');
+        Route::put('/brands/{id}', [BrandController::class, 'update'])->name('mgmt-brands.update');
+        Route::post('/brands/delete', [BrandController::class, 'delete'])->name('mgmt-brands.delete');
+
 
 
         // Route::get('/quality', function () {
@@ -84,12 +98,12 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::get('/hotels', function () {
             return view('mgmt.hotels');
         })->name('hotels');
-        Route::get('/brands', function () {
-            return view('mgmt.brands');
-        })->name('brands');
-        Route::get('/types', function () {
-            return view('mgmt.types');
-        })->name('types');
+        // Route::get('/brands', function () {
+        //     return view('mgmt.brands');
+        // })->name('brands');
+        // Route::get('/types', function () {
+        //     return view('mgmt.types');
+        // })->name('types');
 
         Route::get('/unit', function () {
             return view('mgmt.unit');

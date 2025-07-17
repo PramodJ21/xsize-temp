@@ -4,18 +4,19 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
     public function up(): void
     {
-        Schema::create('qualities', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
+        Schema::create('trn_brands', function (Blueprint $table) {
+            $table->id('brandId');
+            $table->unsignedBigInteger('typeId');
+            $table->string('brandName', 20);
             $table->boolean('isVisible')->default(1);
             $table->timestamps();
+            $table->foreign('typeId')->references('typeId')->on('trn_types');
         });
     }
 
@@ -24,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('quantities');
+        Schema::dropIfExists('trn_brands');
     }
 };

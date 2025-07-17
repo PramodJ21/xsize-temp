@@ -46,7 +46,7 @@
                         <thead>
                             <tr>
                                 <th scope="col">Sr.No</th>
-                                <th scope="col"> Name</th>
+                                <th scope="col">Name</th>
                                 <th scope="col">Action</th>
                             </tr>
                         </thead>
@@ -60,7 +60,7 @@
                                             </h6>
                                         </td>
                                         <td class="text-center">
-                                            <h6 class="fw-semibold mb-0">{{ $data->name }}</h6>
+                                            <h6 class="fw-semibold mb-0">{{ $data->qualityName }}</h6>
                                         </td>
                                         <td>
                                             <div class="dropdown">
@@ -71,19 +71,19 @@
                                                 <ul class="dropdown-menu">
                                                     <li>
                                                         <a class="dropdown-item text-primary" data-bs-toggle="modal"
-                                                            data-bs-target="#edit{{ $data->id }}" href="javascript:void(0)">
+                                                            data-bs-target="#edit{{ $data->qualityId }}" href="javascript:void(0)">
                                                             <i class="ti ti-pencil"></i> Edit
                                                         </a>
                                                     </li>
                                                     <li>
-                                                        <a class="dropdown-item text-danger sa-confirm" data-id="{{ $data->id }}"
-                                                            data-name="{{ $data->name }}"><i class="ti ti-trash"></i> Delete</a>
+                                                        <a class="dropdown-item text-danger sa-confirm" data-id="{{ $data->qualityId }}"
+                                                            data-name="{{ $data->qualityName }}"><i class="ti ti-trash"></i> Delete</a>
                                                     </li>
                                                 </ul>
                                             </div>
                                         </td>
                                     </tr>
-                                    <div class="modal fade" id="edit{{ $data->id }}" tabindex="-1"
+                                    <div class="modal fade" id="edit{{ $data->qualityId }}" tabindex="-1"
                                         aria-labelledby="exampleModalLabel" aria-hidden="true">
                                         <div class="modal-dialog">
                                             <div class="modal-content">
@@ -93,13 +93,13 @@
                                                         aria-label="Close"></button>
                                                 </div>
                                                 <form method="post" enctype="multipart/form-data"
-                                                    action="{{ route('mgmt-quality.update', $data->id) }}">
+                                                    action="{{ route('mgmt-quality.update', $data->qualityId) }}">
                                                     @csrf
                                                     @method('PUT')
                                                     <div class="modal-body">
                                                         <div class="mb-3">
                                                             <label for="name" class="form-label">Name</label>
-                                                            <input type="text" name="name" value="{{ old('name', $data->name) }}"
+                                                            <input type="text" name="name" value="{{ old('name', $data->qualityName) }}"
                                                                 class="form-control @error('name') is-invalid @enderror">
                                                             @error('name')
                                                                 <div class="invalid-feedback">{{ $message }}</div>

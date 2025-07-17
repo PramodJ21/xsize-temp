@@ -51,7 +51,7 @@
                             </a>
                         </li>
                         <li class="sidebar-item">
-                            <a href="{{ route('types') }}" class="sidebar-link">
+                            <a href="{{ route('mgmt-types') }}" class="sidebar-link">
                                 <i class="ti ti-circle"></i>
                                 <span class="hide-menu">Types</span>
                             </a>
@@ -69,7 +69,7 @@
                             </a>
                         </li>
                         <li class="sidebar-item">
-                            <a href="{{ route('brands') }}" class="sidebar-link">
+                            <a href="{{ route('mgmt-brands') }}" class="sidebar-link">
                                 <i class="ti ti-circle"></i>
                                 <span class="hide-menu">Brands</span>
                             </a>

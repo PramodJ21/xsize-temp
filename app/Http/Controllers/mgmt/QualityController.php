@@ -20,11 +20,11 @@ class QualityController extends Controller
     {
         // dd($request);
         $validator = Validator::make($request->all(), [
-            'name' => 'required|string|max:255|unique:qualities,name|min:3',
+            'name' => 'required|string|max:10|min:3',
         ]);
 
         if ($validator->passes()) {
-            Quality::create(['name' => $request->name]);
+            Quality::create(['qualityName' => $request->name]);
             return response()->json(['success' => true, 'message' => 'Quality created successfully!']);
         } else {
             return response()->json(['success' => false, 'errors' => $validator->errors()]);
@@ -33,27 +33,25 @@ class QualityController extends Controller
 
     public function update(Request $request, $id)
     {
-        $quality = Quality::where('id', $id)->first();
+        $quality = Quality::where('qualityId', $id)->first();
         if (!$quality) {
             return redirect()->back()->with('error', 'Quality not found.');
         }
         $validator = Validator::make($request->all(), [
-            'name' => 'required|string|max:255|unique:qualities,name,' . $id . '|min:3',
+            'name' => 'required|string|min:3|max:10',
         ]);
         if ($validator->fails()) {
-            return response()->json([
-                'status' => false,
-                'errors' => $validator->errors(),
-            ]);
+            return redirect()->back()->withErrors($validator)->withInput();
         }
-        $quality->name = $request->name;
+        $quality->qualityName = $request->name;
         $quality->save();
         return redirect()->back()->with('success', 'Quality updated successfully.');
     }
 
+
     public function delete(Request $request)
     {
-        $quality = Quality::where('id', $request->id)->first();
+        $quality = Quality::where('qualityId', $request->id)->first();
         if (!$quality) {
             return response()->json(['success' => false, 'errors' => 'Quality not found.']);
         }

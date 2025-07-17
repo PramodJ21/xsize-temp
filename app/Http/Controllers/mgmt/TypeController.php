@@ -3,64 +3,59 @@
 namespace App\Http\Controllers\mgmt;
 
 use App\Http\Controllers\Controller;
-use App\Models\mgmt\Type;
+use App\Models\Type;
 use Illuminate\Http\Request;
+use Illuminate\support\Facades\Validator;
+
 
 class TypeController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+
     public function index()
     {
-        return Type::all();
+        $types = Type::where('isVisible', 1)->get();
+        return view('mgmt.types', compact('types'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'typeName' => 'required|string|max:20',
-            'modifyBy' => 'required|integer',
-            'isVisible' => 'required|boolean'
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:20|min:3',
         ]);
-
-        
-
-        return Type::create($validated);
+        if ($validator->passes()) {
+            Type::create(['typeName' => $request->name]);
+            return response()->json(['success' => true, 'message' => 'Type created successfully!']);
+        } else {
+            return response()->json(['success' => false, 'errors' => $validator->errors()]);
+        }
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Type $type)
+    public function update(Request $request, $id)
     {
-        return $type;
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Type $type)
-    {
-        $validated = $request->validate([
-            'typeName' => 'sometimes|required|string|max:20',
-            'modifyBy' => 'sometimes|required|integer',
-            'isVisible' => 'sometimes|required|boolean'
+        $type = Type::where('typeId', $id)->first();
+        if (!$type) {
+            return redirect()->back()->with('error', 'Type not found.');
+        }
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|min:3|max:20',
         ]);
-
-        $type->update($validated);
-        return $type;
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+        $type->typeName = $request->name;
+        $type->save();
+        return redirect()->back()->with('success', 'Type updated successfully.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Type $type)
+
+    public function delete(Request $request)
     {
-        $type->delete();
-        return response()->noContent();
+        $type = Type::where('typeId', $request->id)->first();
+        if (!$type) {
+            return response()->json(['success' => false, 'errors' => 'Type not found.']);
+        }
+        $type->isVisible = 0;
+        $type->save();
+        return response()->json(['success' => true, 'message' => 'Type deleted successfully!']);
     }
 }
