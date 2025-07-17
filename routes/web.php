@@ -101,6 +101,33 @@ Route::group(['middleware' => 'auth:admin'], function () {
         return view('globalItem.create');
     })->name('globalItem.create');
 
+    Route::get('/globalItem/edit', function () {
+        return view('globalItem.edit');
+    })->name('globalItem.edit');
+
+    Route::get('/myItemList/index', function () {
+        return view('myItemList.index');
+    })->name('myItemList.index');
+
+    Route::get('/myItemList/create', function () {
+        return view('myItemList.create');
+    })->name('myItemList.create');
+
+    Route::get('/myItemList/edit', function () {
+        return view('myItemList.edit');
+    })->name('myItemList.edit');
+
+
+    Route::get('/sale/index', function () {
+        return view('sale.index');
+    })->name('sale.index');
+
+    Route::get('/sale/create', function () {
+        return view('sale.create');
+    })->name('sale.create');
+
+
+
 
     //ANCHOR - Roles & Permissions
     Route::get('/permissions', [PermissionController::class, 'index'])->name('permissions');
@@ -114,6 +141,4 @@ Route::group(['middleware' => 'auth:admin'], function () {
     Route::get('/roles/edit/{id}', [RoleController::class, 'edit'])->name('roles.edit');
     Route::put('/roles/{id}', [RoleController::class, 'update'])->name('roles.update');
     Route::delete('/roles/delete', [RoleController::class, 'delete'])->name('roles.delete');
-
-
 });

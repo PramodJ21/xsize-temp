@@ -73,7 +73,7 @@
                         </li>
                         <hr class="m-1">
                         <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
-                            <a href="javascript:void(0)" class="">
+                            <a href="{{ route('sale.index') }}" class="">
                                 <div class="w-75 d-inline-block v-middle">
                                     <h6 class="mb-1 fw-semibold">Sale</h6>
                                 </div>
@@ -268,7 +268,7 @@
                         </li>
                         <hr class="m-1">
                         <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
-                            <a href="javascript:void(0)" class="">
+                            <a href="{{ route('myItemList.index') }}" class="">
                                 <div class="w-75 d-inline-block v-middle">
                                     <h6 class="mb-1 fw-semibold">My Item List</h6>
                                 </div>
