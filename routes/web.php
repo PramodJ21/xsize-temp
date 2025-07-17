@@ -1,14 +1,15 @@
 <?php
-
-use App\Http\Controllers\QualityController;
-use App\Http\Controllers\RoleController;
-use App\Http\Controllers\SizeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\RoleController;
 use App\Http\Controllers\mgmt\MgmtAdminController;
 use App\Http\Controllers\mgmt\MgmtUserController;
-use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\mgmt\QualityController;
+use App\Http\Controllers\mgmt\SizeController;
+
+
 
 
 /*
@@ -72,6 +73,8 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::post('/quality', [QualityController::class, 'store'])->name('mgmt-quality.store');
         Route::put('/quality/{id}', [QualityController::class, 'update'])->name('mgmt-quality.update');
         Route::post('/quality/delete', [QualityController::class, 'delete'])->name('mgmt-quality.delete');
+
+
 
 
         // Route::get('/quality', function () {

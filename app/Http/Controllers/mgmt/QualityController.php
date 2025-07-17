@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\mgmt;
 
+use App\Http\Controllers\Controller;
 use App\Models\Quality;
 use Illuminate\Http\Request;
 use Illuminate\support\Facades\Validator;
