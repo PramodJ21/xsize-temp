@@ -51,8 +51,8 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @if ($quantity->isNotEmpty())
-                                @foreach ($quantity as $key => $data)
+                            @if ($quality->isNotEmpty())
+                                @foreach ($quality as $key => $data)
                                     <tr class="SizeRow">
                                         <td class="text-center">
                                             <h6 class="fw-semibold mb-0">

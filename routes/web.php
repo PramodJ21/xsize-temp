@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\QuantityController;
+use App\Http\Controllers\QualityController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SizeController;
 use Illuminate\Support\Facades\Route;
@@ -68,10 +68,10 @@ Route::group(['middleware' => 'auth:admin'], function () {
 
 
         //quantities
-        Route::get('/quality', [QuantityController::class, 'index'])->name('mgmt-quality');
-        Route::post('/quality', [QuantityController::class, 'store'])->name('mgmt-quality.store');
-        Route::put('/quality/{id}', [QuantityController::class, 'update'])->name('mgmt-quality.update');
-        Route::post('/quality/delete', [QuantityController::class, 'delete'])->name('mgmt-quality.delete');
+        Route::get('/quality', [QualityController::class, 'index'])->name('mgmt-quality');
+        Route::post('/quality', [QualityController::class, 'store'])->name('mgmt-quality.store');
+        Route::put('/quality/{id}', [QualityController::class, 'update'])->name('mgmt-quality.update');
+        Route::post('/quality/delete', [QualityController::class, 'delete'])->name('mgmt-quality.delete');
 
 
         // Route::get('/quality', function () {
