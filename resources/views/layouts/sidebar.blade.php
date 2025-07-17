@@ -24,7 +24,7 @@
                     </a>
                     <ul aria-expanded="false" class="collapse first-level">
                         <!-- form elements -->
-                        @if (Auth::guard('admin')->check() && (Auth::guard('admin')->user()->role === 'superAdmin'))
+                        @if (Auth::guard('admin')->check() && (Auth::guard('admin')->user()->userType === 'superAdmin'))
                             <li class="sidebar-item">
                                 <a href="{{ route('mgmt-admins') }}" class="sidebar-link">
                                     <i class="ti ti-circle"></i>
