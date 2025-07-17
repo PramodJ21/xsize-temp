@@ -10,8 +10,10 @@
                     </div>
                     <div class="col-3">
                         <div class="text-center">
-                            <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#Add"
-                                href="javascript:void(0)"><i class="ti ti-plus"></i> Add New User</a>
+                            @can('create users')
+                                <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#Add"
+                                    href="javascript:void(0)"><i class="ti ti-plus"></i> Add New User</a>
+                            @endcan
                         </div>
                     </div>
                 </div>
@@ -80,16 +82,21 @@
                                                     <i class="ti ti-dots-vertical"></i>
                                                 </a>
                                                 <ul class="dropdown-menu">
-                                                    <li>
-                                                        <a class="dropdown-item text-primary" data-bs-toggle="modal"
-                                                            data-bs-target="#edit{{ $us->id }}" href="javascript:void(0)">
-                                                            <i class="ti ti-pencil"></i> Edit
-                                                        </a>
-                                                    </li>
-                                                    <li>
-                                                        <a class="dropdown-item text-danger sa-confirm" data-id="{{ $us->id }}"
-                                                            data-name="{{ $us->name }}"><i class="ti ti-trash"></i> Delete</a>
-                                                    </li>
+                                                    @can('edit users')
+                                                        <li>
+                                                            <a class="dropdown-item text-primary" data-bs-toggle="modal"
+                                                                data-bs-target="#edit{{ $us->id }}" href="javascript:void(0)">
+                                                                <i class="ti ti-pencil"></i> Edit
+                                                            </a>
+                                                        </li>
+                                                    @endcan
+                                                    @can('delete users')
+                                                        <li>
+                                                            <a class="dropdown-item text-danger sa-confirm" data-id="{{ $us->id }}"
+                                                                data-name="{{ $us->name }}"><i class="ti ti-trash"></i> Delete</a>
+                                                        </li>
+                                                    @endcan
+
                                                 </ul>
                                             </div>
                                         </td>

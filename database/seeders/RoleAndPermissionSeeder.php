@@ -12,63 +12,57 @@ class RoleAndPermissionSeeder extends Seeder
 {
     public function run(): void
     {
-
-        $superAdmin = User::create([
-            'name' => 'SuperAdmin',
-            'email' => 'superadmin@xsize.com',
-            'password' => Hash::make('1234'),
-            'role' => 'superAdmin',
-            'userType' => 'superAdmin',
-        ]);
-
-        $admin = User::create([
-            'name' => 'Admin',
-            'email' => 'admin@xsize.com',
-            'password' => Hash::make('1234'),
-            'role' => 'admin',
-            'userType' => 'admin',
-            'parent_id' => $superAdmin->id,
-        ]);
-
-        $user = User::create([
-            'name' => 'User',
-            'email' => 'user@xsize.com',
-            'password' => Hash::make('1234'),
-            'role' => 'user',
-            'userType' => 'user',
-            'parent_id' => $admin->id,
-        ]);
-
-        $user2 = User::create([
-            'name' => 'User2',
-            'email' => 'user2@xsize.com',
-            'password' => Hash::make('1234'),
-            'role' => 'user',
-            'userType' => 'user',
-            'parent_id' => $admin->id,
-        ]);
-
-        // --------------------------------------------------
-        // 5. Assign the Spatie Role to Each User
-        // --------------------------------------------------
-        // Loop over users and assign roles based on the 'role' field in the users table.
-
-        // --------------------------------------------------
-        // 1. Create Roles with guard_name set to 'web'
-        // --------------------------------------------------
-        $superAdminRole = Role::firstOrCreate(
-            ['name' => 'superAdmin', 'guard_name' => 'web', 'admin_id' => 1]
-        );
-        $adminRole = Role::firstOrCreate(
-            ['name' => 'admin', 'guard_name' => 'web', 'admin_id' => 1]
-        );
-        $userRole = Role::firstOrCreate(
-            ['name' => 'user', 'guard_name' => 'web', 'admin_id' => 1]
+        // 1. Create Users
+        $superAdmin = User::firstOrCreate(
+            ['email' => 'superadmin@xsize.com'],
+            [
+                'name' => 'SuperAdmin',
+                'password' => Hash::make('1234'),
+                'userType' => 'superAdmin',
+            ]
         );
 
-        // --------------------------------------------------
-        // 2. Create Permissions (example permissions)
-        // --------------------------------------------------
+        $admin = User::firstOrCreate(
+            ['email' => 'admin@xsize.com'],
+            [
+                'name' => 'Admin',
+                'password' => Hash::make('1234'),
+                'userType' => 'admin',
+                'parent_id' => $superAdmin->id,
+            ]
+        );
+
+        $user = User::firstOrCreate(
+            ['email' => 'user@xsize.com'],
+            [
+                'name' => 'User',
+                'password' => Hash::make('1234'),
+                'userType' => 'user',
+                'role' => 'user',
+                'parent_id' => $admin->id,
+            ]
+        );
+
+        // 2. Create Roles
+        $superAdminRole = Role::firstOrCreate([
+            'name' => 'superAdmin',
+            'guard_name' => 'admin',
+            'admin_id' => $superAdmin->id,
+        ]);
+
+        $adminRole = Role::firstOrCreate([
+            'name' => 'admin',
+            'guard_name' => 'admin',
+            'admin_id' => $superAdmin->id,
+        ]);
+
+        $userRole = Role::firstOrCreate([
+            'name' => 'user',
+            'guard_name' => 'admin',
+            'admin_id' => $superAdmin->id,
+        ]);
+
+        // 3. Create Permissions
         $permissions = [
             'manage users',
             'edit posts',
@@ -77,32 +71,21 @@ class RoleAndPermissionSeeder extends Seeder
 
         foreach ($permissions as $permissionName) {
             Permission::firstOrCreate(
-                ['name' => $permissionName, 'guard_name' => 'web']
+                ['name' => $permissionName, 'guard_name' => 'admin']
             );
         }
 
-        // --------------------------------------------------
-        // 3. Assign Permissions to Roles
-        // --------------------------------------------------
-        // SuperAdmin gets all permissions
+        // 4. Assign Permissions to Roles
         $superAdminRole->syncPermissions(Permission::all());
 
-        // Admin gets a subset of permissions (customize as needed)
         $adminPermissions = Permission::whereIn('name', ['manage users', 'view dashboard'])->get();
         $adminRole->syncPermissions($adminPermissions);
 
-        // Users get the 'view dashboard' permission
         $userRole->syncPermissions(Permission::where('name', 'view dashboard')->first());
 
-        // --------------------------------------------------
-        // 4. Create Sample Users (if needed)
-        // --------------------------------------------------
-        // Uncomment or modify the below code if you need to recreate the sample users.
-        // $users = User::all();
-        // foreach ($users as $user) {
-        //     if ($user->role) {
-        //         $user->assignRole($user->role);
-        //     }
-        // }
+        // 5. Assign Roles to Users
+        $superAdmin->assignRole('superAdmin');
+        $admin->assignRole('admin');
+        $user->assignRole('user');
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\QuantityController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SizeController;
 use Illuminate\Support\Facades\Route;
@@ -57,14 +58,25 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::get('/users', [MgmtUserController::class, 'index'])->name('mgmt-users');
         Route::post('/users', [MgmtUserController::class, 'store'])->name('mgmt-users.store');
         Route::put('/users/{id}', [MgmtUserController::class, 'update'])->name('mgmt-users.update');
-        Route::delete('/users/delete', [MgmtUserController::class, 'delete'])->name('mgmt-users.delete');
+        Route::post('/users/delete', [MgmtUserController::class, 'delete'])->name('mgmt-users.delete');
 
         //sizes
         Route::get('/sizes', [SizeController::class, 'index'])->name('mgmt-sizes');
         Route::post('/sizes', [SizeController::class, 'store'])->name('mgmt-sizes.store');
         Route::put('/sizes/{id}', [SizeController::class, 'update'])->name('mgmt-sizes.update');
-        Route::delete('/sizes/delete', [SizeController::class, 'delete'])->name('mgmt-users.delete');
+        Route::post('/sizes/delete', [SizeController::class, 'delete'])->name('mgmt-sizes.delete');
 
+
+        //quantities
+        Route::get('/quality', [QuantityController::class, 'index'])->name('mgmt-quality');
+        Route::post('/quality', [QuantityController::class, 'store'])->name('mgmt-quality.store');
+        Route::put('/quality/{id}', [QuantityController::class, 'update'])->name('mgmt-quality.update');
+        Route::post('/quality/delete', [QuantityController::class, 'delete'])->name('mgmt-quality.delete');
+
+
+        // Route::get('/quality', function () {
+        //     return view('mgmt.quality');
+        // })->name('quality');
 
         Route::get('/hotels', function () {
             return view('mgmt.hotels');
@@ -88,9 +100,7 @@ Route::group(['middleware' => 'auth:admin'], function () {
             return view('mgmt.mfgState');
         })->name('mfgState');
 
-        Route::get('/quality', function () {
-            return view('mgmt.quality');
-        })->name('quality');
+
     });
 
     Route::get('/globalItem/index', function () {
