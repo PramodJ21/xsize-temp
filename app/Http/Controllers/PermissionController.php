@@ -42,10 +42,7 @@ class PermissionController extends Controller
         ]);
 
         if ($validator->fails()) {
-            return response()->json([
-                'status' => false,
-                'errors' => $validator->errors(),
-            ]);
+            return redirect()->back()->withErrors($validator)->withInput();
         }
 
         $permission->name = $request->name;

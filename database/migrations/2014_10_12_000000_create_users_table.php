@@ -16,7 +16,8 @@ return new class extends Migration {
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->enum('role', ['superAdmin', 'admin', 'user'])->default('admin');
+            $table->integer('edit_days')->nullable();
+            // $table->enum('role', ['superAdmin', 'admin', 'user'])->default('admin');
             $table->enum('userType', ['superAdmin', 'admin', 'user'])->default('admin');
             $table->unsignedBigInteger('parent_id')->nullable();
             $table->boolean('isActive')->default(1);

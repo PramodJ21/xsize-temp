@@ -24,12 +24,14 @@
                     </a>
                     <ul aria-expanded="false" class="collapse first-level">
                         <!-- form elements -->
-                        <li class="sidebar-item">
-                            <a href="{{ route('mgmt-admins') }}" class="sidebar-link">
-                                <i class="ti ti-circle"></i>
-                                <span class="hide-menu">Admins</span>
-                            </a>
-                        </li>
+                        @if (Auth::guard('admin')->check() && (Auth::guard('admin')->user()->role === 'superAdmin'))
+                            <li class="sidebar-item">
+                                <a href="{{ route('mgmt-admins') }}" class="sidebar-link">
+                                    <i class="ti ti-circle"></i>
+                                    <span class="hide-menu">Admins</span>
+                                </a>
+                            </li>
+                        @endif
                         <li class="sidebar-item">
                             <a href="{{ route('mgmt-users') }}" class="sidebar-link">
                                 <i class="ti ti-circle"></i>
@@ -49,13 +51,13 @@
                             </a>
                         </li>
                         <li class="sidebar-item">
-                            <a href="{{ route('types') }}" class="sidebar-link">
+                            <a href="{{ route('mgmt-types') }}" class="sidebar-link">
                                 <i class="ti ti-circle"></i>
                                 <span class="hide-menu">Types</span>
                             </a>
                         </li>
                         <li class="sidebar-item">
-                            <a href="{{ route('quality') }}" class="sidebar-link">
+                            <a href="{{ route('mgmt-quality') }}" class="sidebar-link">
                                 <i class="ti ti-circle"></i>
                                 <span class="hide-menu">Qualities</span>
                             </a>
@@ -67,7 +69,7 @@
                             </a>
                         </li>
                         <li class="sidebar-item">
-                            <a href="{{ route('brands') }}" class="sidebar-link">
+                            <a href="{{ route('mgmt-brands') }}" class="sidebar-link">
                                 <i class="ti ti-circle"></i>
                                 <span class="hide-menu">Brands</span>
                             </a>
@@ -101,12 +103,14 @@
                                 <span class="hide-menu">Roles</span>
                             </a>
                         </li>
-                        <li class="sidebar-item">
-                            <a href="{{ route('permissions') }}" class="sidebar-link">
-                                <i class="ti ti-shopping-cart"></i>
-                                <span class="hide-menu">Permissions</span>
-                            </a>
-                        </li>
+                        @can('manage permissions')
+                            <li class="sidebar-item">
+                                <a href="{{ route('permissions') }}" class="sidebar-link">
+                                    <i class="ti ti-shopping-cart"></i>
+                                    <span class="hide-menu">Permissions</span>
+                                </a>
+                            </li>
+                        @endcan
                     </ul>
                 </li>
                 <!-- ============================= -->

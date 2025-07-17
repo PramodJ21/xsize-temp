@@ -6,13 +6,7 @@
             <div class="card-body px-4 py-3">
                 <div class="row align-items-center">
                     <div class="col-9">
-                        <h4 class="fw-semibold mb-0">Roles</h4>
-                    </div>
-                    <div class="col-3">
-                        <div class="text-center">
-                            <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#Add"
-                                href="javascript:void(0)"><i class="ti ti-plus"></i> Add New Role</a>
-                        </div>
+                        <h4 class="fw-semibold mb-0">Add Role</h4>
                     </div>
                 </div>
             </div>

@@ -13,31 +13,25 @@ use Spatie\Permission\Models\Role;
 
 class MgmtUserController extends Controller
 {
+
+    public function __construct()
+    {
+        $this->middleware('permission:view users')->only('index');
+        $this->middleware('permission:create users')->only('store');
+        $this->middleware('permission:edit users')->only('update');
+        $this->middleware('permission:delete users')->only('delete');
+    }
     public function index()
     {
         $admin = Auth::user();
-        // if ($admin->userType === 'admin') {
-        //     $users = User::with('parentAdmin')
-        //         ->where('userType', 'user')
-        //         ->where('parent_id', $admin->id)
-        //         ->latest('id')
-        //         ->paginate(10);
-        // } elseif ($admin->userType === 'superAdmin') {
-        //     $users = User::with('parentAdmin')
-        //         ->where('userType', 'user')
-        //         ->latest('id')
-        //         ->paginate(10);
-        // }
-
-
         if ($admin->userType === 'admin') {
-            $users = User::with(['parentAdmin', 'roles']) // eager load roles
+            $users = User::with(['parentAdmin', 'roles'])
                 ->where('userType', 'user')
                 ->where('parent_id', $admin->id)
                 ->latest('id')
                 ->paginate(10);
         } elseif ($admin->userType === 'superAdmin') {
-            $users = User::with(['parentAdmin', 'roles']) // eager load roles
+            $users = User::with(['parentAdmin', 'roles']) 
                 ->where('userType', 'user')
                 ->latest('id')
                 ->paginate(10);
