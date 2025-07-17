@@ -33,8 +33,8 @@
         <!-- Sidebar Start -->
         @if (
                 Auth::guard('admin')->check() &&
-                (Auth::guard('admin')->user()->role === 'superAdmin' ||
-                    Auth::guard('admin')->user()->role === 'admin')
+                (Auth::guard('admin')->user()->userType === 'superAdmin' ||
+                    Auth::guard('admin')->user()->userType === 'admin')
             )
                     @include('layouts.sidebar')
         @endif
