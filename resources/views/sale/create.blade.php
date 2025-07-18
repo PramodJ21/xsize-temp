@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container-fluid" >
+<div class="container-fluid" style="max-width: -webkit-fill-available;;">
     <div class="row">
 
 
 
         <div class="col-lg-12">
             <div class="page-title-box d-flex align-items-center justify-content-between">
-                <h4 class="mb-0">Add New Sale Entry</h4>
+                <h4 class="mb-2">Add New Sale Entry</h4>
 
             </div>
         </div>
@@ -22,15 +22,15 @@
                         @csrf
 
                         <!-- Basic Information Section -->
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                                <div class="mb-3">
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <div class=" d-flex justify-content-around">
                                     <label for="gi_date" class="form-label">Date</label>
-                                    <input type="text" class="form-control form-control-sm date-picker" id="gi_date" name="gi_date" value="{{ date('Y-m-d') }}" readonly>
+                                    <input type="text" class="form-control form-control-sm date-picker mx-2" id="gi_date" name="gi_date" value="{{ date('Y-m-d') }}" readonly>
                                 </div>
                             </div>
-                            <div class="col-md-6 text-end">
-                                <button type="submit" class="btn btn-success me-2">
+                            <div class="col-md-9 text-end">
+                                <button type="submit" class="btn btn-success btn-sm me-2">
                                     Submit
                                 </button>
 
@@ -45,57 +45,81 @@
                                 <div class="border p-3 rounded">
                                     <h5 class="card-title mb-3">Item Details</h5>
 
-
-                                    <div class="mb-3">
-                                        <label for="m_name" class="form-label">Item Name</label>
-                                        <input type="text" class="form-control form-control-sm autocomplete" id="m_name" name="m_name"
-                                            placeholder=""
-                                            autocomplete="off" onfocus="this.select();">
-                                        <small class="text-muted"></small>
-                                    </div>
-
-                                    <div class="mb-3">
-                                        <label for="m_size" class="form-label">Size</label>
-                                        <select class="form-select form-select-sm" id="m_size" name="m_size" onchange="setRate();">
-                                            <option value="">Select Size</option>
-                                        </select>
-                                    </div>
-
-                                    <div class="mb-3">
-                                        <label class="form-label">Stock</label>
-                                        <div class="input-group">
-                                            <input type="text" class="form-control form-control-sm" id="m_stock" name="m_stock" readonly>
-
+                                    <div class="row mb-1 align-items-center">
+                                        <div class="col-3">
+                                            <label for="m_name" class="form-label">Item Name</label>
+                                        </div>
+                                        <div class="col-9">
+                                            <input type="text" class="form-control form-control-sm autocomplete" id="m_name" name="m_name"
+                                                placeholder="" autocomplete="off" onfocus="this.select();">
+                                            <small class="text-muted"></small>
                                         </div>
                                     </div>
 
-                                    <div class="mb-3">
-                                        <label for="m_rate" class="form-label">Rate</label>
-                                        <input type="text" class="form-control form-control-sm" id="m_rate" name="m_rate" readonly>
+                                    <div class="row mb-1 align-items-center">
+                                        <div class="col-3">
+                                            <label for="m_size" class="form-label">Size</label>
+                                        </div>
+                                        <div class="col-9">
+                                            <select class="form-select form-select-sm" id="m_size" name="m_size" onchange="setRate();">
+                                                <option value="">Select Size</option>
+                                            </select>
+                                        </div>
                                     </div>
 
-                                    <div class="mb-3">
-                                        <label for="m_fqty" class="form-label">Free Qty</label>
-                                        <input type="text" class="form-control form-control-sm" id="m_fqty" name="m_fqty"
-                                            placeholder="e.g. 2 bottles & 5 pegs as 2.05"
-                                            onfocus="this.select();">
+                                    <div class="row mb-1 align-items-center">
+                                        <div class="col-3">
+                                            <label class="form-label">Stock</label>
+                                        </div>
+                                        <div class="col-9">
+                                            <div class="input-group">
+                                                <input type="text" class="form-control form-control-sm" id="m_stock" name="m_stock" readonly>
+                                            </div>
+                                        </div>
                                     </div>
 
-                                    <div class="mb-3">
-                                        <label for="m_sqty" class="form-label">Sale Qty</label>
-                                        <input type="text" class="form-control form-control-sm" id="m_sqty" name="m_sqty"
-                                            placeholder="e.g. 2 bottles & 5 pegs as 2.05"
-                                            onfocus="this.select();" onkeyup="addRecordOnEnter(event);">
+                                    <div class="row mb-1 align-items-center">
+                                        <div class="col-3">
+                                            <label for="m_rate" class="form-label">Rate</label>
+                                        </div>
+                                        <div class="col-9">
+                                            <input type="text" class="form-control form-control-sm" id="m_rate" name="m_rate" readonly>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-1">
+                                        <div class="d-flex justify-content-between">
+                                            <div class="row align-items-center">
+                                                <div class="col-5">
+                                                    <label for="m_fqty" class="form-label">Free Qty</label>
+                                                </div>
+                                                <div class="col-7">
+                                                    <input type="text" class="form-control form-control-sm" id="m_fqty" name="m_fqty"
+                                                        placeholder="e.g. 2 bottles & 5 pegs as 2.05"
+                                                        onfocus="this.select();">
+                                                </div>
+                                            </div>
+                                            <div class="row align-items-center">
+                                                <div class="col-5">
+                                                    <label for="m_sqty" class="form-label">Sale Qty</label>
+                                                </div>
+                                                <div class="col-7">
+                                                    <input type="text" class="form-control form-control-sm" id="m_sqty" name="m_sqty"
+                                                        placeholder="e.g. 2 bottles & 5 pegs as 2.05"
+                                                        onfocus="this.select();" onkeyup="addRecordOnEnter(event);">
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
 
                                     <div class="d-flex justify-content-between mt-4">
-                                        <button type="button" class="btn btn-warning" id="m_btn1" onclick="addItem()" disabled>
+                                        <button type="button" class="btn btn-sm btn-warning text-dark" id="m_btn1" onclick="addItem()" disabled>
                                             Add
                                         </button>
-                                        <button type="button" class="btn btn-info" id="m_btn2" onclick="modifyItem()" disabled>
+                                        <button type="button" class="btn btn-sm btn-warning text-dark" id="m_btn2" onclick="modifyItem()" disabled>
                                             Modify
                                         </button>
-                                        <button type="button" class="btn btn-danger" id="m_btn3" onclick="deleteItem()" disabled>
+                                        <button type="button" class="btn btn-sm btn-warning text-dark" id="m_btn3" onclick="deleteItem()" disabled>
                                             Delete
                                         </button>
                                     </div>
@@ -108,15 +132,15 @@
 
                                     <div class="row mb-3">
                                         <div class="col-md-6">
-                                            <div class="input-group">
-                                                <span class="input-group-text">Total Items:</span>
-                                                <input class="form-control form-control-sm" type="text" id="totitem" name="totitem" value="0" readonly>
+                                            <div class="input-group input-group-sm" >
+                                                <span class="input-group-text py-1">Total Items:</span>
+                                                <input class="form-control form-control-sm py-1" type="text" id="totitem" name="totitem" value="0" readonly>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="input-group">
-                                                <span class="input-group-text">Total Amount:</span>
-                                                <input class="form-control form-control-sm" type="text" id="totamt" name="totamt" value="0" readonly>
+                                                <span class="input-group-text py-1">Total Amount:</span>
+                                                <input class="form-control form-control-sm py-1" type="text" id="totamt" name="totamt" value="0" readonly>
                                             </div>
                                         </div>
                                     </div>
@@ -158,8 +182,6 @@
 
 @push('styles')
 <style>
-  
-
     .autocomplete {
         position: relative;
     }

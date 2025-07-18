@@ -1,4 +1,5 @@
 <?php
+
 use App\Http\Controllers\mgmt\TypeController;
 use App\Http\Controllers\mgmt\UnitController;
 use App\Http\Controllers\mgmt\CaseController;
@@ -128,8 +129,6 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::get('/mfgState', function () {
             return view('mgmt.mfgState');
         })->name('mfgState');
-
-
     });
 
     Route::get('/globalItem/index', function () {
@@ -164,6 +163,41 @@ Route::group(['middleware' => 'auth:admin'], function () {
     Route::get('/sale/create', function () {
         return view('sale.create');
     })->name('sale.create');
+
+    Route::get('/sale/view', function () {
+        return view('sale.view');
+    })->name('sale.view');
+
+    Route::get('/sale/edit', function () {
+        return view('sale.edit');
+    })->name('sale.edit');
+
+
+    Route::get('/purchase/index', function () {
+        return view('purchase.index');
+    })->name('purchase.index');
+
+    Route::get('/purchase/create', function () {
+        return view('purchase.create');
+    })->name('purchase.create');
+
+    Route::get('/purchase/view', function () {
+        return view('purchase.view');
+    })->name('purchase.view');
+
+    Route::get('/purchase/edit', function () {
+        return view('purchase.edit');
+    })->name('purchase.edit');
+
+
+    Route::get('/flr3a/index', function () {
+        return view('flr3a.index');
+    })->name('flr3a.index');
+
+
+     Route::get('/flr3a/report', function () {
+        return view('flr3a.report');
+    })->name('flr3a.report');
 
 
 
