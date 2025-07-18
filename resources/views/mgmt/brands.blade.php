@@ -230,7 +230,7 @@
         });
 
 
-        $('#qualityForm').submit(function (event) {
+        $('#BrandForm').submit(function (event) {
             event.preventDefault();
             var form = this;
             var formData = new FormData(form);
@@ -250,8 +250,8 @@
                             location.reload();
                         });
                     } else {
-                        $('#qualityForm .form-control').removeClass('is-invalid');
-                        $('#qualityForm .invalid-feedback').remove();
+                        $('#BrandForm .form-control').removeClass('is-invalid');
+                        $('#BrandForm .invalid-feedback').remove();
                         if (response.errors) {
                             $.each(response.errors, function (field, messages) {
                                 const input = $(`[name="${field}"]`);

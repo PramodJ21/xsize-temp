@@ -25,7 +25,7 @@ class UserController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:admins,email,' . Auth::guard('admin')->id(),
+            'email' => 'required|email|max:255|unique:users,email,' . Auth::guard('admin')->id(),
         ]);
         $user = Auth::guard('admin')->user();
         $user->name = $request->name;

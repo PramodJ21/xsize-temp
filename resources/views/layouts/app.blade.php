@@ -12,11 +12,19 @@
     <meta name="keywords" content="Mordenize" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <link rel="shortcut icon" type="image/png" href="{{ asset('assets/images/logos/favicon.ico')}} " />
-    <link rel="stylesheet" href="{{ asset('assets/libs/owl.carousel/dist/assets/owl.carousel.min.css')}} ">
+    <!-- <link rel="stylesheet" href="{{ asset('assets/libs/owl.carousel/dist/assets/owl.carousel.min.css')}} "> -->
     <link id="themeColors" rel="stylesheet" href="{{ asset('assets/css/style.min.css')}} " />
     <link rel="stylesheet" href="{{ asset('assets/libs/sweet-alert/sweetalert2.min.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @yield('customCss')
+    <style>
+        .nosidebar {
+            padding-top: 75px !important;
+        }
+    </style>
 
 </head>
 
@@ -36,7 +44,7 @@
                 (Auth::guard('admin')->user()->userType === 'superAdmin' ||
                     Auth::guard('admin')->user()->userType === 'admin')
             )
-                    @include('layouts.sidebar')
+                @include('layouts.sidebar')
         @endif
         <!--  Sidebar End -->
         <div class="body-wrapper">
@@ -220,7 +228,6 @@
             </div>
         </nav>
     </div>
-
     <!-- Import Js Files -->
     <script src="{{ asset('assets/libs/jquery/dist/jquery.min.js') }}"></script>
     <script src="{{ asset('assets/libs/simplebar/dist/simplebar.min.js') }}"></script>
@@ -233,12 +240,10 @@
 
     <script src="{{ asset('assets/js/custom.js') }}"></script>
     <!-- current page js files -->
-    <script src="{{ asset('assets/libs/owl.carousel/dist/owl.carousel.min.js') }}"></script>
-    <script src="{{ asset('assets/libs/apexcharts/dist/apexcharts.min.js') }}"></script>
+    <!-- <script src="{{ asset('assets/libs/owl.carousel/dist/owl.carousel.min.js') }}"></script> -->
+    <!-- <script src="{{ asset('assets/libs/apexcharts/dist/apexcharts.min.js') }}"></script> -->
     <script src="{{ asset('assets/libs/sweet-alert/sweetalert2.min.js') }}"></script>
     <script src="{{ asset('assets/libs/sweet-alert/sweet-alert.init.js') }}"></script>
-
-
     <script type="text/javascript">
         $.ajaxSetup({
             headers: {
@@ -246,6 +251,7 @@
             }
         });
     </script>
+
     @yield('customJs')
 </body>
 

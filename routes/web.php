@@ -1,4 +1,5 @@
 <?php
+use App\Http\Controllers\GlobalItemController;
 use App\Http\Controllers\mgmt\TypeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
@@ -120,13 +121,17 @@ Route::group(['middleware' => 'auth:admin'], function () {
 
     });
 
-    Route::get('/globalItem/index', function () {
-        return view('globalItem.index');
-    })->name('globalItem.index');
 
-    Route::get('/globalItem/create', function () {
-        return view('globalItem.create');
-    })->name('globalItem.create');
+    Route::get('/getdata', [GlobalItemController::class, 'getdata'])->name('globalItem.getdata');
+
+
+
+    Route::group(['prefix' => 'globalItem'], function () {
+        Route::get('/index', [GlobalItemController::class, 'index'])->name('globalItem.index');
+        Route::get('/create', [GlobalItemController::class, 'create'])->name('globalItem.create');
+
+
+    });
 
     Route::get('/globalItem/edit', function () {
         return view('globalItem.edit');

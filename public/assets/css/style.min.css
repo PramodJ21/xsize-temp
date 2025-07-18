@@ -41375,7 +41375,7 @@ fieldset:disabled .btn {
 #main-wrapper[data-layout=horizontal][data-sidebar-position=fixed] .body-wrapper>.container-sm,
 #main-wrapper[data-layout=horizontal][data-sidebar-position=fixed] .body-wrapper>.container-xl,
 #main-wrapper[data-layout=horizontal][data-sidebar-position=fixed] .body-wrapper>.container-xxl {
-    padding-top: 115px !important;
+    padding-top: 115px;
     padding: 15px
 }
 
@@ -41428,7 +41428,7 @@ fieldset:disabled .btn {
     #main-wrapper[data-layout=horizontal][data-sidebar-position=fixed] .body-wrapper>.container-sm,
     #main-wrapper[data-layout=horizontal][data-sidebar-position=fixed] .body-wrapper>.container-xl,
     #main-wrapper[data-layout=horizontal][data-sidebar-position=fixed] .body-wrapper>.container-xxl {
-        padding-top: 150px !important
+        padding-top: 150px;
     }
 
     #main-wrapper[data-layout=horizontal] .left-sidebar {
