@@ -17,27 +17,27 @@
                 </div>
             </div>
         </div>
-        @if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
-            <strong>{{ session('success') }}</strong>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
+        @if (session('success'))
+            <div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
+                <strong>{{ session('success') }}</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
         @endif
-        @if(session('error'))
-        <div class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
-            <strong>{{ session('error') }}</strong>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
+        @if (session('error'))
+            <div class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
+                <strong>{{ session('error') }}</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
         @endif
-        @if($errors->any())
-        <div class="alert alert-danger alert-dismissible fade show">
-            <ul class="mb-0">
-                @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
+        @if ($errors->any())
+            <div class="alert alert-danger alert-dismissible fade show">
+                <ul class="mb-0">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
         @endif
         <div class="product-list">
             <div class="card">
@@ -51,77 +51,80 @@
                             </tr>
                         </thead>
                         <tbody>
-                                @if ($types->isNotEmpty())
-                                    @foreach ($types as $key => $data)
-                                        <tr class="SizeRow">
-                                            <td class="text-center">
-                                                <h6 class="fw-semibold mb-0">
-                                                    {{ $key + 1 }}
-                                                </h6>
-                                            </td>
-                                            <td class="text-center">
-                                                <h6 class="fw-semibold mb-0">{{ $data->typeName }}</h6>
-                                            </td>
-                                            <td>
-                                                <div class="dropdown">
-                                                    <a class="fs-6 text-muted" href="javascript:void(0)" data-bs-toggle="dropdown"
-                                                        aria-expanded="false" data-bs-placement="top" data-bs-title="Options">
-                                                        <i class="ti ti-dots-vertical"></i>
-                                                    </a>
-                                                    <ul class="dropdown-menu">
-                                                        <li>
-                                                            <a class="dropdown-item text-primary" data-bs-toggle="modal"
-                                                                data-bs-target="#edit{{ $data->typeId }}" href="javascript:void(0)">
-                                                                <i class="ti ti-pencil"></i> Edit
-                                                            </a>
-                                                        </li>
-                                                        <li>
-                                                            <a class="dropdown-item text-danger sa-confirm" data-id="{{ $data->typeId }}"
-                                                                data-name="{{ $data->typeName }}"><i class="ti ti-trash"></i> Delete</a>
-                                                        </li>
-                                                    </ul>
+                            @if ($types->isNotEmpty())
+                                @foreach ($types as $key => $data)
+                                    <tr class="SizeRow">
+                                        <td class="text-center">
+                                            <h6 class="fw-semibold mb-0">
+                                                {{ $key + 1 }}
+                                            </h6>
+                                        </td>
+                                        <td class="text-center">
+                                            <h6 class="fw-semibold mb-0">{{ $data->typeName }}</h6>
+                                        </td>
+                                        <td>
+                                            <div class="dropdown">
+                                                <a class="fs-6 text-muted" href="javascript:void(0)" data-bs-toggle="dropdown"
+                                                    aria-expanded="false" data-bs-placement="top" data-bs-title="Options">
+                                                    <i class="ti ti-dots-vertical"></i>
+                                                </a>
+                                                <ul class="dropdown-menu">
+                                                    <li>
+                                                        <a class="dropdown-item text-primary" data-bs-toggle="modal"
+                                                            data-bs-target="#edit{{ $data->typeId }}" href="javascript:void(0)">
+                                                            <i class="ti ti-pencil"></i> Edit
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a class="dropdown-item text-danger sa-confirm"
+                                                            data-id="{{ $data->typeId }}" data-name="{{ $data->typeName }}"><i
+                                                                class="ti ti-trash"></i>
+                                                            Delete</a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <div class="modal fade" id="edit{{ $data->typeId }}" tabindex="-1"
+                                        aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="exampleModalLabel">New type</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                        aria-label="Close"></button>
                                                 </div>
-                                            </td>
-                                        </tr>
-                                        <div class="modal fade" id="edit{{ $data->typeId }}" tabindex="-1"
-                                            aria-labelledby="exampleModalLabel" aria-hidden="true">
-                                            <div class="modal-dialog">
-                                                <div class="modal-content">
-                                                    <div class="modal-header">
-                                                        <h5 class="modal-title" id="exampleModalLabel">New type</h5>
-                                                        <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                                            aria-label="Close"></button>
+                                                <form method="post" enctype="multipart/form-data"
+                                                    action="{{ route('mgmt-types.update', $data->typeId) }}">
+                                                    @csrf
+                                                    @method('PUT')
+                                                    <div class="modal-body">
+                                                        <div class="mb-3">
+                                                            <label for="name" class="form-label">Name</label>
+                                                            <input type="text" name="name"
+                                                                value="{{ old('name', $data->typeName) }}"
+                                                                class="form-control @error('name') is-invalid @enderror" required>
+                                                            @error('name')
+                                                                <div class="invalid-feedback">{{ $message }}</div>
+                                                            @enderror
+                                                        </div>
                                                     </div>
-                                                    <form method="post" enctype="multipart/form-data"
-                                                        action="{{ route('mgmt-types.update', $data->typeId) }}">
-                                                        @csrf
-                                                        @method('PUT')
-                                                        <div class="modal-body">
-                                                            <div class="mb-3">
-                                                                <label for="name" class="form-label">Name</label>
-                                                                <input type="text" name="name" value="{{ old('name', $data->typeName) }}"
-                                                                    class="form-control @error('name') is-invalid @enderror">
-                                                                @error('name')
-                                                                    <div class="invalid-feedback">{{ $message }}</div>
-                                                                @enderror
-                                                            </div>
-                                                        </div>
-                                                        <div class="modal-footer">
-                                                            <button type="button" class="btn btn-secondary"
-                                                                data-bs-dismiss="modal">No</button>
-                                                            <button type="submit" class="btn btn-primary">Save</button>
-                                                        </div>
-                                                    </form>
-                                                </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary"
+                                                            data-bs-dismiss="modal">No</button>
+                                                        <button type="submit" class="btn btn-primary">Save</button>
+                                                    </div>
+                                                </form>
                                             </div>
                                         </div>
-                                    @endforeach
-                                @else
-                                    <tr>
-                                        <td colspan="5"> No Data Found !</td>
-                                    </tr>
-                                @endif
-                            </tbody>
+                                    </div>
+                                @endforeach
+                            @else
+                                <tr>
+                                    <td colspan="5"> No Data Found !</td>
+                                </tr>
+                            @endif
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -138,7 +141,7 @@
                             <div class="modal-body">
                                 <div class="mb-3">
                                     <label for="name" class="form-label">Type Name</label>
-                                    <input type="text" name="name" id="name" class="form-control" aria-describedby="emailHelp">
+                                    <input type="text" name="name" id="name" class="form-control" required>
                                     <p></p>
                                 </div>
                             </div>
@@ -179,17 +182,20 @@
                         success: function (response) {
                             if (response.success) {
                                 Swal.fire("Deleted!", response.message, "success").then(() => {
-                                    $(`.sa-confirm[data-id='${Id}']`).closest(".SizeRow").remove();
+                                    $(`.sa-confirm[data-id='${Id}']`).closest(
+                                        ".SizeRow").remove();
                                     setTimeout(function () {
                                         location.reload();
                                     }, 1000);
                                 });
                             } else {
-                                Swal.fire("Error!", "Something went wrong. Please try again.", "error");
+                                Swal.fire("Error!", "Something went wrong. Please try again.",
+                                    "error");
                             }
                         },
                         error: function (xhr, status, error) {
-                            Swal.fire("Error!", "Something went wrong. Please try again.", "error");
+                            Swal.fire("Error!", "Something went wrong. Please try again.",
+                                "error");
                             console.error("AJAX Error:", error);
                         },
                     });

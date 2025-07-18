@@ -51,6 +51,12 @@
                             </a>
                         </li>
                         <li class="sidebar-item">
+                            <a href="{{ route('mgmt-cases') }}" class="sidebar-link">
+                                <i class="ti ti-circle"></i>
+                                <span class="hide-menu">Case</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
                             <a href="{{ route('mgmt-types') }}" class="sidebar-link">
                                 <i class="ti ti-circle"></i>
                                 <span class="hide-menu">Types</span>
@@ -63,7 +69,7 @@
                             </a>
                         </li>
                         <li class="sidebar-item">
-                            <a href="{{ route('unit') }}" class="sidebar-link">
+                            <a href="{{ route('mgmt-units') }}" class="sidebar-link">
                                 <i class="ti ti-circle"></i>
                                 <span class="hide-menu">Units</span>
                             </a>

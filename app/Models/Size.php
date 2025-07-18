@@ -7,5 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Size extends Model
 {
-    use HasFactory;
+    protected $table = 'trn_sizes';
+
+    protected $primaryKey = 'sizeId';
+    protected $fillable = [
+        'sizeML',
+        'isVisible'
+    ];
 }

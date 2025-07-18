@@ -1,5 +1,7 @@
 <?php
 use App\Http\Controllers\mgmt\TypeController;
+use App\Http\Controllers\mgmt\UnitController;
+use App\Http\Controllers\mgmt\CaseController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
@@ -66,9 +68,9 @@ Route::group(['middleware' => 'auth:admin'], function () {
 
         // //sizes
         Route::get('/sizes', [SizeController::class, 'index'])->name('mgmt-sizes');
-        // Route::post('/sizes', [SizeController::class, 'store'])->name('mgmt-sizes.store');
-        // Route::put('/sizes/{id}', [SizeController::class, 'update'])->name('mgmt-sizes.update');
-        // Route::post('/sizes/delete', [SizeController::class, 'delete'])->name('mgmt-sizes.delete');
+        Route::post('/sizes', [SizeController::class, 'store'])->name('mgmt-sizes.store');
+        Route::put('/sizes/{id}', [SizeController::class, 'update'])->name('mgmt-sizes.update');
+        Route::post('/sizes/delete', [SizeController::class, 'delete'])->name('mgmt-sizes.delete');
 
 
         //quantities
@@ -89,6 +91,16 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::put('/brands/{id}', [BrandController::class, 'update'])->name('mgmt-brands.update');
         Route::post('/brands/delete', [BrandController::class, 'delete'])->name('mgmt-brands.delete');
 
+        //unit
+        Route::get('/units', [UnitController::class, 'index'])->name('mgmt-units');
+        Route::post('/units', [UnitController::class, 'store'])->name('mgmt-units.store');
+        Route::put('/units/{id}', [UnitController::class, 'update'])->name('mgmt-units.update');
+        Route::post('/units/delete', [UnitController::class, 'delete'])->name('mgmt-units.delete');
+
+        Route::get('/cases', [CaseController::class, 'index'])->name('mgmt-cases');
+        Route::post('/cases', [CaseController::class, 'store'])->name('mgmt-cases.store');
+        Route::put('/cases/{id}', [CaseController::class, 'update'])->name('mgmt-cases.update');
+        Route::post('/cases/delete', action: [CaseController::class, 'delete'])->name('mgmt-cases.delete');
 
 
         // Route::get('/quality', function () {
@@ -105,9 +117,9 @@ Route::group(['middleware' => 'auth:admin'], function () {
         //     return view('mgmt.types');
         // })->name('types');
 
-        Route::get('/unit', function () {
-            return view('mgmt.unit');
-        })->name('unit');
+        // Route::get('/units', function () {
+        //     return view('mgmt.units');
+        // })->name('unit');
 
         Route::get('/dryDay', function () {
             return view('mgmt.dryDay');

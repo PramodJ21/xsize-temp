@@ -46,7 +46,6 @@
                         <thead>
                             <tr>
                                 <th scope="col">Sr.No</th>
-                                <th scope="col">Name</th>
                                 <th scope="col">Size</th>
                                 <th scope="col">Actions</th>
                             </tr>
@@ -57,15 +56,12 @@
                                     <tr class="SizeRow">
                                         <td class="text-center">
                                             <h6 class="fw-semibold mb-0">
-                                                {{ ($sizes->currentPage() - 1) * $sizes->perPage() + $key + 1 }}
+                                                {{ $key + 1 }}
                                             </h6>
-                                        </td>
-                                        <td class="text-center">
-                                            <h6 class="fw-semibold mb-0">{{ $us->name }}</h6>
                                         </td>
                                         <td>
                                             <div class="d-flex justify-content-center align-items-center gap-2">
-                                                <span class="badge bg-danger rounded-3 fw-semibold">{{ $us->size }}</span>
+                                                <span class="badge bg-danger rounded-3 fw-semibold">{{ $us->sizeML }} ML</span>
                                             </div>
                                         </td>
                                         <td>
@@ -77,19 +73,19 @@
                                                 <ul class="dropdown-menu">
                                                     <li>
                                                         <a class="dropdown-item text-primary" data-bs-toggle="modal"
-                                                            data-bs-target="#edit{{ $us->usId }}" href="javascript:void(0)">
+                                                            data-bs-target="#edit{{ $us->sizeId }}" href="javascript:void(0)">
                                                             <i class="ti ti-pencil"></i> Edit
                                                         </a>
                                                     </li>
                                                     <li>
-                                                        <a class="dropdown-item text-danger sa-confirm" data-id="{{ $us->usId }}"
-                                                            data-name="{{ $us->usName }}"><i class="ti ti-trash"></i> Delete</a>
+                                                        <a class="dropdown-item text-danger sa-confirm" data-id="{{ $us->sizeId }}"
+                                                            data-name="{{ $us->sizeML }}"><i class="ti ti-trash"></i> Delete</a>
                                                     </li>
                                                 </ul>
                                             </div>
                                         </td>
                                     </tr>
-                                    <div class="modal fade" id="edit{{ $us->usId }}" tabindex="-1"
+                                    <div class="modal fade" id="edit{{ $us->sizeId }}" tabindex="-1"
                                         aria-labelledby="exampleModalLabel" aria-hidden="true">
                                         <div class="modal-dialog">
                                             <div class="modal-content">
@@ -98,45 +94,18 @@
                                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                         aria-label="Close"></button>
                                                 </div>
-                                                <form method="post" enctype="multipart/form-data" action="">
+                                                <form method="post" enctype="multipart/form-data" 
+                                                action="{{ route('mgmt-sizes.update', $us->sizeId) }}">
                                                     @csrf
                                                     @method('PUT')
                                                     <div class="modal-body">
                                                         <div class="mb-3">
                                                             <label for="name" class="form-label">Name</label>
-                                                            <input type="text" name="name" value="{{ old('name', $us->catName) }}"
+                                                            <input type="text" name="name" value="{{ old('name', $us->sizeML) }}"
                                                                 class="form-control @error('name') is-invalid @enderror">
                                                             @error('name')
                                                                 <div class="invalid-feedback">{{ $message }}</div>
                                                             @enderror
-                                                            <input type="hidden" name="id" value="{{ $us->catId }}">
-                                                        </div>
-
-
-                                                        <div class="mb-3">
-                                                            <label for="image" class="form-label">Image</label>
-                                                            <input hidden type="text" name="image" id="image-{{ $us->catId }}"
-                                                                value="{{ old('image', $us->catImg) }}"
-                                                                class="form-control @error('image') is-invalid @enderror">
-                                                            @error('image')
-                                                                <div class="invalid-feedback d-block">{{ $message }}</div>
-                                                            @enderror
-
-                                                            <div class="dropzone dz-clickable mb-2 flex-wrap"
-                                                                id="dropzone-{{ $us->catId }}" data-cat-id="{{ $us->catId }}">
-                                                                <div class="dz-default dz-message">
-                                                                    <button class="dz-button" type="button">Drop files here or click
-                                                                        to
-                                                                        upload</button>
-                                                                </div>
-                                                            </div>
-                                                            @if (!empty($us->catImg))
-                                                                <img src="{{ asset('uploads/categories/' . $us->catImg) }}"
-                                                                    alt="Category Image" class="rounded-circle" width="50" height="50"
-                                                                    style="object-fit: cover;">
-                                                            @else
-                                                                <span class="text-muted">No Image</span>
-                                                            @endif
                                                         </div>
                                                     </div>
                                                     <div class="modal-footer">
@@ -158,7 +127,6 @@
                     </table>
                 </div>
                 <div class="card-footer text-body-secondary pb-0">
-                    {{ $sizes->links() }}
                 </div>
             </div>
 
@@ -167,30 +135,18 @@
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h5 class="modal-title" id="exampleModalLabel">New Category</h5>
+                            <h5 class="modal-title" id="exampleModalLabel">Add New Size</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
-                        <form method="post" enctype="multipart/form-data" id="categoryForm" name="categoryForm">
+                        <form method="post" enctype="multipart/form-data" id="SizeForm" name="SizeForm">
                             @csrf
                             <div class="modal-body">
                                 <div class="mb-3">
-                                    <label for="name" class="form-label">Name</label>
-                                    <input type="text" name="name" id="name" class="form-control"
-                                        aria-describedby="emailHelp">
+                                    <label for="name" class="form-label">ML Size</label>
+                                    <input type="text" name="name" id="name" class="form-control" 
+                                    oninput="this.value = this.value.replace(/[^0-9]/g, '');">
                                     <p></p>
                                 </div>
-
-                                <div class="mb-3">
-                                    <label for="image" class="form-label">Image</label>
-                                    <input hidden type="text" name="image" class="form-control" id="image">
-                                    <div class="dropzone dz-clickable mb-2 flex-wrap" id="myDropzone">
-                                        <div class="dz-default dz-message"><button class="dz-button" type="button">Drop
-                                                files
-                                                here or click to
-                                                upload</button></div>
-                                    </div>
-                                </div>
-
                             </div>
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
@@ -212,7 +168,7 @@
             const Name = $(this).data("name");
             Swal.fire({
                 title: "Are you sure?",
-                text: `You want to delete '${Name}' Category!`,
+                text: `You want to delete '${Name}' Size!`,
                 icon: "warning",
                 showCancelButton: true,
                 confirmButtonColor: "#3085d6",
@@ -221,26 +177,29 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     $.ajax({
-                        url: "pro",
+                        url: "{{ route('mgmt-sizes.delete') }}",
                         type: "POST",
                         dataType: "json",
                         data: {
                             id: Id,
                         },
                         success: function (response) {
-                            if (response.status) {
+                            if (response.success) {
                                 Swal.fire("Deleted!", response.message, "success").then(() => {
-                                    $(`.sa-confirm[data-id='${Id}']`).closest(".SizeRow").remove();
+                                    $(`.sa-confirm[data-id='${Id}']`).closest(
+                                        ".SizeRow").remove();
                                     setTimeout(function () {
                                         location.reload();
                                     }, 1000);
                                 });
                             } else {
-                                Swal.fire("Error!", "Something went wrong. Please try again.", "error");
+                                Swal.fire("Error!", "Something went wrong. Please try again.",
+                                    "error");
                             }
                         },
                         error: function (xhr, status, error) {
-                            Swal.fire("Error!", "Something went wrong. Please try again.", "error");
+                            Swal.fire("Error!", "Something went wrong. Please try again.",
+                                "error");
                             console.error("AJAX Error:", error);
                         },
                     });
@@ -249,26 +208,26 @@
         });
 
 
-        $('#categoryForm').submit(function (event) {
+        $('#SizeForm').submit(function (event) {
             event.preventDefault();
             var form = this;
             var formData = new FormData(form);
             $.ajax({
-                url: "",
+                url: "{{ route('mgmt-sizes.store') }}",
                 type: "POST",
                 data: formData,
                 processData: false,
                 contentType: false,
                 dataType: "json",
                 success: function (response) {
-                    if (response["status"] == true) {
+                    if (response["success"] == true) {
                         Swal.fire("Success!", response['message'], "success").then(() => {
                             $(form).closest('.modal').modal('hide');
                             location.reload();
                         });
                     } else {
-                        $('#categoryForm .form-control').removeClass('is-invalid');
-                        $('#categoryForm .invalid-feedback').remove();
+                        $('#UnitForm .form-control').removeClass('is-invalid');
+                        $('#UnitForm .invalid-feedback').remove();
                         if (response.errors) {
                             $.each(response.errors, function (field, messages) {
                                 const input = $(`[name="${field}"]`);
