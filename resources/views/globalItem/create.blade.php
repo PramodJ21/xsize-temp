@@ -3,7 +3,7 @@
 @section('content')
 
 
-<div class="container-fluid px-5" style="max-width: fit-content">
+<div class="container-fluid px-5" style="max-width: -webkit-fill-available;">
 
     <div class="row">
 
@@ -65,12 +65,12 @@
                             </div>
 
 
-                          
+
                         </div>
 
                         <div class="col-md-4">
 
-                        
+
                             <div class="mb-3">
                                 <label for="type" class="form-label"> Type <span class="text-danger">*</span></label>
                                 <select class="form-select form-select-sm" id="type" name="type" required>
@@ -89,10 +89,10 @@
                                 <input type="text" class="form-control form-control-sm" id="mfg_state" name="mfg_state" value="{{ old('mfg_state') }}" required>
                             </div>
 
-                        
+
                         </div>
                         <div class="col-md-4">
-                              <div class="mb-3">
+                            <div class="mb-3">
                                 <label for="brand" class="form-label">Brand <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control form-control-sm" id="brand" name="brand" value="{{ old('brand') }}" required>
                             </div>

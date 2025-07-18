@@ -1,7 +1,7 @@
 @extends('layouts.app') {{-- Make sure this includes Bootstrap --}}
 
 @section('content')
-<div class="container-fluid px-5 " style="max-width: fit-content">
+<div class="container-fluid px-5 " style="max-width: -webkit-fill-available;">
     <div class="row">
         <div class="card bg-info-subtle shadow-none position-relative overflow-hidden mb-4">
             <div class="card-body px-4 py-3">
@@ -57,7 +57,7 @@
                                 <th scope="col">Date</th>
                                 <th scope="col">Created</th>
                                 <th scope="col">Modified</th>
-                                <th scope="col">Action</th>
+
 
                             </tr>
                         </thead>
@@ -67,7 +67,9 @@
                                     <h6 class="fw-semibold mb-0">1</h6>
                                 </td>
                                 <td class="text-center">
-                                    <h6 class="fw-semibold mb-0">45123</h6>
+                                    <a href="{{ route('sale.view') }}">
+                                        <h6 class="fw-semibold mb-0">45123</h6>
+                                    </a>
                                 </td>
                                 <td class="text-center">
                                     <p class="mb-0 fw-normal">12-21-25</p>
@@ -78,25 +80,7 @@
                                 <td class="text-center">
                                     <p class="mb-0 fw-normal">Indian</p>
                                 </td>
-                                <td class="text-center">
-                                    <div class="dropdown">
-                                        <a class="fs-6 text-muted" href="javascript:void(0)" data-bs-toggle="dropdown"
-                                            aria-expanded="false" data-bs-placement="top" data-bs-title="Options">
-                                            <i class="ti ti-dots-vertical"></i>
-                                        </a>
-                                        <ul class="dropdown-menu">
-                                            <li>
-                                                <a class="dropdown-item text-primary" href="{{ route('myItemList.edit') }}">
-                                                    <i class="ti ti-pencil"></i> Edit
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <a class="dropdown-item text-danger sa-confirm" data-id=""
-                                                    data-name=""><i class="ti ti-trash"></i> Delete</a>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </td>
+
 
                             <tr>
                                 <td colspan="8"> No Data Found !</td>

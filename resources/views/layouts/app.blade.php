@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="{{ asset('assets/libs/owl.carousel/dist/assets/owl.carousel.min.css')}} ">
     <link id="themeColors" rel="stylesheet" href="{{ asset('assets/css/style.min.css')}} " />
     <link rel="stylesheet" href="{{ asset('assets/libs/sweet-alert/sweetalert2.min.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @yield('customCss')
 
