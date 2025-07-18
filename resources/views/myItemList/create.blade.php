@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container-fluid px-5" style="max-width: fit-content">
+<div class="container-fluid px-5" style="max-width: -webkit-fill-available;">
 
     <div class="row">
         <div class="card bg-info-subtle shadow-none position-relative overflow-hidden mb-4">

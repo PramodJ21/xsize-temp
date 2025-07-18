@@ -1,6 +1,8 @@
 <?php
 use App\Http\Controllers\GlobalItemController;
 use App\Http\Controllers\mgmt\TypeController;
+use App\Http\Controllers\mgmt\UnitController;
+use App\Http\Controllers\mgmt\CaseController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
@@ -44,7 +46,7 @@ Route::group(['middleware' => 'auth:admin'], function () {
     })->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-
+    //profile
     Route::get('/profile', [UserController::class, 'index'])->name('profile');
     Route::put('/profile', [UserController::class, 'update'])->name('profile.update');
     Route::put('/profile/password', [UserController::class, 'updatePassword'])->name('password.update');
@@ -67,9 +69,9 @@ Route::group(['middleware' => 'auth:admin'], function () {
 
         // //sizes
         Route::get('/sizes', [SizeController::class, 'index'])->name('mgmt-sizes');
-        // Route::post('/sizes', [SizeController::class, 'store'])->name('mgmt-sizes.store');
-        // Route::put('/sizes/{id}', [SizeController::class, 'update'])->name('mgmt-sizes.update');
-        // Route::post('/sizes/delete', [SizeController::class, 'delete'])->name('mgmt-sizes.delete');
+        Route::post('/sizes', [SizeController::class, 'store'])->name('mgmt-sizes.store');
+        Route::put('/sizes/{id}', [SizeController::class, 'update'])->name('mgmt-sizes.update');
+        Route::post('/sizes/delete', [SizeController::class, 'delete'])->name('mgmt-sizes.delete');
 
 
         //quantities
@@ -79,36 +81,36 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::post('/quality/delete', [QualityController::class, 'delete'])->name('mgmt-quality.delete');
 
 
-        //brands
+        //type
         Route::get('/types', [TypeController::class, 'index'])->name('mgmt-types');
         Route::post('/types', [TypeController::class, 'store'])->name('mgmt-types.store');
         Route::put('/types/{id}', [TypeController::class, 'update'])->name('mgmt-types.update');
         Route::post('/types/delete', [TypeController::class, 'delete'])->name('mgmt-types.delete');
 
+        //brands
         Route::get('/brands', [BrandController::class, 'index'])->name('mgmt-brands');
         Route::post('/brands', [BrandController::class, 'store'])->name('mgmt-brands.store');
         Route::put('/brands/{id}', [BrandController::class, 'update'])->name('mgmt-brands.update');
         Route::post('/brands/delete', [BrandController::class, 'delete'])->name('mgmt-brands.delete');
 
+        //unit
+        Route::get('/units', [UnitController::class, 'index'])->name('mgmt-units');
+        Route::post('/units', [UnitController::class, 'store'])->name('mgmt-units.store');
+        Route::put('/units/{id}', [UnitController::class, 'update'])->name('mgmt-units.update');
+        Route::post('/units/delete', [UnitController::class, 'delete'])->name('mgmt-units.delete');
+
+        //case
+        Route::get('/cases', [CaseController::class, 'index'])->name('mgmt-cases');
+        Route::post('/cases', [CaseController::class, 'store'])->name('mgmt-cases.store');
+        Route::put('/cases/{id}', [CaseController::class, 'update'])->name('mgmt-cases.update');
+        Route::post('/cases/delete', action: [CaseController::class, 'delete'])->name('mgmt-cases.delete');
 
 
-        // Route::get('/quality', function () {
-        //     return view('mgmt.quality');
-        // })->name('quality');
+
 
         Route::get('/hotels', function () {
             return view('mgmt.hotels');
         })->name('hotels');
-        // Route::get('/brands', function () {
-        //     return view('mgmt.brands');
-        // })->name('brands');
-        // Route::get('/types', function () {
-        //     return view('mgmt.types');
-        // })->name('types');
-
-        Route::get('/unit', function () {
-            return view('mgmt.unit');
-        })->name('unit');
 
         Route::get('/dryDay', function () {
             return view('mgmt.dryDay');
@@ -117,15 +119,10 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::get('/mfgState', function () {
             return view('mgmt.mfgState');
         })->name('mfgState');
-
-
     });
 
 
     Route::get('/getdata', [GlobalItemController::class, 'getdata'])->name('globalItem.getdata');
-
-
-
     Route::group(['prefix' => 'globalItem'], function () {
         Route::get('/index', [GlobalItemController::class, 'index'])->name('globalItem.index');
         Route::get('/create', [GlobalItemController::class, 'create'])->name('globalItem.create');
@@ -157,6 +154,41 @@ Route::group(['middleware' => 'auth:admin'], function () {
     Route::get('/sale/create', function () {
         return view('sale.create');
     })->name('sale.create');
+
+    Route::get('/sale/view', function () {
+        return view('sale.view');
+    })->name('sale.view');
+
+    Route::get('/sale/edit', function () {
+        return view('sale.edit');
+    })->name('sale.edit');
+
+
+    Route::get('/purchase/index', function () {
+        return view('purchase.index');
+    })->name('purchase.index');
+
+    Route::get('/purchase/create', function () {
+        return view('purchase.create');
+    })->name('purchase.create');
+
+    Route::get('/purchase/view', function () {
+        return view('purchase.view');
+    })->name('purchase.view');
+
+    Route::get('/purchase/edit', function () {
+        return view('purchase.edit');
+    })->name('purchase.edit');
+
+
+    Route::get('/flr3a/index', function () {
+        return view('flr3a.index');
+    })->name('flr3a.index');
+
+
+    Route::get('/flr3a/report', function () {
+        return view('flr3a.report');
+    })->name('flr3a.report');
 
 
 

@@ -48,11 +48,205 @@
                     </div>
                 </div>
             </div>
-            <!-- Ganaral -->
-            <div class="col-lg-3 ">
-                <div class="card w-100">
-                    <div class="card-header d-flex justify-content-center">
-                        <h4 class="mb-0">Ganaral</h4>
+        </div>
+        <!-- Ganaral -->
+        <div class="col-lg-3 ">
+            <div class="card w-100">
+                <div class="card-header d-flex justify-content-center">
+                    <h4 class="mb-0">Ganaral</h4>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <!-- <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                                <a href="javascript:void(0)" class="">
+                                                    <div class="w-75 d-inline-block v-middle">
+                                                        <h6 class="mb-1 fw-semibold">Daily Submit</h6>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <hr class="m-1"> -->
+                        <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                            <a href="{{ route('purchase.index') }}" class="">
+                                <div class="w-75 d-inline-block v-middle">
+                                    <h6 class="mb-1 fw-semibold">Purchase</h6>
+                                </div>
+                            </a>
+                        </li>
+                        <hr class="m-1">
+                        <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                            <a href="{{ route('sale.index') }}" class="">
+                                <div class="w-75 d-inline-block v-middle">
+                                    <h6 class="mb-1 fw-semibold">Sale</h6>
+                                </div>
+                            </a>
+                        </li>
+                        <hr class="m-1">
+                        <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                            <a href="javascript:void(0)" class="">
+                                <div class="w-75 d-inline-block v-middle">
+                                    <h6 class="mb-1 fw-semibold">Bill</h6>
+                                </div>
+                            </a>
+                        </li>
+                        <hr class="m-1">
+                        <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                            <a href="javascript:void(0)" class="">
+                                <div class="w-75 d-inline-block v-middle">
+                                    <h6 class="mb-1 fw-semibold">Bulk TP Uploads</h6>
+                                </div>
+                            </a>
+                        </li>
+                        <hr class="m-1">
+                        <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                            <a href="javascript:void(0)" class="">
+                                <div class="w-75 d-inline-block v-middle">
+                                    <h6 class="mb-1 fw-semibold">Bulk Sale Uploads</h6>
+                                </div>
+                            </a>
+                        </li>
+                        <hr class="m-1">
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- Report -->
+        <div class="col-lg-6 ">
+            <div class="card w-100">
+                <div class="card-header d-flex justify-content-center">
+                    <h4 class="mb-0">Reports</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <ul>
+                                <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                    <a href="{{ route('flr3a.index') }}" class="">
+                                        <div class="w-75 d-inline-block v-middle">
+                                            <h6 class="mb-1 fw-semibold">FLR - 3A</h6>
+                                        </div>
+                                    </a>
+                                </li>
+                                <hr class="m-1">
+                                <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                    <a href="javascript:void(0)" class="">
+                                        <div class="w-75 d-inline-block v-middle">
+                                            <h6 class="mb-1 fw-semibold">FLR - 3 (Chatai)</h6>
+                                        </div>
+                                    </a>
+                                </li>
+                                <hr class="m-1">
+                                <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                    <a href="javascript:void(0)" class="">
+                                        <div class="w-75 d-inline-block v-middle">
+                                            <h6 class="mb-1 fw-semibold">FLR - 4</h6>
+                                        </div>
+                                    </a>
+                                </li>
+                                <hr class="m-1">
+                                <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                    <a href="javascript:void(0)" class="">
+                                        <div class="w-75 d-inline-block v-middle">
+                                            <h6 class="mb-1 fw-semibold">FLR - 5</h6>
+                                        </div>
+                                    </a>
+                                </li>
+                                <hr class="m-1">
+                                <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                    <a href="javascript:void(0)" class="">
+                                        <div class="w-75 d-inline-block v-middle">
+                                            <h6 class="mb-1 fw-semibold">FLR - 6</h6>
+                                        </div>
+                                    </a>
+                                </li>
+                                <hr class="m-1">
+                                <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                    <a href="javascript:void(0)" class="">
+                                        <div class="w-75 d-inline-block v-middle">
+                                            <h6 class="mb-1 fw-semibold">TP Analysis</h6>
+                                        </div>
+                                    </a>
+                                </li>
+                                <hr class="m-1">
+
+                                <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                    <a href="javascript:void(0)" class="">
+                                        <div class="w-75 d-inline-block v-middle">
+                                            <h6 class="mb-1 fw-semibold">Retail Sale (Bulk Ltr)</h6>
+                                        </div>
+                                    </a>
+                                </li>
+                                <hr class="m-1">
+
+                            </ul>
+                        </div>
+                        <div class="col-lg-6">
+                            <ul>
+                                <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                    <a href="javascript:void(0)" class="">
+                                        <div class="w-75 d-inline-block v-middle">
+                                            <h6 class="mb-1 fw-semibold">Daily Sale (Bulk Ltr)</h6>
+                                        </div>
+                                    </a>
+                                </li>
+                                <hr class="m-1">
+                                <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                    <a href="javascript:void(0)" class="">
+                                        <div class="w-75 d-inline-block v-middle">
+                                            <h6 class="mb-1 fw-semibold">Daily Sale</h6>
+                                        </div>
+                                    </a>
+                                </li>
+                                <hr class="m-1">
+                                <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                    <a href="javascript:void(0)" class="">
+                                        <div class="w-75 d-inline-block v-middle">
+                                            <h6 class="mb-1 fw-semibold">Purchase & Sale</h6>
+                                        </div>
+                                    </a>
+                                </li>
+                                <hr class="m-1">
+                                <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                    <a href="javascript:void(0)" class="">
+                                        <div class="w-75 d-inline-block v-middle">
+                                            <h6 class="mb-1 fw-semibold">Country Liquor (Brand)</h6>
+                                        </div>
+                                    </a>
+                                </li>
+                                <hr class="m-1">
+                                <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                    <a href="javascript:void(0)" class="">
+                                        <div class="w-75 d-inline-block v-middle">
+                                            <h6 class="mb-1 fw-semibold">Country Liquor (Chatai)</h6>
+                                        </div>
+                                    </a>
+                                </li>
+                                <hr class="m-1">
+                                <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                    <a href="javascript:void(0)" class="">
+                                        <div class="w-75 d-inline-block v-middle">
+                                            <h6 class="mb-1 fw-semibold">Country Liquor (TP Analysis)</h6>
+                                        </div>
+                                    </a>
+                                </li>
+                                <hr class="m-1">
+                                <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                    <a href="javascript:void(0)" class="">
+                                        <div class="w-75 d-inline-block v-middle">
+                                            <h6 class="mb-1 fw-semibold">Country Liquor (Statement)</h6>
+                                        </div>
+                                    </a>
+                                </li>
+                                <hr class="m-1">
+                                <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
+                                    <a href="javascript:void(0)" class="">
+                                        <div class="w-75 d-inline-block v-middle">
+                                            <h6 class="mb-1 fw-semibold">Dry Days</h6>
+                                        </div>
+                                    </a>
+                                </li>
+                                <hr class="m-1">
+                            </ul>
+                        </div>
                     </div>
                     <div class="card-body">
                         <ul>
