@@ -11,7 +11,7 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('trn_types', function (Blueprint $table) {
-            $table->id('typeId');
+            $table->id('typeId'); // BIGINT UNSIGNED
             $table->string('typeName', 20);
             $table->boolean('isVisible')->default(1);
             $table->timestamps();
@@ -19,15 +19,10 @@ return new class extends Migration {
 
         Schema::create('trn_brands', function (Blueprint $table) {
             $table->id('brandId');
-            $table->unsignedInteger('typeId');
+            $table->foreignId('typeId')->constrained('trn_types', 'typeId')->onDelete('cascade');
             $table->string('brandName', 20);
             $table->boolean('isVisible')->default(1);
             $table->timestamps();
-
-            $table->foreign('typeId')
-                  ->references('typeId')
-                  ->on('trn_types')
-                  ->onDelete('cascade'); // optional
         });
     }
 

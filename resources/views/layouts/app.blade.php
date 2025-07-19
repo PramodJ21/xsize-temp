@@ -44,7 +44,7 @@
                 (Auth::guard('admin')->user()->userType === 'superAdmin' ||
                     Auth::guard('admin')->user()->userType === 'admin')
             )
-                @include('layouts.sidebar')
+            @include('layouts.sidebar')
         @endif
         <!--  Sidebar End -->
         <div class="body-wrapper">

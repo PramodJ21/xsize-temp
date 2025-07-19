@@ -107,5 +107,8 @@ class DatabaseSeeder extends Seeder
                 'model_id' => $user->id,
             ]
         ]);
+
+        $this->call(MasterDataSeeder::class);
+
     }
 }

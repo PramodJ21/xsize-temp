@@ -1,29 +1,29 @@
 let typeLogic = null;
 //check Name
-$(document).on("blur", "#name", function (e) {
-    var gItemName = $(this).val();
-    if (GItem_Name !== "") {
-        $.ajax({
-            url: "checkName.php",
-            type: "POST",
-            data: {
-                Name: gItemName,
-            },
-            dataType: "json",
-            success: function (res) {
-                // console.log(res);
-                if (res == 1) {
-                    alert("This Name is already present!!");
-                    $(input).val("");
-                    $(input).focus();
-                }
-            },
-            error: function (error) {
-                console.log(`Error ${error}`);
-            },
-        });
-    }
-});
+// $(document).on("blur", "#name", function (e) {
+//     var gItemName = $(this).val();
+//     if (GItem_Name !== "") {
+//         $.ajax({
+//             url: "checkName.php",
+//             type: "POST",
+//             data: {
+//                 Name: gItemName,
+//             },
+//             dataType: "json",
+//             success: function (res) {
+//                 // console.log(res);
+//                 if (res == 1) {
+//                     alert("This Name is already present!!");
+//                     $(input).val("");
+//                     $(input).focus();
+//                 }
+//             },
+//             error: function (error) {
+//                 console.log(`Error ${error}`);
+//             },
+//         });
+//     }
+// });
 
 // gettype
 $(document).on("focus", "#type", function (e) {
@@ -63,6 +63,8 @@ $(document).on("focus", "#type", function (e) {
 // getbrand
 $(document).on("change", "#type", function () {
     const selectedTypeId = $(this).val();
+    console.log(selectedTypeId);
+
     typeLogic = parseInt(selectedTypeId);
 
     const $brandSelect = $("#brand");
@@ -151,20 +153,27 @@ $(document).on("change", "#size", function () {
     let relation = 1;
     let punit = 2;
     let sunit = 2;
-    if (typeLogic === 2) {
-        if (sizeValue === 750) {
-            sunit = 4;
-            relation = Math.round(sizeValue / 150);
-        }
-    } else if (typeLogic === 3) {
+    console.log(typeLogic);
+
+    if (typeLogic === 1) {
         if (sizeValue >= 500) {
             sunit = 1;
             relation = Math.round(sizeValue / 30);
         }
-    } else if ([4, 6, 7].includes(typeLogic)) {
+    } else if (typeLogic === 2) {
+        if (sizeValue == 750) {
+            sunit = 3;
+            relation = Math.round(sizeValue / 150);
+            console.log(sizeValue);
+            console.log(relation);
+        }
+    } else if ([3, 4, 5].includes(typeLogic)) {
         sunit = 2;
         relation = 1;
     }
+
+    console.log(sunit);
+    console.log(relation);
 
     $("#punit").val(punit);
     $("#sunit").val(sunit);

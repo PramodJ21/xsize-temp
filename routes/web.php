@@ -126,8 +126,7 @@ Route::group(['middleware' => 'auth:admin'], function () {
     Route::group(['prefix' => 'globalItem'], function () {
         Route::get('/index', [GlobalItemController::class, 'index'])->name('globalItem.index');
         Route::get('/create', [GlobalItemController::class, 'create'])->name('globalItem.create');
-
-
+        Route::post('/store', [GlobalItemController::class, 'store'])->name('globalItem.store');
     });
 
     Route::get('/globalItem/edit', function () {

@@ -41,7 +41,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             @endif
-            <form method="POST" action="" enctype="multipart/form-data">
+            <form method="POST" action="{{ route('globalItem.store') }}" enctype="multipart/form-data">
                 @csrf
                 <div class="row">
                     <div class="col-lg-4">
