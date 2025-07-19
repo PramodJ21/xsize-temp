@@ -19,7 +19,7 @@ return new class extends Migration {
 
         Schema::create('trn_brands', function (Blueprint $table) {
             $table->id('brandId');
-            $table->unsignedBigInteger('typeId');
+            $table->unsignedInteger('typeId');
             $table->string('brandName', 20);
             $table->boolean('isVisible')->default(1);
             $table->timestamps();
