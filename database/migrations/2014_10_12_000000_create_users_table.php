@@ -14,12 +14,13 @@ return new class extends Migration {
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->unsignedInteger('edit_days')->nullable();
-            // $table->enum('role', ['superAdmin', 'admin', 'user'])->default('admin');
             $table->enum('userType', ['superAdmin', 'admin', 'user'])->default('admin');
             $table->unsignedInteger('parent_id')->nullable();
+            $table->timestamp('email_verified_at')->nullable();
+            $table->string('editDays')->nullable();
+            $table->string('hotelIds')->nullable();
+            // $table->enum('role', ['superAdmin', 'admin', 'user'])->default('admin');
             $table->boolean('isActive')->default(1);
             $table->boolean('isVisible')->default(1);
             $table->rememberToken();

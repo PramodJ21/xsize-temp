@@ -39,7 +39,7 @@
                             </a>
                         </li>
                         <li class="sidebar-item">
-                            <a href="{{ route('hotels') }}" class="sidebar-link">
+                            <a href="{{ route('mgmt-hotels') }}" class="sidebar-link">
                                 <i class="ti ti-circle"></i>
                                 <span class="hide-menu">Hotels</span>
                             </a>

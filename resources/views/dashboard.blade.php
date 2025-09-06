@@ -56,13 +56,13 @@
                     <div class="card-body">
                         <ul>
                             <!-- <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
-                                                                                        <a href="javascript:void(0)" class="">
-                                                                                            <div class="w-75 d-inline-block v-middle">
-                                                                                                <h6 class="mb-1 fw-semibold">Daily Submit</h6>
-                                                                                            </div>
-                                                                                        </a>
-                                                                                    </li>
-                                                                                    <hr class="m-1"> -->
+                                                                                                    <a href="javascript:void(0)" class="">
+                                                                                                        <div class="w-75 d-inline-block v-middle">
+                                                                                                            <h6 class="mb-1 fw-semibold">Daily Submit</h6>
+                                                                                                        </div>
+                                                                                                    </a>
+                                                                                                </li>
+                                                                                                <hr class="m-1"> -->
                             <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
                                 <a href="{{ route('purchase.index') }}" class="">
                                     <div class="w-75 d-inline-block v-middle">
@@ -274,7 +274,7 @@
                             </li>
                             <hr class="m-1">
                             <li class="bg-hover py-2 px-4  d-flex align-items-center dropdown-item">
-                                <a href="javascript:void(0)" class="">
+                                <a href="{{ route('changeCompany') }}" class="">
                                     <div class="w-75 d-inline-block v-middle">
                                         <h6 class="mb-1 fw-semibold">Change Company</h6>
                                     </div>

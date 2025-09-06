@@ -16,10 +16,10 @@ class MgmtUserController extends Controller
 
     public function __construct()
     {
-        $this->middleware('permission:view users')->only('index');
-        $this->middleware('permission:create users')->only('store');
-        $this->middleware('permission:edit users')->only('update');
-        $this->middleware('permission:delete users')->only('delete');
+        $this->middleware('permission:manage users|view users')->only('index');
+        $this->middleware('permission:manage users|create users')->only('store');
+        $this->middleware('permission:manage users|edit users')->only('update');
+        $this->middleware('permission:manage users|delete users')->only('delete');
     }
     public function index()
     {
@@ -31,7 +31,7 @@ class MgmtUserController extends Controller
                 ->latest('id')
                 ->paginate(10);
         } elseif ($admin->userType === 'superAdmin') {
-            $users = User::with(['parentAdmin', 'roles']) 
+            $users = User::with(['parentAdmin', 'roles'])
                 ->where('userType', 'user')
                 ->latest('id')
                 ->paginate(10);

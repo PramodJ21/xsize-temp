@@ -65,6 +65,9 @@
                                         </td>
                                         <td class="text-center">
                                             <h6 class="fw-semibold mb-0">{{ $us->name }}</h6>
+                                            @if(auth()->user()->userType === 'superAdmin')
+                                                <small>({{ $us->parentAdmin->name }})</small>
+                                            @endif
                                         </td>
                                         <td class="text-center">
                                             <p class="mb-0 fw-normal">{{ $us->email }}</p>

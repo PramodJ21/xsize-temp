@@ -23,6 +23,13 @@ class Admin extends Authenticatable
     protected $casts = [
         'password' => 'hashed',
     ];
+
+
+    public function hotels()
+    {
+        return $this->hasMany(Hotel::class, 'hotelId');
+    }
+
 }
 
 

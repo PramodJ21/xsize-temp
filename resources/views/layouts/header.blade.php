@@ -220,7 +220,11 @@
             </li>
         </ul> -->
         <div class="d-flex w-100 justify-content-center">
-            <h4>Hotel Name (0001)</h4>
+            @if(session('hotelId'))
+                <a href="{{ route('changeCompany') }}">
+                    <h4>{{ session('hotelName') . ' (' . session('licenceNo') . ')' }}</h4>
+                </a>
+            @endif
         </div>
         <div class="d-block d-xl-none">
             <a href="index.html" class="text-nowrap nav-link">
@@ -382,8 +386,8 @@
                                     </a>
                                 </div>
                                 <div class="d-grid py-4 px-7 pt-8">
-                                    <!-- <a href="{{ route('logout') }}" class="btn btn-outline-primary">Log
-                                        Out</a> -->
+                                    {{-- <a href="{{ route('logout') }}" class="btn btn-outline-primary">Log
+                                        Out</a> --}}
                                     <form id="logout-form" action="{{ route('logout') }}" method="POST"
                                         style="display: inline;">
                                         @csrf

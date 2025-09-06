@@ -35,6 +35,16 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        $raghunath = User::firstOrCreate(
+            ['email' => 'raghunath@xsize.com'],
+            [
+                'name' => 'Raghunath',
+                'password' => Hash::make('1234'),
+                'userType' => 'admin',
+                'parent_id' => $superAdmin->id,
+            ]
+        );
+
         $user = User::firstOrCreate(
             ['email' => 'user@xsize.com'],
             [
@@ -57,6 +67,7 @@ class DatabaseSeeder extends Seeder
             'guard_name' => 'admin',
             'admin_id' => $superAdmin->id,
         ]);
+
 
         $userRole = Role::firstOrCreate([
             'name' => 'user',
@@ -102,6 +113,11 @@ class DatabaseSeeder extends Seeder
                 'model_id' => $admin->id,
             ],
             [
+                'role_id' => $adminRole->id,
+                'model_type' => 'App\Models\Admin',
+                'model_id' => $raghunath->id,
+            ],
+            [
                 'role_id' => $userRole->id,
                 'model_type' => 'App\Models\User',
                 'model_id' => $user->id,
@@ -109,6 +125,8 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call(MasterDataSeeder::class);
+        $this->call(TrnHotelsSeeder::class);
+
 
     }
 }

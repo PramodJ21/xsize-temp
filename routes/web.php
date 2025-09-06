@@ -1,18 +1,20 @@
 <?php
-use App\Http\Controllers\GlobalItemController;
-use App\Http\Controllers\mgmt\TypeController;
-use App\Http\Controllers\mgmt\UnitController;
-use App\Http\Controllers\mgmt\CaseController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\ChangeCompanyController;
+use App\Http\Controllers\GlobalItemController;
 use App\Http\Controllers\mgmt\MgmtAdminController;
 use App\Http\Controllers\mgmt\MgmtUserController;
 use App\Http\Controllers\mgmt\QualityController;
 use App\Http\Controllers\mgmt\BrandController;
 use App\Http\Controllers\mgmt\SizeController;
+use App\Http\Controllers\mgmt\HotelController;
+use App\Http\Controllers\mgmt\TypeController;
+use App\Http\Controllers\mgmt\UnitController;
+use App\Http\Controllers\mgmt\CaseController;
 
 
 
@@ -53,6 +55,26 @@ Route::group(['middleware' => 'auth:admin'], function () {
     Route::delete('/profile', [UserController::class, 'destroy'])->name('profile.destroy');
     Route::delete('/userProfile/sessions/{id}', [UserController::class, 'destroySession'])->name('userSessions.destroy');
 
+
+    Route::get('/changeCompany', [ChangeCompanyController::class, 'index'])->name('changeCompany');
+    Route::post('/changeCompany', [ChangeCompanyController::class, 'store'])
+        ->name('changeCompany.store');
+
+
+    // Route::get('/changeCompany', function () {
+    //     $userType = auth()->user()->userType;
+    //     $hotels = Hotel::where('isVisible', 1);
+    //     if ($userType == 'admin') {
+    //         $hotels->where('adminId', auth()->user()->id);
+    //     } elseif ($userType == 'user') {
+    //         $hotels->where('adminId', auth()->user()->parent_id);
+    //     }
+    //     $hotels = $hotels->get();
+    //     // dd($hotels);
+    //     return view('changeCompany', compact('hotels'));
+    // })->name('changeCompany');
+
+
     //ANCHOR - Management
     Route::group(['prefix' => 'mgmt'], function () {
         //admins
@@ -67,7 +89,13 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::put('/users/{id}', [MgmtUserController::class, 'update'])->name('mgmt-users.update');
         Route::post('/users/delete', [MgmtUserController::class, 'delete'])->name('mgmt-users.delete');
 
-        // //sizes
+        //hotels
+        Route::get('/hotels', [HotelController::class, 'index'])->name('mgmt-hotels');
+        Route::post('/hotel', [HotelController::class, 'store'])->name('mgmt-hotel.store');
+        Route::put('/hotel/{id}', [HotelController::class, 'update'])->name('mgmt-hotel.update');
+        Route::post('/hotel/delete', action: [HotelController::class, 'delete'])->name('mgmt-hotel.delete');
+
+        //sizes
         Route::get('/sizes', [SizeController::class, 'index'])->name('mgmt-sizes');
         Route::post('/sizes', [SizeController::class, 'store'])->name('mgmt-sizes.store');
         Route::put('/sizes/{id}', [SizeController::class, 'update'])->name('mgmt-sizes.update');
@@ -108,9 +136,9 @@ Route::group(['middleware' => 'auth:admin'], function () {
 
 
 
-        Route::get('/hotels', function () {
-            return view('mgmt.hotels');
-        })->name('hotels');
+        // Route::get('/hotels', function () {
+        //     return view('mgmt.hotels');
+        // })->name('hotels');
 
         Route::get('/dryDay', function () {
             return view('mgmt.dryDay');
