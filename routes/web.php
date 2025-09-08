@@ -85,9 +85,11 @@ Route::group(['middleware' => 'auth:admin'], function () {
 
         //users
         Route::get('/users', [MgmtUserController::class, 'index'])->name('mgmt-users');
-        Route::post('/users', [MgmtUserController::class, 'store'])->name('mgmt-users.store');
-        Route::put('/users/{id}', [MgmtUserController::class, 'update'])->name('mgmt-users.update');
-        Route::post('/users/delete', [MgmtUserController::class, 'delete'])->name('mgmt-users.delete');
+        Route::get('/user/add', [MgmtUserController::class, 'create'])->name('mgmt-user.create');
+        Route::get('/user/edit/{id}', [MgmtUserController::class, 'edit'])->name('mgmt-user.edit');
+        Route::post('/users', [MgmtUserController::class, 'store'])->name('mgmt-user.store');
+        Route::put('/users/{id}', [MgmtUserController::class, 'update'])->name('mgmt-user.update');
+        Route::post('/users/delete', [MgmtUserController::class, 'delete'])->name('mgmt-user.delete');
 
         //hotels
         Route::get('/hotels', [HotelController::class, 'index'])->name('mgmt-hotels');

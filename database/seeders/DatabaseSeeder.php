@@ -126,6 +126,8 @@ class DatabaseSeeder extends Seeder
 
         $this->call(MasterDataSeeder::class);
         $this->call(TrnHotelsSeeder::class);
+        $this->call(PermissionsTableSeeder::class);
+
 
 
     }

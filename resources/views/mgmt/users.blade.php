@@ -10,10 +10,10 @@
                     </div>
                     <div class="col-3">
                         <div class="text-center">
-                            @can('create users')
+                            @canany(['manage users', 'create users'])
                                 <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#Add"
                                     href="javascript:void(0)"><i class="ti ti-plus"></i> Add New User</a>
-                            @endcan
+                            @endcanany
                         </div>
                     </div>
                 </div>
@@ -201,7 +201,7 @@
 
 
             <div class="modal fade" id="Add" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                <div class="modal-dialog">
+                <div class="modal-dialog modal-lg">
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title" id="exampleModalLabel">New User</h5>
@@ -244,6 +244,28 @@
                                         </div>
                                     @endif
                                 </div>
+                                @if (!empty($groupedPermissions))
+                                    @foreach ($groupedPermissions as $mainModule => $modules)
+                                        @if(in_array($mainModule, ['page', 'report']))
+                                            <h4 class="mt-4 text-capitalize">{{ $mainModule }} Permissions</h4>
+
+                                            <div class="row">
+                                                @foreach ($modules as $module)
+                                                    <div class="col-md-4 col-lg-3 mb-3">
+                                                            <div class="form-check mb-2">
+                                                                <input type="checkbox" class="form-check-input permission-checkbox"
+                                                                    name="permissions[]" value="{{ $mainModule . '.' . $module }}">
+                                                                <label
+                                                                    class="form-check-label">{{ ucfirst(str_replace('_', ' ', $module)) }}</label>
+                                                            </div>
+                                                    </div>
+                                                @endforeach
+                                            </div>
+                                        @endif
+                                    @endforeach
+                                @else
+                                    <p>No permissions found.</p>
+                                @endif
                             </div>
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>

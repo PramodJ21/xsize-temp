@@ -25,6 +25,32 @@ let typeLogic = null;
 //     }
 // });
 
+// function checkSCM(input) {
+//     var scmInput = $(input).val();
+//     if (scmInput !== "") {
+//         $.ajax({
+//             url: "checkSCMcode.php",
+//             type: "POST",
+//             data: {
+//                 SCM_Code: scmInput,
+//             },
+//             dataType: "json",
+//             success: function (res) {
+//                 console.log(res);
+//                 if (res.success == 1) {
+//                     alert(
+//                         `This Scm Code : ${res.SCM_Code} is already present in ${res.GItem_Name}!!`
+//                     );
+//                     $(input).val("");
+//                     $(input).focus();
+//                 }
+//             },
+//             error: function (error) {
+//                 console.log(`Error ${error}`);
+//             },
+//         });
+//     }
+// }
 // gettype
 $(document).on("focus", "#type", function (e) {
     const $typeSelect = $(this);
@@ -153,7 +179,7 @@ $(document).on("change", "#size", function () {
     let relation = 1;
     let punit = 2;
     let sunit = 2;
-    console.log(typeLogic);
+    // console.log(typeLogic);
 
     if (typeLogic === 1) {
         if (sizeValue >= 500) {
@@ -172,8 +198,8 @@ $(document).on("change", "#size", function () {
         relation = 1;
     }
 
-    console.log(sunit);
-    console.log(relation);
+    // console.log(sunit);
+    // console.log(relation);
 
     $("#punit").val(punit);
     $("#sunit").val(sunit);
@@ -191,7 +217,8 @@ function add() {
     let size = $("#size").val();
     let sizeText = $("#size").val();
 
-    let caseVal = $("#case").val();
+    let caseVal = $("#case").val() == "select" ? "0" : $("#case").val();
+    console.log(caseVal);
     let caseText = $("#case option:selected").text();
 
     let punit = $("#punit").val();
@@ -202,10 +229,12 @@ function add() {
 
     let relation = $("#relation").val();
 
-    if (!code || !size || !caseVal || !punit || !sunit || !relation) {
+    if (!code || !size || !punit || !sunit || !relation) {
         alert("Please fill in all fields before adding.");
         return;
     }
+
+    let combinedValue = `${code}:${size}:${caseVal}:${punit}:${sunit}:${relation}`;
 
     let rowCount = $("#tbody tr").length;
 
@@ -213,11 +242,14 @@ function add() {
     <tr>
         <td>${rowCount + 1}</td>
         <td><input type="text" class="form-control form-control-sm" name="scmCode[]" value="${code}" readonly></td>
-        <td><input type="text" class="form-control form-control-sm" name="sizeId[]" value="${sizeText}" readonly></td>
+        <td><input type="text" class="form-control form-control-sm" name="sizeId[]" value="${sizeText}" readonly data-value="${size}"></td>
         <td><input type="text" class="form-control form-control-sm" name="case[]" value="${caseText}" readonly data-value="${caseVal}"></td>
         <td><input type="text" class="form-control form-control-sm" name="punit[]" value="${punitText}" readonly data-value="${punit}"></td>
         <td><input type="text" class="form-control form-control-sm" name="sunit[]" value="${sunitText}" readonly data-value="${sunit}"></td>
         <td><input type="text" class="form-control form-control-sm" name="relation[]" value="${relation}" readonly></td>
+        <td style='display: none;'><input type="hidden" name="rowData[]" value="${combinedValue}">
+            ${code} | ${size} | ${caseText} | ${punitText} | ${sunitText} | ${relation}
+        </td>
         <td>
             <button type="button" class="btn btn-warning btn-sm editBtn" onclick="editRow(this)">Edit</button>
             <button type="button" class="btn btn-danger btn-sm deleteBtn" onclick="removeRow(this)">Delete</button>
@@ -259,6 +291,8 @@ function modify() {
     selectedRow.find("td:eq(4) input").val(punitText).data("value", punit);
     selectedRow.find("td:eq(5) input").val(sunitText).data("value", sunit);
     selectedRow.find("td:eq(6) input").val(relation);
+    let combinedValue = `${code}:${size}:${caseVal}:${punit}:${sunit}:${relation}`;
+    selectedRow.find("input[name='rowData[]']").val(combinedValue);
 
     selectedRow = null;
     clearInputs();
