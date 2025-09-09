@@ -18,6 +18,7 @@ class GlobalItem extends Model
         'brandId',
         'modifyBy',
         'isVisible',
+        'isActive'
     ];
 
     public function GIDetails()

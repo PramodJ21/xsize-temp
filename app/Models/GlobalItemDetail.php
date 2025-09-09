@@ -37,12 +37,16 @@ class GlobalItemDetail extends Model
     }
     public function PUnit()
     {
-        return $this->belongsTo(Unit::class, 'pUnitId', 'pUnitId');
+        return $this->belongsTo(Unit::class, 'pUnitId', 'unitId'); // lowercase u
     }
+
     public function SUnit()
     {
-        return $this->belongsTo(Unit::class, 'sUnitId', 'sUnitId');
+        return $this->belongsTo(Unit::class, 'sUnitId', 'unitId');
     }
+
+
+
     public function ModifyBy()
     {
         return $this->belongsTo(User::class, 'id', 'modifyBy');

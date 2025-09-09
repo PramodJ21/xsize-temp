@@ -157,11 +157,11 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::get('/index', [GlobalItemController::class, 'index'])->name('globalItem.index');
         Route::get('/create', [GlobalItemController::class, 'create'])->name('globalItem.create');
         Route::post('/store', [GlobalItemController::class, 'store'])->name('globalItem.store');
+        Route::get('/edit/{id}', [GlobalItemController::class, 'edit'])->name('globalItem.edit');
+        Route::put('/update/{id}', [GlobalItemController::class, 'update'])->name('globalItem.update');
     });
 
-    Route::get('/globalItem/edit', function () {
-        return view('globalItem.edit');
-    })->name('globalItem.edit');
+
 
     Route::get('/myItemList/index', function () {
         return view('myItemList.index');

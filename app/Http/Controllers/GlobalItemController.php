@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Brand;
 use App\Models\GlobalItem;
 use App\Models\GlobalItemDetail;
+use App\Models\Quality;
 use App\Models\Size;
 use App\Models\Type;
 use Illuminate\Http\Request;
+use function Laravel\Prompts\select;
 
 class GlobalItemController extends Controller
 {
@@ -24,10 +26,22 @@ class GlobalItemController extends Controller
             return $next($request);
         })->only(['index', 'create', 'show', 'edit', 'delete']);
     }
-    public function index()
+    public function index(Request $request)
     {
-        return view('globalItem.index');
+        $query = GlobalItem::with('Type', 'Brand', 'Quality')
+            ->where('isVisible', 1);
+        if ($request->filled('q')) {
+            $q = $request->q;
+            $query->where(function ($qBuilder) use ($q) {
+                $qBuilder->where('gItemName', 'like', "%{$q}%")
+                    ->orWhere('gItemId', $q);
+            });
+        }
+
+        $gitem = $query->paginate(20)->withQueryString();
+        return view('globalItem.index', compact('gitem'));
     }
+
 
 
     public function create()
@@ -38,26 +52,105 @@ class GlobalItemController extends Controller
 
     public function getdata(Request $request)
     {
-
         $fetchType = $request->fetchType;
 
         if ($fetchType == 'type') {
             $data = Type::orderBy('typeName', 'DESC')->get();
+
         } elseif ($fetchType == 'brand') {
             $typeId = $request->typeId;
-            $data = Brand::where('typeId', $typeId)->orderBy('brandName', 'DESC')->get();
+            $data = Brand::where('typeId', $typeId)
+                ->orderBy('brandName', 'DESC')
+                ->get();
+
         } elseif ($fetchType == 'size') {
             $term = $request->term;
             $sizes = Size::where('sizeML', 'LIKE', '%' . $term . '%')
                 ->select('sizeId', 'sizeML as sizeName')
+                ->limit(10)
+                ->orderBy('sizeId', 'DESC')
                 ->get();
+
             $data = $sizes->map(function ($size) {
                 return [
-                    'sizeId' => $size->sizeName,
-                    // 'sizeId' => $size->sizeId,
-                    'sizeName' => $size->sizeName
+                    'sizeId' => $size->sizeId,
+                    'sizeName' => $size->sizeName,
                 ];
             })->values()->toArray();
+
+        } elseif ($fetchType == 'gitem') {
+            $gItemId = $request->gItemId;
+            $data = GlobalItem::with([
+                'Type:typeId,typeName',
+                'Brand:brandId,brandName',
+                'Quality:qualityId,qualityName'
+            ])
+                ->select('gItemId', 'gItemName', 'typeId', 'brandId', 'qualityId')
+                ->where('gItemId', $gItemId)
+                ->where('isVisible', 1)
+                ->first();
+
+        } elseif ($fetchType == 'gitemEdit') {
+            $gItemId = $request->gItemId;
+
+            $gItem = GlobalItem::select('gItemId', 'gItemName', 'typeId', 'brandId', 'qualityId')
+                ->where('gItemId', $gItemId)
+                ->where('isVisible', 1)
+                ->first();
+            $gItemDetails = GlobalItemDetail::with([
+                'Size:sizeId,sizeML as sizeName',
+                'Case:caseId,caseName',
+                'PUnit:unitId,unitName',
+                'SUnit:unitId,unitName'
+            ])
+                ->select(
+                    'giDetailId',
+                    'gItemId',
+                    'scmCode',
+                    'sizeId',
+                    'caseId',
+                    'pUnitId',
+                    'sUnitId',
+                    'relation'
+                )
+                ->where('gItemId', $gItemId)
+                ->where('isVisible', 1)
+                ->get()
+                ->map(function ($item) {
+                    if ($item->caseId == 0) {
+                        $item->case = null;
+                    }
+                    return $item;
+                });
+
+
+
+            if (!$gItem) {
+                return response()->json([
+                    'success' => false,
+                    'data' => [],
+                    'message' => 'Item not found'
+                ]);
+            }
+            $types = Type::where('isVisible', 1)
+                ->orderBy('typeName', 'DESC')
+                ->get(['typeId', 'typeName']);
+
+            $brands = Brand::where('typeId', $gItem->typeId)
+                ->where('isVisible', 1)
+                ->orderBy('brandName', 'DESC')
+                ->get(['brandId', 'brandName']);
+
+            $qualities = Quality::where('isVisible', 1)
+                ->orderBy('qualityName', 'DESC')
+                ->get(['qualityId', 'qualityName']);
+            $data = [
+                'gItem' => $gItem,
+                'types' => $types,
+                'brands' => $brands,
+                'qualities' => $qualities,
+                'gItemDetails' => $gItemDetails,
+            ];
         } else {
             return response()->json([
                 'success' => false,
@@ -75,10 +168,12 @@ class GlobalItemController extends Controller
 
 
 
+
     public function store(Request $request)
     {
-        // dd($request->all());
         // Validate basic inputs
+        // dd($request->all());
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'type' => 'required|integer',
@@ -116,22 +211,74 @@ class GlobalItemController extends Controller
 
     }
 
-
-    public function show(string $id)
-    {
-        //
-    }
-
-
     public function edit(string $id)
     {
-        //
+        $gItemId = $id;
+        // dd($gitem);
+        return view('globalItem.edit', compact(var_name: 'gItemId'));
+
     }
 
 
     public function update(Request $request, string $id)
     {
-        //
+        // dd($request->all());
+
+        // Validate basic inputs
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'type' => 'required|integer',
+            'brand' => 'required|integer',
+            'quality' => 'required|integer',
+            'rowData' => 'required|array',
+            'giDetailId' => 'nullable|array',
+        ]);
+
+        $globalItem = GlobalItem::findOrFail($id);
+        $globalItem->update([
+            'gItemName' => $validated['name'],
+            'typeId' => $validated['type'],
+            'brandId' => $validated['brand'],
+            'qualityId' => $validated['quality'],
+            'modifyBy' => auth()->id(),
+        ]);
+
+        foreach ($validated['rowData'] as $index => $row) {
+            $parts = explode(':', $row);
+            [$code, $sizeId, $caseId, $pUnitId, $sUnitId, $relation] = $parts;
+
+            $giDetailId = $validated['giDetailId'][$index] ?? null;
+
+            if ($giDetailId) {
+                $detail = GlobalItemDetail::find($giDetailId);
+                if ($detail) {
+                    $detail->update([
+                        'scmCode' => $code,
+                        'sizeId' => $sizeId,
+                        'caseId' => $caseId,
+                        'pUnitId' => $pUnitId,
+                        'sUnitId' => $sUnitId,
+                        'relation' => $relation,
+                        'modifyBy' => auth()->id(),
+                    ]);
+                }
+            } else {
+                GlobalItemDetail::create([
+                    'gItemId' => $globalItem->gItemId,
+                    'scmCode' => $code,
+                    'sizeId' => $sizeId,
+                    'caseId' => $caseId,
+                    'pUnitId' => $pUnitId,
+                    'sUnitId' => $sUnitId,
+                    'relation' => $relation,
+                    'modifyBy' => auth()->id(),
+                ]);
+            }
+        }
+
+        return redirect()->route('globalItem.index')
+            ->with('success', 'Global Item updated successfully!');
+
     }
 
 

@@ -51,9 +51,9 @@ let typeLogic = null;
 //         });
 //     }
 // }
-// gettype
-$(document).on("focus", "#type", function (e) {
-    const $typeSelect = $(this);
+
+$(document).ready(function () {
+    const $typeSelect = $("#type");
     if ($typeSelect.data("loaded")) return;
     $.ajax({
         url: "/getdata",
@@ -87,123 +87,227 @@ $(document).on("focus", "#type", function (e) {
 });
 
 // getbrand
-$(document).on("change", "#type", function () {
-    const selectedTypeId = $(this).val();
-    console.log(selectedTypeId);
-
-    typeLogic = parseInt(selectedTypeId);
-
+function loadBrands(typeId, selectedBrandId = null) {
     const $brandSelect = $("#brand");
     $brandSelect.empty();
-    $("#size, #punit, #sunit, #brand, #quality").val("");
-    $("#relation").val("");
 
-    if (selectedTypeId) {
+    if (typeId) {
         $.ajax({
             url: "/getdata",
             type: "GET",
-            data: {
-                fetchType: "brand",
-                typeId: selectedTypeId,
-            },
+            data: { fetchType: "brand", typeId: typeId },
             dataType: "json",
-            success: function (response) {
-                if (response.success && Array.isArray(response.data)) {
+            success: function (res) {
+                if (res.success && Array.isArray(res.data)) {
                     $brandSelect.append(
                         `<option value="">Select Brand</option>`
                     );
-                    response.data.forEach(function (brand) {
+                    res.data.forEach(function (brand) {
                         if (brand.isVisible == 1 && brand.brandName) {
                             $brandSelect.append(
                                 `<option value="${brand.brandId}">${brand.brandName}</option>`
                             );
                         }
                     });
-                } else {
-                    alert("No brands found.");
+                    if (selectedBrandId) {
+                        $brandSelect.val(selectedBrandId);
+                    }
                 }
             },
             error: function () {
-                alert("Failed to fetch brands.");
+                alert("Failed to fetch brands!");
+            },
+        });
+    }
+}
+$(document).on("change", "#type", function () {
+    const selectedTypeId = $(this).val();
+    typeLogic = parseInt(selectedTypeId);
+    loadBrands(typeLogic);
+});
+
+$(document).ready(function () {
+    if ($("#entryType").val() === "edit") {
+        $.ajax({
+            url: "/getdata",
+            type: "GET",
+            data: { fetchType: "gitemEdit", gItemId: gItemId },
+            dataType: "json",
+            success: function (res) {
+                if (res.success) {
+                    const data = res.data;
+                    console.log(data);
+                    $("#name").val(data.gItem.gItemName);
+                    const $type = $("#type").empty();
+                    data.types.forEach((t) => {
+                        $type.append(
+                            `<option value="${t.typeId}">${t.typeName}</option>`
+                        );
+                    });
+                    $type.val(data.gItem.typeId);
+                    const $brand = $("#brand").empty();
+                    data.brands.forEach((b) => {
+                        $brand.append(
+                            `<option value="${b.brandId}">${b.brandName}</option>`
+                        );
+                    });
+                    $brand.val(data.gItem.brandId);
+                    const $quality = $("#quality").empty();
+                    data.qualities.forEach((q) => {
+                        $quality.append(
+                            `<option value="${q.qualityId}">${q.qualityName}</option>`
+                        );
+                    });
+                    $quality.val(data.gItem.qualityId);
+
+                    const details = data.gItemDetails || [];
+                    console.log(details);
+
+                    details.forEach((d, index) => {
+                        let combinedValue = `${d.scmCode}:${d.sizeId}:${d.caseId}:${d.pUnitId}:${d.sUnitId}:${d.relation}`;
+
+                        let newRow = `
+        <tr>
+            <td>${index + 1}</td>
+            <td>
+                <input type="text" class="form-control form-control-sm" name="scmCode[]" 
+                    value="${d.scmCode}" readonly data-value="${d.scmCode}">
+            </td>
+            <td>
+                <input type="text" class="form-control form-control-sm" name="sizeId[]" 
+                    value="${
+                        d.size ? d.size.sizeName : ""
+                    }" readonly data-value="${d.sizeId}">
+            </td>
+            <td>
+                <input type="text" class="form-control form-control-sm" name="case[]" 
+                    value="${
+                        d.case ? d.case.caseName : ""
+                    }" readonly data-value="0">
+            </td>
+            <td>
+                <input type="text" class="form-control form-control-sm" name="punit[]" 
+                    value="${
+                        d.p_unit ? d.p_unit.unitName : ""
+                    }" readonly data-value="${d.pUnitId}">
+            </td>
+            <td>
+                <input type="text" class="form-control form-control-sm" name="sunit[]" 
+                    value="${
+                        d.s_unit ? d.s_unit.unitName : ""
+                    }" readonly data-value="${d.sUnitId}">
+            </td>
+            <td>
+                <input type="text" class="form-control form-control-sm" name="relation[]" 
+                    value="${d.relation}" readonly data-value="${d.relation}">
+            </td>
+            <td style="display:none;">
+                <input type="hidden" name="rowData[]" value="${combinedValue}">
+            </td>
+            <td style="display:none;">
+                <input type="hidden" name="giDetailId[]" value="${
+                    d.giDetailId
+                }">
+            </td>
+            <td>
+                <button type="button" class="btn btn-warning btn-sm editBtn" onclick="editRow(this)">Edit</button>
+                <button type="button" class="btn btn-danger btn-sm deleteBtn" onclick="removeRow(this)">Delete</button>
+            </td>
+        </tr>
+    `;
+
+                        $("#tbody").append(newRow);
+                    });
+                }
             },
         });
     }
 });
 // getsize
-$(document).ready(function () {
-    $(document).on("focus", ".size-autocomplete", function () {
-        const $this = $(this);
-        if (!$this.data("ui-autocomplete")) {
-            $this.autocomplete({
-                source: function (request, responseCallback) {
-                    $.ajax({
-                        url: "/getdata",
-                        method: "GET",
-                        dataType: "json",
-                        data: {
-                            term: request.term,
-                            fetchType: "size",
-                        },
-                        success: function (res) {
-                            if (res.success && Array.isArray(res.data)) {
-                                const mappedData = res.data.map((item) => ({
-                                    label: item.sizeName,
-                                    value: item.sizeId,
-                                    fullData: item,
-                                }));
-                                responseCallback(mappedData);
-                            } else {
-                                responseCallback([]);
-                            }
-                        },
-                        error: function () {
-                            responseCallback([]);
-                        },
-                    });
-                },
-                minLength: 1,
-                select: function (event, ui) {
-                    $this.val(ui.item.label);
-                    $this.data("selected-size-id", ui.item.value);
-                    $this.blur();
-                },
-            });
-        }
-    });
-});
-
-// change size
-$(document).on("change", "#size", function () {
-    const sizeValue = $("#size").val();
-
+function updateFromSize(rawVal) {
+    // $size.blur();
+    const sizeValue = parseInt(rawVal, 10);
+    if (isNaN(sizeValue)) return;
+    const tl = parseInt(typeLogic, 10);
     let relation = 1;
     let punit = 2;
     let sunit = 2;
-    // console.log(typeLogic);
 
-    if (typeLogic === 1) {
+    if (tl === 1) {
         if (sizeValue >= 500) {
             sunit = 1;
             relation = Math.round(sizeValue / 30);
         }
-    } else if (typeLogic === 2) {
-        if (sizeValue == 750) {
-            sunit = 3;
+    } else if (tl === 2) {
+        if (sizeValue === 750) {
+            sunit = 4;
             relation = Math.round(sizeValue / 150);
-            console.log(sizeValue);
-            console.log(relation);
         }
-    } else if ([3, 4, 5].includes(typeLogic)) {
+    } else if ([3, 4, 5].includes(tl)) {
         sunit = 2;
         relation = 1;
     }
 
-    // console.log(sunit);
-    // console.log(relation);
-
     $("#punit").val(punit);
     $("#sunit").val(sunit);
     $("#relation").val(relation);
+    // $("#size").blur();
+}
+// getsize
+$(document).ready(function () {
+    const $size = $("#size");
+    $size
+        .autocomplete({
+            source: function (request, responseCallback) {
+                $.ajax({
+                    url: "/getdata",
+                    method: "GET",
+                    dataType: "json",
+                    data: { term: request.term, fetchType: "size" },
+                    success: function (res) {
+                        if (res.success && Array.isArray(res.data)) {
+                            const mapped = res.data.map((item) => ({
+                                label: item.sizeName,
+                                value: item.sizeName,
+                                id: item.sizeId,
+                                fullData: item,
+                            }));
+                            responseCallback(mapped);
+                        } else {
+                            responseCallback([]);
+                        }
+                    },
+                    error: function () {
+                        responseCallback([]);
+                    },
+                });
+            },
+            minLength: 0,
+            select: function (event, ui) {
+                $size.val(ui.item.label);
+                $size.data("selected-size-id", ui.item.id);
+                $size.data("valid-selection", true);
+                updateFromSize(ui.item.label);
+                $size.blur();
+                return false;
+            },
+            change: function (event, ui) {
+                if (!$size.data("valid-selection") || !$size.val()) {
+                    $size.data("valid-selection", false);
+                    $size.removeData("selected-size-id");
+                    $size.val("");
+                    $size.focus();
+                    $("#punit, #sunit, #relation").val("");
+                    alert("Please select a valid Size from the list!");
+                }
+            },
+        })
+        .on("focus", function () {
+            $(this).autocomplete("search", "");
+        })
+        .on("input", function () {
+            $(this).data("valid-selection", false); 
+        });
 });
 
 //create logic
@@ -214,7 +318,7 @@ let rowCount = $("#tbody tr").not(":first-child").length;
 function add() {
     let code = $("#code").val();
 
-    let size = $("#size").val();
+    let size = $("#size").data("selected-size-id");
     let sizeText = $("#size").val();
 
     let caseVal = $("#case").val() == "select" ? "0" : $("#case").val();
@@ -228,6 +332,7 @@ function add() {
     let sunitText = $("#sunit option:selected").text();
 
     let relation = $("#relation").val();
+    console.log(code, size, punit, sunit, relation);
 
     if (!code || !size || !punit || !sunit || !relation) {
         alert("Please fill in all fields before adding.");
@@ -247,6 +352,7 @@ function add() {
         <td><input type="text" class="form-control form-control-sm" name="punit[]" value="${punitText}" readonly data-value="${punit}"></td>
         <td><input type="text" class="form-control form-control-sm" name="sunit[]" value="${sunitText}" readonly data-value="${sunit}"></td>
         <td><input type="text" class="form-control form-control-sm" name="relation[]" value="${relation}" readonly></td>
+        <td style='display: none;'><input type="text" class="form-control form-control-sm" name="giDetailId[]" value="" readonly></td>
         <td style='display: none;'><input type="hidden" name="rowData[]" value="${combinedValue}">
             ${code} | ${size} | ${caseText} | ${punitText} | ${sunitText} | ${relation}
         </td>
@@ -266,7 +372,11 @@ function add() {
 function modify() {
     if (!selectedRow) return;
     const code = $("#code").val();
-    const size = $("#size").val();
+    const size = $("#size").data("selected-size-id");
+    console.log(size);
+
+    const sizeText = $("#size").val();
+
     // const sizeText = $("#size option:selected").text();
 
     const caseVal = $("#case").val();
@@ -280,18 +390,27 @@ function modify() {
 
     const relation = $("#relation").val();
 
-    if (!code || !size || !caseVal || !punit || !sunit || !relation) {
+    const giDetailId = $("#giDetailId").val() ?? "";
+
+    console.log(code, size, punit, sunit, relation);
+
+    if (!code || !size || !punit || !sunit || !relation) {
         alert("Please fill in all fields before modifying.");
         return;
     }
 
     selectedRow.find("td:eq(1) input").val(code);
-    selectedRow.find("td:eq(2) input").val(size);
+    selectedRow.find("td:eq(2) input").val(sizeText).data("value", size);
     selectedRow.find("td:eq(3) input").val(caseText).data("value", caseVal);
     selectedRow.find("td:eq(4) input").val(punitText).data("value", punit);
     selectedRow.find("td:eq(5) input").val(sunitText).data("value", sunit);
     selectedRow.find("td:eq(6) input").val(relation);
+    selectedRow
+        .find("td:eq(7) input")
+        .val(giDetailId)
+        .data("value", giDetailId);
     let combinedValue = `${code}:${size}:${caseVal}:${punit}:${sunit}:${relation}`;
+
     selectedRow.find("input[name='rowData[]']").val(combinedValue);
 
     selectedRow = null;
@@ -339,11 +458,17 @@ function editRow(button) {
     selectedRow = $(button).closest("tr");
     const cells = selectedRow.find("td");
     $("#code").val(cells.eq(1).find("input").val());
-    $("#size").val(cells.eq(2).find("input").val());
-    $("#case").val(cells.eq(3).find("input").data("value"));
-    $("#punit").val(cells.eq(4).find("input").data("value"));
-    $("#sunit").val(cells.eq(5).find("input").data("value"));
+    const sizeInput = cells.eq(2).find("input");
+    $("#size").val(sizeInput.val());
+    $("#size").data("selected-size-id", sizeInput.data("value"));
+    const caseInput = cells.eq(3).find("input");
+    $("#case").val(caseInput.data("value"));
+    const punitInput = cells.eq(4).find("input");
+    $("#punit").val(punitInput.data("value"));
+    const sunitInput = cells.eq(5).find("input");
+    $("#sunit").val(sunitInput.data("value"));
     $("#relation").val(cells.eq(6).find("input").val());
+    $("#giDetailId").val(cells.eq(7).find("input").val());
     btnDisabled(false);
 }
 
