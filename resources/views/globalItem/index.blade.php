@@ -46,21 +46,21 @@
                <div class="card-body p-3">
                   <div class="d-flex justify-content-end mb-3">
                      <div class="col-3">
-                        <form class="d-flex mb-3" role="search" method="GET" action="{{ route('globalItem.index') }}">
+                        <form class="d-flex mb-3" role="search" method="GET" action="{{ route('globalItem') }}">
                            <div class="input-group">
                               <input type="text" class="form-control border-primary" placeholder="Enter Name or Id"
                                  aria-label="Recipient's username" aria-describedby="basic-addon2" type="search" name="q"
                                  value="{{ request('q') }}">
                               <button class=" btn btn-outline-primary text-primary font-medium"
                                  type="submit">Search</button>
-                              <a href="{{ route('globalItem.index') }}"
-                                 class="btn btn-outline-warning text-warning font-medium" type="button">Clear</a>
+                              <a href="{{ route('globalItem') }}" class="btn btn-outline-warning text-warning font-medium"
+                                 type="button">Clear</a>
                            </div>
                            {{--
                            <input class="form-control me-2" type="search" name="q" value="{{ request('q') }}"
                               placeholder="Enter Name or Id" aria-label="Search" />
                            <button class="btn btn-outline-success" type="submit">Search</button>
-                           <a href="{{ route('globalItem.index') }}" class="btn btn-outline-secondary">Clear</a>
+                           <a href="{{ route('globalItem') }}" class="btn btn-outline-secondary">Clear</a>
                            --}}
                         </form>
 

@@ -206,7 +206,7 @@ class GlobalItemController extends Controller
                 'modifyBy' => auth()->id(),
             ]);
         }
-        return redirect()->route('globalItem.index')
+        return redirect()->route('globalItem')
             ->with('success', 'Global Item created successfully!');
 
     }
@@ -276,7 +276,7 @@ class GlobalItemController extends Controller
             }
         }
 
-        return redirect()->route('globalItem.index')
+        return redirect()->route('globalItem')
             ->with('success', 'Global Item updated successfully!');
 
     }

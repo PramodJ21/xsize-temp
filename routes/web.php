@@ -1,4 +1,5 @@
 <?php
+use App\Http\Controllers\MyItemController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
@@ -154,26 +155,35 @@ Route::group(['middleware' => 'auth:admin'], function () {
 
     Route::get('/getdata', [GlobalItemController::class, 'getdata'])->name('globalItem.getdata');
     Route::group(['prefix' => 'globalItem'], function () {
-        Route::get('/index', [GlobalItemController::class, 'index'])->name('globalItem.index');
+        Route::get('/index', [GlobalItemController::class, 'index'])->name('globalItem');
         Route::get('/create', [GlobalItemController::class, 'create'])->name('globalItem.create');
         Route::post('/store', [GlobalItemController::class, 'store'])->name('globalItem.store');
         Route::get('/edit/{id}', [GlobalItemController::class, 'edit'])->name('globalItem.edit');
         Route::put('/update/{id}', [GlobalItemController::class, 'update'])->name('globalItem.update');
     });
 
+    Route::group(['prefix' => 'myItem'], function () {
+        Route::get('/index', [MyItemController::class, 'index'])->name('myItem');
+        Route::get('/create', [MyItemController::class, 'create'])->name('myItem.create');
+        Route::post('/store', [MyItemController::class, 'store'])->name('myItem.store');
+        Route::get('/edit', [MyItemController::class, 'edit'])->name('myItem.edit');
+        // Route::get('/edit/{id}', [MyItemController::class, 'edit'])->name('myItem.edit');
+        // Route::put('/update/{id}', [MyItemController::class, 'update'])->name('myItem.update');
+    });
 
 
-    Route::get('/myItemList/index', function () {
-        return view('myItemList.index');
-    })->name('myItemList.index');
 
-    Route::get('/myItemList/create', function () {
-        return view('myItemList.create');
-    })->name('myItemList.create');
+    // Route::get('/myItemList/index', function () {
+    //     return view('myItemList.index');
+    // })->name('myItemList.index');
 
-    Route::get('/myItemList/edit', function () {
-        return view('myItemList.edit');
-    })->name('myItemList.edit');
+    // Route::get('/myItemList/create', function () {
+    //     return view('myItemList.create');
+    // })->name('myItemList.create');
+
+    // Route::get('/myItemList/edit', function () {
+    //     return view('myItemList.edit');
+    // })->name('myItemList.edit');
 
 
     Route::get('/sale/index', function () {
