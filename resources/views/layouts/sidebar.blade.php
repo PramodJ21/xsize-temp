@@ -81,7 +81,7 @@
                             </a>
                         </li>
                         <li class="sidebar-item">
-                            <a href="{{ route('dryDay') }}" class="sidebar-link">
+                            <a href="{{ route('mgmt-dryDay') }}" class="sidebar-link">
                                 <i class="ti ti-circle"></i>
                                 <span class="hide-menu">Dry Days</span>
                             </a>

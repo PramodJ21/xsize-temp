@@ -15,6 +15,7 @@ use App\Http\Controllers\mgmt\HotelController;
 use App\Http\Controllers\mgmt\TypeController;
 use App\Http\Controllers\mgmt\UnitController;
 use App\Http\Controllers\mgmt\CaseController;
+use App\Http\Controllers\mgmt\DryDayController;
 
 
 
@@ -133,16 +134,20 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::put('/cases/{id}', [CaseController::class, 'update'])->name('mgmt-cases.update');
         Route::post('/cases/delete', action: [CaseController::class, 'delete'])->name('mgmt-cases.delete');
 
-
+        //dryDay
+        Route::get('/dryDay', [DryDayController::class, 'index'])->name('mgmt-dryDay');
+        Route::post('/dryDay', [DryDayController::class, 'store'])->name('mgmt-dryDay.store');
+        Route::put('/dryDay/{id}', [DryDayController::class, 'update'])->name('mgmt-dryDay.update');
+        Route::post('/dryDay/delete', [DryDayController::class, 'delete'])->name('mgmt-dryDay.delete');
 
 
         // Route::get('/hotels', function () {
         //     return view('mgmt.hotels');
         // })->name('hotels');
 
-        Route::get('/dryDay', function () {
-            return view('mgmt.dryDay');
-        })->name('dryDay');
+        // Route::get('/dryDay', function () {
+        //     return view('mgmt.dryDay');
+        // })->name('dryDay');
 
         Route::get('/mfgState', function () {
             return view('mgmt.mfgState');
