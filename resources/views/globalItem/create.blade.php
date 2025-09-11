@@ -13,10 +13,11 @@
                         </div>
                         <div class="col-3">
                             <div class="text-end">
-                                <a href="{{ route('globalItem.index') }}" class="btn btn-info btn-sm">
+                                <a href="{{ route('globalItem') }}" class="btn btn-info btn-sm">
                                     Cancle
                                 </a>
-                                <a href="{{ route('globalItem.index') }}" class="btn btn-success btn-sm">
+                                <a href="javascript:void(0);" onclick="document.getElementById('globalItemForm').submit();"
+                                    class="btn btn-success btn-sm">
                                     Submit
                                 </a>
                             </div>
@@ -41,8 +42,9 @@
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             @endif
-            <form method="POST" action="{{ route('globalItem.store') }}" enctype="multipart/form-data">
+            <form method="POST" action="{{ route('globalItem.store') }}" enctype="multipart/form-data" id="globalItemForm">
                 @csrf
+                <input type="hidden" name="entryType" value="new">
                 <div class="row">
                     <div class="col-lg-4">
                         <div class="card">
@@ -80,8 +82,8 @@
                                                     class="text-danger">*</span></label>
                                             <select class="form-select form-select-sm" id="quality" name="quality" required>
                                                 <option value="">Select Quality</option>
-                                                <option value="Indian">Indian</option>
-                                                <option value="Imported">Imported</option>
+                                                <option value="1">Imported</option>
+                                                <option value="2">Indian</option>
                                             </select>
                                         </div>
                                     </div>
@@ -119,14 +121,21 @@
                                                     <input type="text"
                                                         class="form-control form-control-sm size-autocomplete"
                                                         placeholder="Type size..." id="size">
+                                                    {{--
+                                                    <select type="text" class="form-control form-control-sm"
+                                                        placeholder="Type size..." id="size">
+                                                        Option</select>
+                                                    --}}
                                                 </div>
                                             </td>
                                             <td class="px-1">
                                                 <div class="">
                                                     <select class="form-select form-select-sm" id="case">
-                                                        <option>select</option>
-                                                        <option value="can">can</option>
-                                                        <!-- <option value="case">case</option> -->
+                                                        <option value="0">select</option>
+                                                        <option value="1">CAN</option>
+                                                        {{--
+                                                        <option value="case">case</option>
+                                                        --}}
                                                     </select>
                                                 </div>
                                             </td>

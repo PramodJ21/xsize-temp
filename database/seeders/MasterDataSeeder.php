@@ -55,7 +55,7 @@ class MasterDataSeeder extends Seeder
             ]);
         }
 
-        $units = ['Peg', 'Bottle', 'Glass'];
+        $units = ['Peg', 'Bottle', 'Millilitre', 'Glass'];
 
         foreach ($units as $unitName) {
             Unit::create(['unitName' => $unitName]);
