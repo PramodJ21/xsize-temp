@@ -162,6 +162,10 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::put('/update/{id}', [GlobalItemController::class, 'update'])->name('globalItem.update');
     });
 
+
+    Route::get('/getItems', [MyItemController::class, 'getItems'])->name('myItem.getItems');
+    Route::get('/getItemDetail', [MyItemController::class, 'getItemDetail'])->name('myItem.getItemDetail');
+
     Route::group(['prefix' => 'myItem'], function () {
         Route::get('/index', [MyItemController::class, 'index'])->name('myItem');
         Route::get('/create', [MyItemController::class, 'create'])->name('myItem.create');

@@ -13,7 +13,7 @@
                         </div>
                         <div class="col-3">
                             <div class="text-center">
-                                <a href="{{ route('myItem.index') }}" class="btn btn-primary">
+                                <a href="{{ route('myItem') }}" class="btn btn-primary">
                                     <i class="ti ti-arrow-left"></i> Back
                                 </a>
                             </div>

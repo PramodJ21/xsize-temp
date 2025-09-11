@@ -12,7 +12,7 @@ return new class extends Migration {
     {
         Schema::create('trn_my_item', function (Blueprint $table) {
             $table->id('myItemId');
-            $table->unsignedBigInteger('adminId')->nullable(false);
+            $table->unsignedBigInteger('adminId')->nullable();
             $table->unsignedBigInteger('hotelId')->nullable(false);
             $table->unsignedBigInteger('gItemId')->nullable();
             $table->unsignedBigInteger('giDetailId')->nullable();
@@ -20,9 +20,9 @@ return new class extends Migration {
             $table->decimal('purchaseRate', 10, 2)->nullable();
             $table->decimal('saleRate', 10, 2)->nullable();
             $table->decimal('initialStock', 10, 2)->nullable();
+            $table->unsignedBigInteger('modifyBy')->nullable();
             $table->boolean('isVisible')->default(1);
             $table->boolean('isActive')->default(1);
-            $table->unsignedBigInteger('modifyBy')->nullable();
             $table->timestamps();
 
             $table->foreign('gItemId')

@@ -1,27 +1,36 @@
 @extends('layouts.app')
 
-@section('content')
-    <div class="container-fluid px-5" style="max-width: -webkit-fill-available;">
+@session('customCss')
+    <link rel="stylesheet" href="{{ asset('assets/libs/autocomplete/jquery-ui.min.css') }}">
+@endsession
+@session('customJs')
+    <script src="{{ asset('assets/libs/autocomplete/jquery-ui.min.js') }}"></script>
+@endsession
 
+@section('content')
+    <div class="container-fluid px-5 {{ Auth::guard('admin')->user()->userType == 'user' ? 'nosidebar' : '' }}"
+        style="max-width: -webkit-fill-available;">
         <div class="row">
             <div class="card bg-info-subtle shadow-none position-relative overflow-hidden mb-4">
                 <div class="card-body px-4 py-3">
                     <div class="row align-items-center">
                         <div class="col-9">
-                            <h4 class="fw-semibold mb-0">Add New Global Item</h4>
-
+                            <h4 class="fw-semibold mb-0">Add New My Item</h4>
                         </div>
                         <div class="col-3">
-                            <div class="text-center">
-                                <a href="{{ route('myItem.index') }}" class="btn btn-primary">
-                                    <i class="ti ti-arrow-left"></i> Back
+                            <div class="text-end">
+                                <a href="{{ route('myItem') }}" class="btn btn-info btn-sm">
+                                    Cancle
+                                </a>
+                                <a href="javascript:void(0);" onclick="document.getElementById('myItemForm').submit();"
+                                    class="btn btn-success btn-sm">
+                                    Submit
                                 </a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-
             @if(session('success'))
                 <div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
                     <strong>{{ session('success') }}</strong>
@@ -39,119 +48,88 @@
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             @endif
-
-            <div class="card">
-                <div class="card-body">
-                    <form method="POST" action="" enctype="multipart/form-data">
-                        @csrf
-
-                        <div class="row">
-                            <div class="col-md-4">
-                                <div class="mb-3">
-                                    <label for="id" class="form-label"> ID <span class="text-danger">*</span></label>
-                                    <input type="text" class="form-control form-control-sm" id="name" name="name" value=""
-                                        required>
+            <form method="POST" action="{{ route('myItem.store') }}" enctype="multipart/form-data" id="myItemForm">
+                @csrf
+                <input type="hidden" name="entryType" value="new">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="name" class="form-label">Id <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text" class="form-control form-control-sm fetchItem" id="Id"
+                                                name="Id" value="{{ old('Id') }}" required
+                                                oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="mb-3">
+                                            <label for="name" class="form-label">Name <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text" class="form-control form-control-sm fetchItem" id="Name"
+                                                name="name" value="{{ old('name') }}" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="type" class="form-label">Type <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text" class="form-control form-control-sm fetchItem" id="Type"
+                                                name="type" value="{{ old('type') }}" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="brand" class="form-label">Brand <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text" class="form-control form-control-sm fetchItem" id="Brand"
+                                                name="brand" value="{{ old('brand') }}" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="quality" class="form-label">Quality <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text" class="form-control form-control-sm fetchItem" id="Quality"
+                                                name="quality" value="{{ old('quality') }}" required>
+                                        </div>
+                                    </div>
                                 </div>
-
-                                <div class="mb-3">
-                                    <label for="brand" class="form-label">Brand <span class="text-danger">*</span></label>
-                                    <input type="text" class="form-control form-control-sm" id="brand" name="brand"
-                                        value="{{ old('brand') }}" required>
-                                </div>
-
-                            </div>
-
-                            <div class="col-md-4">
-                                <div class="mb-3">
-                                    <label for="name" class="form-label"> Name <span class="text-danger">*</span></label>
-                                    <input type="text" class="form-control form-control-sm" id="name" name="name"
-                                        value="{{ old('name') }}" required>
-                                </div>
-
-                                <div class="mb-3">
-                                    <label for="quality" class="form-label">Quality <span
-                                            class="text-danger">*</span></label>
-                                    <select class="form-select form-select-sm" id="quality" name="quality" required>
-                                        <option value="">Select Quality</option>
-                                        <option value="Indian">Indian</option>
-                                        <option value="Imported">Imported</option>
-                                    </select>
-                                </div>
-
-                            </div>
-                            <div class="col-md-4">
-                                <div class="mb-3">
-                                    <label for="type" class="form-label"> Type <span class="text-danger">*</span></label>
-                                    <select class="form-select form-select-sm" id="type" name="type" required>
-                                        <option value="">Select Type</option>
-                                        <option value="Wines">Wines</option>
-                                        <option value="Spirits">Spirits</option>
-                                        <option value="Fermented Liquors">Fermented Liquors</option>
-                                        <option value="Mild Liquors ">Mild Liquors </option>
-                                        <option value="Country Liquors  ">Country Liquors </option>
-                                    </select>
-                                </div>
-
-
-                                <div class="mb-3">
-                                    <label for="is_active" class="form-label">Status <span
-                                            class="text-danger">*</span></label>
-                                    <select class="form-select form-select-sm" id="is_active" name="is_active" required>
-                                        <option value="1" {{ old('is_active', 1) == 1 ? 'selected' : '' }}>Active</option>
-                                        <option value="0" {{ old('is_active') == 0 ? 'selected' : '' }}>Inactive</option>
-                                    </select>
-                                </div>
-
                             </div>
                         </div>
-
-                        <table class="table">
-                            <thead>
-                                <tr class="table-primary">
-                                    <th scope="col">Sr No</th>
-                                    <th scope="col">SCM Code</th>
-                                    <th scope="col">Size</th>
-                                    <th scope="col">Purchase Unit</th>
-                                    <th scope="col">Sale Unit</th>
-                                    <th scope="col">Relation</th>
-                                    <th scope="col">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <th>1</th>
-                                    <td>Mark</td>
-                                    <td>Otto</td>
-                                    <td>@mdo</td>
-                                    <td>Mark</td>
-                                    <td>Otto</td>
-                                    <td>@mdo</td>
-
-                                </tr>
-
-                            </tbody>
-                        </table>
-
-
-
-                        <div class="d-flex justify-content-end mt-4">
-                            <button type="reset" class="btn btn-light-danger me-3">Reset</button>
-                            <button type="submit" class="btn btn-primary">Save </button>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-body p-2">
+                                <table class="table  text-center">
+                                    <thead>
+                                        <tr class="table-primary">
+                                            <th scope="col" class="text-nowrap">Sr No</th>
+                                            <th scope="col" class="text-nowrap">SCM Code</th>
+                                            <th scope="col" class="text-nowrap">Size</th>
+                                            <th scope="col" class="text-nowrap">Relation</th>
+                                            <th scope="col" class="text-nowrap">Purchase Unit</th>
+                                            <th scope="col" class="text-nowrap">Sale Unit</th>
+                                            <th scope="col" class="text-nowrap">Relation</th>
+                                            <th scope="col" class="text-nowrap">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody">
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
-                    </form>
+                    </div>
                 </div>
-            </div>
-
+            </form>
         </div>
-
     </div>
 @endsection
-
-@push('scripts')
-    <script>
-        // You can add any specific JavaScript for this page here
-        document.addEventListener('DOMContentLoaded', function () {
-            // Example: Initialize any plugins or add custom validation
-        });
-    </script>
-@endpush
+@section('customJs')
+    <script src="{{ asset('assets/js/mitem.js') }}"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+@endsection

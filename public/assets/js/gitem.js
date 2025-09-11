@@ -265,6 +265,8 @@ $(document).ready(function () {
                     dataType: "json",
                     data: { term: request.term, fetchType: "size" },
                     success: function (res) {
+                        console.log(res);
+
                         if (res.success && Array.isArray(res.data)) {
                             const mapped = res.data.map((item) => ({
                                 label: item.sizeName,
@@ -306,7 +308,7 @@ $(document).ready(function () {
             $(this).autocomplete("search", "");
         })
         .on("input", function () {
-            $(this).data("valid-selection", false); 
+            $(this).data("valid-selection", false);
         });
 });
 
