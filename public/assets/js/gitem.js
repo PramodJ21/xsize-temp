@@ -14,8 +14,8 @@ $(document).on("blur", "#name", function (e) {
                 // console.log(res);
                 if (res == 1) {
                     alert("This Name is already present!!");
-                    $('#name').val("");
-                    $('#name').focus();
+                    $("#name").val("");
+                    $("#name").focus();
                 }
             },
             error: function (error) {
@@ -24,7 +24,6 @@ $(document).on("blur", "#name", function (e) {
         });
     }
 });
-
 
 $(document).ready(function () {
     const $typeSelect = $("#type");
@@ -145,7 +144,9 @@ $(document).ready(function () {
                                 <td>${index + 1}</td>
                                 <td>
                                     <input type="text" class="form-control form-control-sm" name="scmCode[]" 
-                                        value="${d.scmCode}" readonly data-value="${d.scmCode}">
+                                        value="${
+                                            d.scmCode
+                                        }" readonly data-value="${d.scmCode}">
                                 </td>
                                 <td>
                                     <input type="text" class="form-control form-control-sm" name="sizeId[]" 
@@ -173,7 +174,9 @@ $(document).ready(function () {
                                 </td>
                                 <td>
                                     <input type="text" class="form-control form-control-sm" name="relation[]" 
-                                        value="${d.relation}" readonly data-value="${d.relation}">
+                                        value="${
+                                            d.relation
+                                        }" readonly data-value="${d.relation}">
                                 </td>
                                 <td style="display:none;">
                                     <input type="hidden" name="rowData[]" value="${combinedValue}">
@@ -322,7 +325,7 @@ $(document).ready(function () {
                 $case.val(ui.item.label);
                 $case.data("selected-case-id", ui.item.id);
                 $case.data("valid-selection", true);
-                updateFromcase(ui.item.label);
+                // updateFromcase(ui.item.label);
                 $case.blur();
                 return false;
             },
@@ -332,7 +335,6 @@ $(document).ready(function () {
                     $case.removeData("selected-case-id");
                     $case.val("");
                     $case.focus();
-                    $("#punit, #sunit, #relation").val("");
                     alert("Please select a valid case from the list!");
                 }
             },
@@ -366,8 +368,8 @@ function checkSCM(code) {
                         alert(
                             `This Scm Code : ${res.SCM_Code} is already present in ${res.GItem_Name}!!`
                         );
-                        $('#code').val("");
-                        $('#code').focus();
+                        $("#code").val("");
+                        $("#code").focus();
                         resolve(false); // SCM code exists, return false
                     } else {
                         resolve(true); // SCM code doesn't exist, return true
@@ -386,10 +388,10 @@ function checkSCM(code) {
 
 async function add() {
     let code = $("#code").val();
-    
+
     // Check SCM code first
     const isSCMAvailable = await checkSCM(code);
-    
+
     // If SCM code exists, stop execution
     if (!isSCMAvailable) {
         return;
