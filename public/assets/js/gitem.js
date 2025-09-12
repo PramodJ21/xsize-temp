@@ -1,56 +1,29 @@
 let typeLogic = null;
-//check Name
-// $(document).on("blur", "#name", function (e) {
-//     var gItemName = $(this).val();
-//     if (GItem_Name !== "") {
-//         $.ajax({
-//             url: "checkName.php",
-//             type: "POST",
-//             data: {
-//                 Name: gItemName,
-//             },
-//             dataType: "json",
-//             success: function (res) {
-//                 // console.log(res);
-//                 if (res == 1) {
-//                     alert("This Name is already present!!");
-//                     $(input).val("");
-//                     $(input).focus();
-//                 }
-//             },
-//             error: function (error) {
-//                 console.log(`Error ${error}`);
-//             },
-//         });
-//     }
-// });
-
-// function checkSCM(input) {
-//     var scmInput = $(input).val();
-//     if (scmInput !== "") {
-//         $.ajax({
-//             url: "checkSCMcode.php",
-//             type: "POST",
-//             data: {
-//                 SCM_Code: scmInput,
-//             },
-//             dataType: "json",
-//             success: function (res) {
-//                 console.log(res);
-//                 if (res.success == 1) {
-//                     alert(
-//                         `This Scm Code : ${res.SCM_Code} is already present in ${res.GItem_Name}!!`
-//                     );
-//                     $(input).val("");
-//                     $(input).focus();
-//                 }
-//             },
-//             error: function (error) {
-//                 console.log(`Error ${error}`);
-//             },
-//         });
-//     }
-// }
+// check Name
+$(document).on("blur", "#name", function (e) {
+    var gItemName = $(this).val();
+    if (gItemName !== "") {
+        $.ajax({
+            url: "/checkName",
+            type: "POST",
+            data: {
+                Name: gItemName,
+            },
+            dataType: "json",
+            success: function (res) {
+                // console.log(res);
+                if (res == 1) {
+                    alert("This Name is already present!!");
+                    $("#name").val("");
+                    $("#name").focus();
+                }
+            },
+            error: function (error) {
+                console.log(`Error ${error}`);
+            },
+        });
+    }
+});
 
 $(document).ready(function () {
     const $typeSelect = $("#type");
@@ -167,54 +140,58 @@ $(document).ready(function () {
                         let combinedValue = `${d.scmCode}:${d.sizeId}:${d.caseId}:${d.pUnitId}:${d.sUnitId}:${d.relation}`;
 
                         let newRow = `
-        <tr>
-            <td>${index + 1}</td>
-            <td>
-                <input type="text" class="form-control form-control-sm" name="scmCode[]" 
-                    value="${d.scmCode}" readonly data-value="${d.scmCode}">
-            </td>
-            <td>
-                <input type="text" class="form-control form-control-sm" name="sizeId[]" 
-                    value="${
-                        d.size ? d.size.sizeName : ""
-                    }" readonly data-value="${d.sizeId}">
-            </td>
-            <td>
-                <input type="text" class="form-control form-control-sm" name="case[]" 
-                    value="${
-                        d.case ? d.case.caseName : ""
-                    }" readonly data-value="0">
-            </td>
-            <td>
-                <input type="text" class="form-control form-control-sm" name="punit[]" 
-                    value="${
-                        d.p_unit ? d.p_unit.unitName : ""
-                    }" readonly data-value="${d.pUnitId}">
-            </td>
-            <td>
-                <input type="text" class="form-control form-control-sm" name="sunit[]" 
-                    value="${
-                        d.s_unit ? d.s_unit.unitName : ""
-                    }" readonly data-value="${d.sUnitId}">
-            </td>
-            <td>
-                <input type="text" class="form-control form-control-sm" name="relation[]" 
-                    value="${d.relation}" readonly data-value="${d.relation}">
-            </td>
-            <td style="display:none;">
-                <input type="hidden" name="rowData[]" value="${combinedValue}">
-            </td>
-            <td style="display:none;">
-                <input type="hidden" name="giDetailId[]" value="${
-                    d.giDetailId
-                }">
-            </td>
-            <td>
-                <button type="button" class="btn btn-warning btn-sm editBtn" onclick="editRow(this)">Edit</button>
-                <button type="button" class="btn btn-danger btn-sm deleteBtn" onclick="removeRow(this)">Delete</button>
-            </td>
-        </tr>
-    `;
+                            <tr>
+                                <td>${index + 1}</td>
+                                <td>
+                                    <input type="text" class="form-control form-control-sm" name="scmCode[]" 
+                                        value="${
+                                            d.scmCode
+                                        }" readonly data-value="${d.scmCode}">
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control form-control-sm" name="sizeId[]" 
+                                        value="${
+                                            d.size ? d.size.sizeName : ""
+                                        }" readonly data-value="${d.sizeId}">
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control form-control-sm" name="case[]" 
+                                        value="${
+                                            d.case ? d.case.caseName : ""
+                                        }" readonly data-value="0">
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control form-control-sm" name="punit[]" 
+                                        value="${
+                                            d.p_unit ? d.p_unit.unitName : ""
+                                        }" readonly data-value="${d.pUnitId}">
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control form-control-sm" name="sunit[]" 
+                                        value="${
+                                            d.s_unit ? d.s_unit.unitName : ""
+                                        }" readonly data-value="${d.sUnitId}">
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control form-control-sm" name="relation[]" 
+                                        value="${
+                                            d.relation
+                                        }" readonly data-value="${d.relation}">
+                                </td>
+                                <td style="display:none;">
+                                    <input type="hidden" name="rowData[]" value="${combinedValue}">
+                                </td>
+                                <td style="display:none;">
+                                    <input type="hidden" name="giDetailId[]" value="${
+                                        d.giDetailId
+                                    }">
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-warning btn-sm editBtn" onclick="editRow(this)">Edit</button>
+                                    <button type="button" class="btn btn-danger btn-sm deleteBtn" onclick="removeRow(this)">Delete</button>
+                                </td>
+                            </tr>
+                        `;
 
                         $("#tbody").append(newRow);
                     });
@@ -312,20 +289,119 @@ $(document).ready(function () {
         });
 });
 
+// getsize
+$(document).ready(function () {
+    const $case = $("#case");
+    $case
+        .autocomplete({
+            source: function (request, responseCallback) {
+                $.ajax({
+                    url: "/getdata",
+                    method: "GET",
+                    dataType: "json",
+                    data: { term: request.term, fetchType: "case" },
+                    success: function (res) {
+                        console.log(res);
+
+                        if (res.success && Array.isArray(res.data)) {
+                            const mapped = res.data.map((item) => ({
+                                label: item.caseName,
+                                value: item.caseName,
+                                id: item.caseId,
+                                fullData: item,
+                            }));
+                            responseCallback(mapped);
+                        } else {
+                            responseCallback([]);
+                        }
+                    },
+                    error: function () {
+                        responseCallback([]);
+                    },
+                });
+            },
+            minLength: 0,
+            select: function (event, ui) {
+                $case.val(ui.item.label);
+                $case.data("selected-case-id", ui.item.id);
+                $case.data("valid-selection", true);
+                // updateFromcase(ui.item.label);
+                $case.blur();
+                return false;
+            },
+            change: function (event, ui) {
+                if (!$case.data("valid-selection") || !$case.val()) {
+                    $case.data("valid-selection", false);
+                    $case.removeData("selected-case-id");
+                    $case.val("");
+                    $case.focus();
+                    alert("Please select a valid case from the list!");
+                }
+            },
+        })
+        .on("focus", function () {
+            $(this).autocomplete("search", "");
+        })
+        .on("input", function () {
+            $(this).data("valid-selection", false);
+        });
+});
+
 //create logic
 let selectedRow = null;
 
 let rowCount = $("#tbody tr").not(":first-child").length;
 
-function add() {
+function checkSCM(code) {
+    return new Promise((resolve, reject) => {
+        if (code !== "") {
+            $.ajax({
+                url: "/checkSCMcode",
+                type: "POST",
+                data: {
+                    SCM_Code: code,
+                },
+                dataType: "json",
+                success: function (res) {
+                    console.log(res);
+                    if (res.success == 1) {
+                        alert(
+                            `This Scm Code : ${res.SCM_Code} is already present in ${res.GItem_Name}!!`
+                        );
+                        $("#code").val("");
+                        $("#code").focus();
+                        resolve(false); // SCM code exists, return false
+                    } else {
+                        resolve(true); // SCM code doesn't exist, return true
+                    }
+                },
+                error: function (error) {
+                    console.log(`Error ${error}`);
+                    reject(error);
+                },
+            });
+        } else {
+            resolve(true); // Empty input, allow to continue
+        }
+    });
+}
+
+async function add() {
     let code = $("#code").val();
+
+    // Check SCM code first
+    const isSCMAvailable = await checkSCM(code);
+
+    // If SCM code exists, stop execution
+    if (!isSCMAvailable) {
+        return;
+    }
 
     let size = $("#size").data("selected-size-id");
     let sizeText = $("#size").val();
 
-    let caseVal = $("#case").val() == "select" ? "0" : $("#case").val();
-    console.log(caseVal);
-    let caseText = $("#case option:selected").text();
+    let caseVal = $("#case").data("selected-case-id");
+    let caseText = $("#case").val();
 
     let punit = $("#punit").val();
     let punitText = $("#punit option:selected").text();
@@ -375,14 +451,10 @@ function modify() {
     if (!selectedRow) return;
     const code = $("#code").val();
     const size = $("#size").data("selected-size-id");
-    console.log(size);
-
     const sizeText = $("#size").val();
 
-    // const sizeText = $("#size option:selected").text();
-
-    const caseVal = $("#case").val();
-    const caseText = $("#case option:selected").text();
+    const caseVal = $("#case").data("selected-case-id");
+    const caseText = $("#case").val();
 
     const punit = $("#punit").val();
     const punitText = $("#punit option:selected").text();
@@ -464,7 +536,10 @@ function editRow(button) {
     $("#size").val(sizeInput.val());
     $("#size").data("selected-size-id", sizeInput.data("value"));
     const caseInput = cells.eq(3).find("input");
-    $("#case").val(caseInput.data("value"));
+    $("#case").val(caseInput.val());
+    $("#case").data("selected-case-id", caseInput.data("value"));
+    // const caseInput = cells.eq(3).find("input");
+    // $("#case").val(caseInput.data("value"));
     const punitInput = cells.eq(4).find("input");
     $("#punit").val(punitInput.data("value"));
     const sunitInput = cells.eq(5).find("input");

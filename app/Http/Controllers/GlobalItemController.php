@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Brand;
+use App\Models\Cases;
 use App\Models\GlobalItem;
 use App\Models\GlobalItemDetail;
 use App\Models\Quality;
@@ -49,20 +50,60 @@ class GlobalItemController extends Controller
         return view('globalItem.create');
     }
 
+    public function checkName(Request $request)
+    {
+        $request->validate([
+            'Name' => 'required|string'
+        ]);
+
+        $name = $request->input('Name');
+
+        // Check if name already exists (case-insensitive)
+        $exists = GlobalItem::where('gItemName', 'LIKE', $name)
+            ->orWhere('gItemName', $name)
+            ->exists();
+
+        return response()->json($exists ? 1 : 0);
+    }
+
+    public function checkSCMcode(Request $request)
+    {
+        $request->validate([
+            'SCM_Code' => 'required|string'
+        ]);
+
+        $scmCode = $request->input('SCM_Code');
+
+        // Check if SCM code exists and get the related global item name
+        $existingRecord = GlobalItemDetail::with('GIDetails')
+            ->where('scmCode', $scmCode)
+            ->first();
+
+        if ($existingRecord) {
+            return response()->json([
+                'success' => 1,
+                'SCM_Code' => $scmCode,
+                'GItem_Name' => $existingRecord->GIDetails->gItemName ?? 'Unknown Item'
+            ]);
+        }
+
+        return response()->json([
+            'success' => 0,
+            'message' => 'SCM Code is available'
+        ]);
+    }
+
 
     public function getdata(Request $request)
     {
         $fetchType = $request->fetchType;
-
         if ($fetchType == 'type') {
             $data = Type::orderBy('typeName', 'DESC')->get();
-
         } elseif ($fetchType == 'brand') {
             $typeId = $request->typeId;
             $data = Brand::where('typeId', $typeId)
                 ->orderBy('brandName', 'DESC')
                 ->get();
-
         } elseif ($fetchType == 'size') {
             $term = $request->term;
             $sizes = Size::where('sizeML', 'LIKE', '%' . $term . '%')
@@ -77,7 +118,20 @@ class GlobalItemController extends Controller
                     'sizeName' => $size->sizeName,
                 ];
             })->values()->toArray();
+        } elseif ($fetchType == 'case') {
+            $term = $request->term;
+            $cases = Cases::where('caseName', 'LIKE', '%' . $term . '%')
+                ->select('caseId', 'caseName')
+                ->limit(10)
+                ->orderBy('caseId', 'DESC')
+                ->get();
 
+            $data = $cases->map(function ($case) {
+                return [
+                    'caseId' => $case->caseId,
+                    'caseName' => $case->caseName,
+                ];
+            })->values()->toArray();
         } elseif ($fetchType == 'gitem') {
             $gItemId = $request->gItemId;
             $data = GlobalItem::with([
@@ -89,7 +143,6 @@ class GlobalItemController extends Controller
                 ->where('gItemId', $gItemId)
                 ->where('isVisible', 1)
                 ->first();
-
         } elseif ($fetchType == 'gitemEdit') {
             $gItemId = $request->gItemId;
 
@@ -168,7 +221,6 @@ class GlobalItemController extends Controller
 
 
 
-
     public function store(Request $request)
     {
         // Validate basic inputs
@@ -190,7 +242,7 @@ class GlobalItemController extends Controller
             'modifyBy' => auth()->id(),
             'isVisible' => 1,
         ]);
-
+        // dd($validated['rowData']);
         foreach ($validated['rowData'] as $row) {
             $parts = explode(':', $row);
             [$code, $sizeId, $caseId, $pUnitId, $sUnitId, $relation] = $parts;
@@ -208,7 +260,6 @@ class GlobalItemController extends Controller
         }
         return redirect()->route('globalItem')
             ->with('success', 'Global Item created successfully!');
-
     }
 
     public function edit(string $id)
@@ -216,7 +267,6 @@ class GlobalItemController extends Controller
         $gItemId = $id;
         // dd($gitem);
         return view('globalItem.edit', compact(var_name: 'gItemId'));
-
     }
 
 
@@ -278,7 +328,6 @@ class GlobalItemController extends Controller
 
         return redirect()->route('globalItem')
             ->with('success', 'Global Item updated successfully!');
-
     }
 
 
