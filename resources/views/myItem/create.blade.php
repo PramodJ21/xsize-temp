@@ -22,17 +22,16 @@
                                 <a href="{{ route('myItem') }}" class="btn btn-info btn-sm">
                                     Cancle
                                 </a>
-                                <a href="javascript:void(0);" onclick="document.getElementById('myItemForm').submit();"
-                                    class="btn btn-success btn-sm">
+                                <button type="submit" class="btn btn-success btn-sm" id="submit-Btn" form="myItemForm">
                                     Submit
-                                </a>
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             @if(session('success'))
-                <div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
+                <div class=" alert alert-success alert-dismissible fade show mt-2" role="alert">
                     <strong>{{ session('success') }}</strong>
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
@@ -50,7 +49,8 @@
             @endif
             <form method="POST" action="{{ route('myItem.store') }}" enctype="multipart/form-data" id="myItemForm">
                 @csrf
-                <input type="hidden" name="entryType" value="new">
+                <input type="hidden" id="entryType" value="new">
+
                 <div class="row">
                     <div class="col-lg-4">
                         <div class="card">
@@ -113,7 +113,7 @@
                                             <th scope="col" class="text-nowrap">Relation</th>
                                             <th scope="col" class="text-nowrap">Purchase Unit</th>
                                             <th scope="col" class="text-nowrap">Sale Unit</th>
-                                            <th scope="col" class="text-nowrap">Relation</th>
+                                            <th scope="col" class="text-nowrap">Opening Stock</th>
                                             <th scope="col" class="text-nowrap">Action</th>
                                         </tr>
                                     </thead>

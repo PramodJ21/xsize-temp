@@ -282,8 +282,14 @@ class GlobalItemController extends Controller
     }
 
 
-    public function destroy(string $id)
+    public function delete(Request $request)
     {
-        //
+        $gItem = GlobalItem::where('gItemId', $request->id)->get();
+        if (!$gItem) {
+            return response()->json(['success' => false, 'errors' => 'Item not found.']);
+        }
+        $gItem->isVisible = 0;
+        $gItem->save();
+        return response()->json(['success' => true, 'message' => 'Item deleted successfully!']);
     }
 }

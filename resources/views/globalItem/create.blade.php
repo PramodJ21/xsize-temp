@@ -44,7 +44,8 @@
             @endif
             <form method="POST" action="{{ route('globalItem.store') }}" enctype="multipart/form-data" id="globalItemForm">
                 @csrf
-                <input type="hidden" name="entryType" value="new">
+                <input type="hidden" id="entryType" value="new">
+
                 <div class="row">
                     <div class="col-lg-4">
                         <div class="card">

@@ -111,8 +111,8 @@
                                  <td class="text-center">
                                     <a class="btn btn-primary btn-sm" href="{{ route('globalItem.edit', $item->gItemId) }}">
                                        <i class="fa-solid fa-pen"></i></a>
-                                    <button class="btn btn-outline-danger btn-sm sa-confirm" data-id="" data-name=""><i
-                                          class="fa-solid fa-trash"></i></button>
+                                    <button class="btn btn-outline-danger btn-sm sa-confirm" data-id="{{ $item->gItemId }}"
+                                       data-name="{{ $item->gItemName }}"><i class="fa-solid fa-trash"></i></button>
                                  </td>
                               </tr>
                            @endforeach
@@ -131,4 +131,49 @@
          </div>
       </div>
    </div>
+@endsection
+
+@section('customJs')
+   <script>
+      $(document).on("click", ".sa-confirm", function () {
+         const Id = $(this).data("id");
+         const Name = $(this).data("name");
+         Swal.fire({
+            title: "Are you sure?",
+            text: `You want to delete '${Name}' Item!`,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!",
+         }).then((result) => {
+            if (result.isConfirmed) {
+               $.ajax({
+                  url: "{{ route('globalItem.delete') }}",
+                  type: "POST",
+                  dataType: "json",
+                  data: {
+                     id: Id,
+                  },
+                  success: function (response) {
+                     if (response.success) {
+                        Swal.fire("Deleted!", response.message, "success").then(() => {
+                           $(`.sa-confirm[data-id='${Id}']`).closest(".userRow").remove();
+                           setTimeout(function () {
+                              location.reload();
+                           }, 1000);
+                        });
+                     } else {
+                        Swal.fire("Error!", "Something went wrong. Please try again.", "error");
+                     }
+                  },
+                  error: function (xhr, status, error) {
+                     Swal.fire("Error!", "Something went wrong. Please try again.", "error");
+                     console.error("AJAX Error:", error);
+                  },
+               });
+            }
+         });
+      });
+   </script>
 @endsection

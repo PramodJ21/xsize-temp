@@ -77,14 +77,14 @@
                                     @foreach ($myItem as $key => $item)
                                         <tr class="userRow">
                                             <td class="text-center">
-                                                <a href="{{ route('globalItem.edit', $item->myItemId) }}">
+                                                <a href="{{ route('myItem.edit', $item->gItemId) }}">
                                                     <h6 class=" fw-semibold mb-0">
-                                                        {{ $item->myItemId }}
+                                                        {{ $item->gItemId }}
                                                     </h6>
                                                 </a>
                                             </td>
                                             <td class="text-center">
-                                                <h6 class="fw-semibold mb-0 text-start">{{ $item->myItemName }}</h6>
+                                                <h6 class="fw-semibold mb-0 text-start">{{ $item->gItemName }}</h6>
                                             </td>
                                             <td class="text-center">
                                                 <p class="mb-0 fw-normal">{{ $item->Type->typeName }}</p>
@@ -102,10 +102,10 @@
                                                 <span class="badge bg-success rounded-3 fw-semibold">Yes</span>
                                             </td>
                                             <td class="text-center">
-                                                <a class="btn btn-primary btn-sm"
-                                                    href="{{ route('globalItem.edit', $item->myItemId) }}">
+                                                <a class="btn btn-primary btn-sm" href="{{ route('myItem.edit', $item->gItemId) }}">
                                                     <i class="fa-solid fa-pen"></i></a>
-                                                <button class="btn btn-outline-danger btn-sm sa-confirm" data-id="" data-name=""><i
+                                                <button class="btn btn-outline-danger btn-sm sa-confirm"
+                                                    data-id="{{ $item->gItemId }}" data-name="{{ $item->gItemName }}"><i
                                                         class="fa-solid fa-trash"></i></button>
                                             </td>
                                         </tr>
@@ -125,4 +125,50 @@
             </div>
         </div>
     </div>
+@endsection
+
+
+@section('customJs')
+    <script>
+        $(document).on("click", ".sa-confirm", function () {
+            const Id = $(this).data("id");
+            const Name = $(this).data("name");
+            Swal.fire({
+                title: "Are you sure?",
+                text: `You want to delete '${Name}' Item!`,
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Yes, delete it!",
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: "{{ route('myItem.delete') }}",
+                        type: "POST",
+                        dataType: "json",
+                        data: {
+                            id: Id,
+                        },
+                        success: function (response) {
+                            if (response.success) {
+                                Swal.fire("Deleted!", response.message, "success").then(() => {
+                                    $(`.sa-confirm[data-id='${Id}']`).closest(".userRow").remove();
+                                    setTimeout(function () {
+                                        location.reload();
+                                    }, 1000);
+                                });
+                            } else {
+                                Swal.fire("Error!", "Something went wrong. Please try again.", "error");
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            Swal.fire("Error!", "Something went wrong. Please try again.", "error");
+                            console.error("AJAX Error:", error);
+                        },
+                    });
+                }
+            });
+        });
+    </script>
 @endsection
