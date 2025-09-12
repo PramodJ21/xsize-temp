@@ -130,13 +130,11 @@
                                             </td>
                                             <td class="px-1">
                                                 <div class="">
-                                                    <select class="form-select form-select-sm" id="case">
-                                                        <option value="0">select</option>
-                                                        <option value="1">CAN</option>
+                                                    <input type="text" class="form-control form-control-sm case-autocomplete" 
+                                                    placeholder="Type case..." id="case">
                                                         {{--
                                                         <option value="case">case</option>
                                                         --}}
-                                                    </select>
                                                 </div>
                                             </td>
                                             <td class="px-1">

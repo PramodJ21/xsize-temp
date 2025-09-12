@@ -159,6 +159,8 @@ Route::group(['middleware' => 'auth:admin'], function () {
 
 
     Route::get('/getdata', [GlobalItemController::class, 'getdata'])->name('globalItem.getdata');
+    Route::post('/checkName', [GlobalItemController::class, 'checkName'])->name('check.name');
+    Route::post('/checkSCMcode', [GlobalItemController::class, 'checkSCMcode'])->name('check.scm');
     Route::group(['prefix' => 'globalItem'], function () {
         Route::get('/index', [GlobalItemController::class, 'index'])->name('globalItem');
         Route::get('/create', [GlobalItemController::class, 'create'])->name('globalItem.create');
