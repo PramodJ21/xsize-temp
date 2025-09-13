@@ -272,7 +272,7 @@ class GlobalItemController extends Controller
 
     public function update(Request $request, string $id)
     {
-        // dd($request->all());
+        dd($request->all());
 
         // Validate basic inputs
         $validated = $request->validate([
@@ -333,12 +333,20 @@ class GlobalItemController extends Controller
 
     public function delete(Request $request)
     {
-        $gItem = GlobalItem::where('gItemId', $request->id)->get();
-        if (!$gItem) {
-            return response()->json(['success' => false, 'errors' => 'Item not found.']);
+        $gItemId = GlobalItem::where('gItemId', $request->id)->first();
+
+        if (!$gItemId) {
+            return response()->json(['success' => false, 'errors' => 'Item not found']);
         }
-        $gItem->isVisible = 0;
-        $gItem->save();
-        return response()->json(['success' => true, 'message' => 'Item deleted successfully!']);
+
+        // Soft delete the GlobalItem
+        $gItemId->isVisible = 0;
+        $gItemId->save();
+
+        // Soft delete all related GlobalItemDetail records
+        GlobalItemDetail::where('gItemId', $request->id)
+            ->update(['isVisible' => 0]);
+
+        return response()->json(['success' => true, 'message' => 'Item deleted successfully']);
     }
 }
