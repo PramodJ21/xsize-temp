@@ -1,5 +1,8 @@
 <?php
 use App\Http\Controllers\MyItemController;
+use App\Http\Controllers\PurchaseController;
+use App\Http\Controllers\SaleController;
+use App\Http\Controllers\SearchController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
@@ -143,15 +146,6 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::put('/dryDay/{id}', [DryDayController::class, 'update'])->name('mgmt-dryDay.update');
         Route::post('/dryDay/delete', [DryDayController::class, 'delete'])->name('mgmt-dryDay.delete');
 
-
-        // Route::get('/hotels', function () {
-        //     return view('mgmt.hotels');
-        // })->name('hotels');
-
-        // Route::get('/dryDay', function () {
-        //     return view('mgmt.dryDay');
-        // })->name('dryDay');
-
         Route::get('/mfgState', function () {
             return view('mgmt.mfgState');
         })->name('mfgState');
@@ -173,63 +167,79 @@ Route::group(['middleware' => 'auth:admin'], function () {
 
     Route::get('/getItems', [MyItemController::class, 'getItems'])->name('myItem.getItems');
     Route::get('/getItemDetail', [MyItemController::class, 'getItemDetail'])->name('myItem.getItemDetail');
+    Route::get('/getMyItems', [MyItemController::class, 'getMyItems'])->name('myItem.getMyItems');
 
     Route::group(['prefix' => 'myItem'], function () {
         Route::get('/index', [MyItemController::class, 'index'])->name('myItem');
         Route::get('/create', [MyItemController::class, 'create'])->name('myItem.create');
         Route::post('/store', [MyItemController::class, 'store'])->name('myItem.store');
-        Route::get('/edit', [MyItemController::class, 'edit'])->name('myItem.edit');
-        // Route::get('/edit/{id}', [MyItemController::class, 'edit'])->name('myItem.edit');
-        // Route::put('/update/{id}', [MyItemController::class, 'update'])->name('myItem.update');
+        Route::get('/edit/{id}', [MyItemController::class, 'edit'])->name('myItem.edit');
+        Route::put('/update/{id}', [MyItemController::class, 'update'])->name('myItem.update');
+        Route::post('/delete', [MyItemController::class, 'delete'])->name('myItem.delete');
+
     });
 
 
 
-    // Route::get('/myItemList/index', function () {
-    //     return view('myItemList.index');
-    // })->name('myItemList.index');
+    Route::group(['prefix' => 'purchase'], function () {
+        Route::post('/p-autocomplete', [SearchController::class, 'p_autocomplete'])->name('purchase.autocomplete');
+        Route::get('/index', [PurchaseController::class, 'index'])->name('purchase');
+        Route::get('/create', [PurchaseController::class, 'create'])->name('purchase.create');
+        Route::post('/store', [PurchaseController::class, 'store'])->name('purchase.store');
+        Route::get('/edit/{id}', [PurchaseController::class, 'edit'])->name('purchase.edit');
+        Route::put('/update/{id}', [PurchaseController::class, 'update'])->name('purchase.update');
+        Route::post('/delete', [PurchaseController::class, 'delete'])->name('purchase.delete');
 
-    // Route::get('/myItemList/create', function () {
-    //     return view('myItemList.create');
-    // })->name('myItemList.create');
+    });
 
-    // Route::get('/myItemList/edit', function () {
-    //     return view('myItemList.edit');
-    // })->name('myItemList.edit');
+    Route::get('/s-autocomplete', [SearchController::class, 'autocomplete'])->name('sale.autocomplete');
 
+    Route::group(['prefix' => 'sale'], function () {
+        Route::get('/index', [SaleController::class, 'index'])->name('sale');
+        Route::get('/create', [SaleController::class, 'create'])->name('sale.create');
+        Route::post('/store', [SaleController::class, 'store'])->name('sale.store');
+        Route::get('/edit/{id}', [SaleController::class, 'edit'])->name('sale.edit');
+        Route::put('/update/{id}', [SaleController::class, 'update'])->name('sale.update');
+        Route::post('/delete', [SaleController::class, 'delete'])->name('sale.delete');
 
-    Route::get('/sale/index', function () {
-        return view('sale.index');
-    })->name('sale.index');
-
-    Route::get('/sale/create', function () {
-        return view('sale.create');
-    })->name('sale.create');
-
-    Route::get('/sale/view', function () {
-        return view('sale.view');
-    })->name('sale.view');
-
-    Route::get('/sale/edit', function () {
-        return view('sale.edit');
-    })->name('sale.edit');
+    });
 
 
-    Route::get('/purchase/index', function () {
-        return view('purchase.index');
-    })->name('purchase.index');
 
-    Route::get('/purchase/create', function () {
-        return view('purchase.create');
-    })->name('purchase.create');
 
-    Route::get('/purchase/view', function () {
-        return view('purchase.view');
-    })->name('purchase.view');
 
-    Route::get('/purchase/edit', function () {
-        return view('purchase.edit');
-    })->name('purchase.edit');
+    // Route::get('/sale/index', function () {
+    //     return view('sale.index');
+    // })->name('sale.index');
+
+    // Route::get('/sale/create', function () {
+    //     return view('sale.create');
+    // })->name('sale.create');
+
+    // Route::get('/sale/view', function () {
+    //     return view('sale.view');
+    // })->name('sale.view');
+
+    // Route::get('/sale/edit', function () {
+    //     return view('sale.edit');
+    // })->name('sale.edit');
+
+
+    // Route::get('/purchase/index', function () {
+    //     return view('purchase.index');
+    // })->name('purchase.index');
+
+    // Route::get('/purchase/create', function () {
+    //     return view('purchase.create');
+    // })->name('purchase.create');
+
+    // Route::get('/purchase/view', function () {
+    //     return view('purchase.view');
+    // })->name('purchase.view');
+
+    // Route::get('/purchase/edit', function () {
+    //     return view('purchase.edit');
+    // })->name('purchase.edit');
 
 
     Route::get('/flr3a/index', function () {

@@ -27,6 +27,12 @@ class GlobalItemDetail extends Model
     {
         return $this->belongsTo(GlobalItem::class, 'gItemId', 'gItemId');
     }
+
+    public function MyItems()
+    {
+        return $this->hasMany(MyItem::class, 'giDetailId', 'giDetailId');
+    }
+
     public function Size()
     {
         return $this->belongsTo(Size::class, 'sizeId', 'sizeId');

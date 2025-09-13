@@ -234,7 +234,7 @@ function updateFromSize(rawVal) {
 $(document).ready(function () {
     const $size = $("#size");
     $size
-        .autocomplete({
+        .sute({
             source: function (request, responseCallback) {
                 $.ajax({
                     url: "/getdata",
@@ -282,7 +282,7 @@ $(document).ready(function () {
             },
         })
         .on("focus", function () {
-            $(this).autocomplete("search", "");
+            $(this).sute("search", "");
         })
         .on("input", function () {
             $(this).data("valid-selection", false);

@@ -1,249 +1,193 @@
 @extends('layouts.app') {{-- Make sure this includes Bootstrap --}}
 
 @section('content')
-<div class="container-fluid px-5 " style="max-width: -webkit-fill-available;">
-    <div class="row">
-        <div class="card bg-info-subtle shadow-none position-relative overflow-hidden mb-4">
-            <div class="card-body px-4 py-3">
-                <div class="row align-items-center">
-                    <div class="col-3">
-                        <h4 class="fw-semibold mb-0">purchase</h4>
-                    </div>
-                    <div class="col-2">
-                        <select class="form-select mx-1 border-dark" id="field" name="field" onchange="focusFindStr()">
-                            <option value="P_Id">ID</option>
-                            <option value="TP_Date">Date</option>
-                            <option value="Supplier">Supplier</option>
-                            <option value="TP_No">TP No</option>
-                        </select>
-                    </div>
-                    <div class="col-4">
-                        <form class="d-flex" role="search">
-                            <input class="form-control me-2 border-dark" type="search" placeholder="Enter Name Or Id" aria-label="Search" />
-                            <button class="btn btn-outline-success" type="submit">Search</button>
-                        </form>
-                    </div>
-                    <div class="col-2">
-                        <div class="text-center">
-                            <a class="btn btn-primary"
-                                href="{{ route('purchase.create') }}"><i class="ti ti-plus"></i> Add purchase</a>
+    <div class="container-fluid px-5 " style="max-width: -webkit-fill-available;">
+        <div class="row">
+            <div class="card bg-info-subtle shadow-none position-relative overflow-hidden mb-4">
+                <div class="card-body px-4 py-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="col-3">
+                            <h4 class="fw-semibold mb-0">Purchase</h4>
                         </div>
-                    </div>
-                    <div class="col-1">
-                        <span class="ms-3 fs-6"><a href="print_purchase_list.php"><i class="fa-solid fa-file-arrow-down text-dark"></i></a></span>
+                        <div class=" d-flex justify-self-end justify-content-between">
+                            <div>
+                                {{--
+                                <span class="ms-3 fs-6"><a href="print_purchase_list.php"><i
+                                            class="fa-solid fa-file-arrow-down text-dark"></i></a></span>
+                                --}}
+                                <a href="javascript:void(0)" class="btn btn-info font-medium me-2" type="button"><i
+                                        class="fa-solid fa-file-arrow-down  fs-6"></i></a>
+                            </div>
+                            <div class="text-end">
+                                <a type="button" class="btn btn-outline-primary" href="{{ route('purchase.create') }}"><i
+                                        class="ti ti-plus"></i>
+                                    Add Purchase</a>
+
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-        @if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
-            <strong>{{ session('success') }}</strong>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-        @endif
-        @if(session('error'))
-        <div class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
-            <strong>{{ session('error') }}</strong>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-        @endif
-        @if($errors->any())
-        <div class="alert alert-danger alert-dismissible fade show">
-            <ul class="mb-0">
-                @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-        @endif
-        <div class="product-list">
-            <div class="card">
-                <div class="card-body p-3">
-                    <table class="table align-middle text-nowrap mb-0 text-center">
-                        <thead>
-                            <tr class="table-primary">
-                                <th scope="col">Sr.No</th>
-                                <th scope="col">ID</th>
-                                <th scope="col">Date</th>
-                                <th scope="col">Supplier</th>
-                                <th scope="col">TP No</th>
-                                <th scope="col">Created</th>
-                                <th scope="col">Modified</th>
-
-
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr class="productRow">
-                                <td class="text-center">
-                                    <h6 class="fw-semibold mb-0">1</h6>
-                                </td>
-                                <td class="text-center">
-                                    <a href="{{ route('purchase.view') }}">
-                                        <h6 class="fw-semibold mb-0">45123</h6>
-                                    </a>
-                                </td>
-                                <td class="text-center">
-                                    <p class="mb-0 fw-normal">12-21-25</p>
-                                </td>
-                                <td class="text-center">
-                                    <p class="mb-0 fw-normal">23-24-25</p>
-                                </td>
-                                <td class="text-center">
-                                    <p class="mb-0 fw-normal">23-24-25</p>
-                                </td>
-                                <td class="text-center">
-                                    <p class="mb-0 fw-normal">23-24-25</p>
-                                </td>
-                                <td class="text-center">
-                                    <p class="mb-0 fw-normal">Indian</p>
-                                </td>
-
-
-                            <tr>
-                                <td colspan="8"> No Data Found !</td>
-                            </tr>
-                        </tbody>
-                    </table>
+            @if(session('success'))
+                <div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
+                    <strong>{{ session('success') }}</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
-                <div class="card-footer text-body-secondary">
-                    <!-- Pagination or other footer content -->
+            @endif
+            @if(session('error'))
+                <div class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
+                    <strong>{{ session('error') }}</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
-            </div>
-
-            <!-- Add Product Modal -->
-            <div class="modal fade" id="Add" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="addProductModalLabel">Add New Product</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            @endif
+            @if($errors->any())
+                <div class="alert alert-danger alert-dismissible fade show">
+                    <ul class="mb-0">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            @endif
+            <div class="product-list">
+                <div class="card">
+                    <div class="card-body p-3">
+                        <div class="d-flex justify-content-end mb-3">
+                            <div class="col-4">
+                                <form class="d-flex mb-3" role="search" method="GET" action="{{ route('myItem') }}">
+                                    <div class="input-group">
+                                        <select class="form-select mx-1 border-primary" id="field" name="field"
+                                            onchange="focusFindStr()">
+                                            <option value="P_Id">ID</option>
+                                            <option value="TP_Date">Date</option>
+                                            <option value="Supplier">Supplier</option>
+                                            <option value="TP_No">TP No</option>
+                                        </select>
+                                        <input type="text" class="form-control border-primary"
+                                            placeholder="Enter Name or Id" aria-label="Recipient's username"
+                                            aria-describedby="basic-addon2" type="search" name="q"
+                                            value="{{ request('q') }}">
+                                        <button class=" btn btn-outline-primary text-primary font-medium"
+                                            type="submit">Search</button>
+                                        <a href="{{ route('myItem') }}"
+                                            class="btn btn-outline-warning text-warning font-medium" type="button">Clear</a>
+                                    </div>
+                                </form>
+                            </div>
                         </div>
-                        <form method="post" action="">
-                            @csrf
-                            <div class="modal-body">
-                                <div class="mb-3">
-                                    <label for="product_name" class="form-label">Name</label>
-                                    <input type="text" class="form-control" id="product_name" name="product_name" required>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="product_type" class="form-label">Type</label>
-                                    <input type="text" class="form-control" id="product_type" name="product_type" required>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="brand" class="form-label">Brand</label>
-                                    <input type="text" class="form-control" id="brand" name="brand" required>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="quality" class="form-label">Quality</label>
-                                    <select class="form-control" id="quality" name="quality" required>
-                                        <option value="Premium">Premium</option>
-                                        <option value="Standard">Standard</option>
-                                        <option value="Economy">Economy</option>
-                                    </select>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="mfg_state" class="form-label">Mfg. State</label>
-                                    <input type="text" class="form-control" id="mfg_state" name="mfg_state" required>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="is_active" class="form-label">Active</label>
-                                    <select class="form-control" id="is_active" name="is_active" required>
-                                        <option value="1">Yes</option>
-                                        <option value="0">No</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                                <button type="submit" class="btn btn-primary">Save Product</button>
-                            </div>
-                        </form>
+                        <table class="table align-middle text-nowrap mb-0 text-center">
+                            <thead>
+                                <tr class="table-primary">
+                                    <th scope="col">Sr.No</th>
+                                    <th scope="col">ID</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Supplier</th>
+                                    <th scope="col">TP No</th>
+                                    <th scope="col">Created</th>
+                                    <th scope="col">Modified</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{--
+                                @if ($myItem->isNotEmpty())
+                                @foreach ($myItem as $key => $item)
+                                <tr class="userRow">
+                                    <td class="text-center">
+                                        <a href="{{ route('myItem.edit', $item->gItemId) }}">
+                                            <h6 class=" fw-semibold mb-0">
+                                                {{ $item->gItemId }}
+                                            </h6>
+                                        </a>
+                                    </td>
+                                    <td class="text-center">
+                                        <h6 class="fw-semibold mb-0 text-start">{{ $item->gItemName }}</h6>
+                                    </td>
+                                    <td class="text-center">
+                                        <p class="mb-0 fw-normal">{{ $item->Type->typeName }}</p>
+                                    </td>
+                                    <td class="text-center">
+                                        <p class="mb-0 fw-normal">{{ $item->Brand->brandName }}</p>
+                                    </td>
+                                    <td class="text-center">
+                                        <p class="mb-0 fw-normal">{{ $item->Quality->qualityName }}</p>
+                                    </td>
+                                    <td class="text-center">
+                                        <p class="mb-0 fw-normal">-</p>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-success rounded-3 fw-semibold">Yes</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <a class="btn btn-primary btn-sm" href="{{ route('myItem.edit', $item->gItemId) }}">
+                                            <i class="fa-solid fa-pen"></i></a>
+                                        <button class="btn btn-outline-danger btn-sm sa-confirm"
+                                            data-id="{{ $item->gItemId }}" data-name="{{ $item->gItemName }}"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                @endforeach
+                                @else
+                                <tr>
+                                    <td colspan="8"> No Data Found !</td>
+                                </tr>
+                                @endif
+                                --}}
+                            </tbody>
+                        </table>
                     </div>
-                </div>
-            </div>
-
-            <!-- Edit Product Modal -->
-            <div class="modal fade" id="edit" tabindex="-1" aria-labelledby="editProductModalLabel" aria-hidden="true">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="editProductModalLabel">Edit Product</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <form method="post" action="">
-                            @csrf
-                            @method('PUT')
-                            <div class="modal-body">
-                                <input type="hidden" name="product_id" id="edit_product_id" value="">
-                                <div class="mb-3">
-                                    <label for="edit_product_name" class="form-label">Name</label>
-                                    <input type="text" class="form-control" id="edit_product_name" name="product_name" required>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="edit_product_type" class="form-label">Type</label>
-                                    <input type="text" class="form-control" id="edit_product_type" name="product_type" required>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="edit_brand" class="form-label">Brand</label>
-                                    <input type="text" class="form-control" id="edit_brand" name="brand" required>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="edit_quality" class="form-label">Quality</label>
-                                    <select class="form-control" id="edit_quality" name="quality" required>
-                                        <option value="Premium">Premium</option>
-                                        <option value="Standard">Standard</option>
-                                        <option value="Economy">Economy</option>
-                                    </select>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="edit_mfg_state" class="form-label">Mfg. State</label>
-                                    <input type="text" class="form-control" id="edit_mfg_state" name="mfg_state" required>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="edit_is_active" class="form-label">Active</label>
-                                    <select class="form-control" id="edit_is_active" name="is_active" required>
-                                        <option value="1">Yes</option>
-                                        <option value="0">No</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                                <button type="submit" class="btn btn-primary">Update Product</button>
-                            </div>
-                        </form>
+                    <div class="card-footer text-body-secondary pb-0">
+                        {{--$myItem->links() --}}
                     </div>
                 </div>
             </div>
         </div>
     </div>
+@endsection
 
-</div>
 
-<script>
-    // JavaScript to handle edit modal population (example)
-    document.addEventListener('DOMContentLoaded', function() {
-        // When edit button is clicked, populate the modal with data
-        $('[data-bs-target="#edit"]').on('click', function() {
-            var row = $(this).closest('tr');
-            var productId = row.find('td:eq(0) h6').text().trim();
-            var productName = row.find('td:eq(1) h6').text().trim();
-            var productType = row.find('td:eq(2) p').text().trim();
-            var brand = row.find('td:eq(3) p').text().trim();
-            var quality = row.find('td:eq(4) p').text().trim();
-            var mfgState = row.find('td:eq(5) p').text().trim();
-            var isActive = row.find('td:eq(6) span').text().trim() === 'Yes' ? '1' : '0';
-
-            $('#edit_product_id').val(productId);
-            $('#edit_product_name').val(productName);
-            $('#edit_product_type').val(productType);
-            $('#edit_brand').val(brand);
-            $('#edit_quality').val(quality);
-            $('#edit_mfg_state').val(mfgState);
-            $('#edit_is_active').val(isActive);
+@section('customJs')
+    <script>
+        $(document).on("click", ".sa-confirm", function () {
+            const Id = $(this).data("id");
+            const Name = $(this).data("name");
+            Swal.fire({
+                title: "Are you sure?",
+                text: `You want to delete '${Name}' Item!`,
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Yes, delete it!",
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: "{{ route('myItem.delete') }}",
+                        type: "POST",
+                        dataType: "json",
+                        data: {
+                            id: Id,
+                        },
+                        success: function (response) {
+                            if (response.success) {
+                                Swal.fire("Deleted!", response.message, "success").then(() => {
+                                    $(`.sa-confirm[data-id='${Id}']`).closest(".userRow").remove();
+                                    setTimeout(function () {
+                                        location.reload();
+                                    }, 1000);
+                                });
+                            } else {
+                                Swal.fire("Error!", "Something went wrong. Please try again.", "error");
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            Swal.fire("Error!", "Something went wrong. Please try again.", "error");
+                            console.error("AJAX Error:", error);
+                        },
+                    });
+                }
+            });
         });
-    });
-</script>
+    </script>
 @endsection

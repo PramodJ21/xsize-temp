@@ -13,9 +13,13 @@ class MyItem extends Model
     protected $primaryKey = 'myItemId';
 
     protected $fillable = [
-        'typeId',
-        'qualityId',
-        'brandId',
+        'adminId',
+        'hotelId',
+        'gItemId',
+        'giDetailId',
+        'purchaseRate',
+        'saleRate',
+        'initialStock',
         'modifyBy',
         'isVisible',
         'isActive'
@@ -35,21 +39,15 @@ class MyItem extends Model
         return $query;
     }
 
+
+    public function GItem()
+    {
+        return $this->belongsTo(GlobalItem::class, 'gItemId', 'gItemId');
+    }
+
     public function GIDetails()
     {
-        return $this->hasMany(GlobalItemDetail::class, 'myItemId', 'gItemId');
-    }
-    public function Type()
-    {
-        return $this->belongsTo(Type::class, 'typeId', 'typeId');
-    }
-    public function Quality()
-    {
-        return $this->belongsTo(Quality::class, 'qualityId', 'qualityId');
-    }
-    public function Brand()
-    {
-        return $this->belongsTo(Brand::class, 'brandId', 'brandId');
+        return $this->belongsTo(GlobalItemDetail::class, 'giDetailId', 'giDetailId');
     }
 
     public function ModifyBy()

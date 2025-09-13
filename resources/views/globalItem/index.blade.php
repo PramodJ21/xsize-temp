@@ -134,12 +134,10 @@
 @endsection
 
 @section('customJs')
-
    <script>
       $(document).on("click", ".sa-confirm", function () {
          const Id = $(this).data("id");
          const Name = $(this).data("name");
-         console.log(Id, Name);
          Swal.fire({
             title: "Are you sure?",
             text: `You want to delete '${Name}' Item!`,
@@ -159,30 +157,18 @@
                   },
                   success: function (response) {
                      if (response.success) {
-                        Swal.fire("Deleted!", response.message, "success").then(
-                           () => {
-                              $(`.sa-confirm[data-id='${Id}']`)
-                                 .closest(".SizeRow")
-                                 .remove();
-                              setTimeout(function () {
-                                 location.reload();
-                              }, 1000);
-                           }
-                        );
+                        Swal.fire("Deleted!", response.message, "success").then(() => {
+                           $(`.sa-confirm[data-id='${Id}']`).closest(".userRow").remove();
+                           setTimeout(function () {
+                              location.reload();
+                           }, 1000);
+                        });
                      } else {
-                        Swal.fire(
-                           "Error!",
-                           "Something went wrong. Please try again.",
-                           "error"
-                        );
+                        Swal.fire("Error!", "Something went wrong. Please try again.", "error");
                      }
                   },
                   error: function (xhr, status, error) {
-                     Swal.fire(
-                        "Error!",
-                        "Something went wrong. Please try again.",
-                        "error"
-                     );
+                     Swal.fire("Error!", "Something went wrong. Please try again.", "error");
                      console.error("AJAX Error:", error);
                   },
                });
@@ -190,5 +176,4 @@
          });
       });
    </script>
-
 @endsection

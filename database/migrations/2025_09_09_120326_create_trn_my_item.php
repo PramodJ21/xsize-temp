@@ -16,7 +16,6 @@ return new class extends Migration {
             $table->unsignedBigInteger('hotelId')->nullable(false);
             $table->unsignedBigInteger('gItemId')->nullable();
             $table->unsignedBigInteger('giDetailId')->nullable();
-            $table->decimal('opStock', 10, 2)->nullable();
             $table->decimal('purchaseRate', 10, 2)->nullable();
             $table->decimal('saleRate', 10, 2)->nullable();
             $table->decimal('initialStock', 10, 2)->nullable();
@@ -36,6 +35,10 @@ return new class extends Migration {
             $table->foreign('adminId')
                 ->references('id')
                 ->on('users')
+                ->onDelete('set null');
+            $table->foreign('hotelId')
+                ->references('hotelId')
+                ->on('trn_hotels')
                 ->onDelete('set null');
         });
     }
