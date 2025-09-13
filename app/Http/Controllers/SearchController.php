@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Hotel;
+use App\Models\Purchase;
 use App\Models\PurchaseDetail;
 use App\Models\SaleDetail;
+use App\Models\Supplier;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Models\GlobalItem;
@@ -109,4 +112,114 @@ class SearchController extends Controller
             'message' => 'Items fetched successfully!'
         ]);
     }
+
+    public function getSupplier(Request $request)
+    {
+        $term = $request->input('term', '');
+
+        $suppliers = Supplier::select('id', 'name')
+            ->when($term, function ($query, $term) {
+                $query->where('name', 'like', "%{$term}%");
+            })
+            ->limit(15)
+            ->get();
+
+        return response()->json([
+            'success' => true,
+            'Supplier' => $suppliers,
+        ]);
+    }
+
+    public function checkTP(Request $request)
+    {
+        $check = Purchase::where('hotelId', session('hotelId'))
+            ->where('tpNo', $request->gr_id)->select('tpNo', 'tpDate')->first();
+
+        if ($check) {
+            return response()->json([
+                'success' => true,
+                'data' => $check,
+            ]);
+        } else {
+            return response()->json([
+                'success' => false,
+                'message' => 'No record found',
+            ]);
+        }
+    }
+
+
+    public function getPData(Request $request)
+    {
+        $pId = $request->input('gr_id');
+        $hotelId = session('hotelId');
+
+        $response = ["GItem" => []];
+
+        $purchaseDetails = PurchaseDetail::with([
+            'GIDetails' => function ($q) use ($hotelId) {
+                $q->where('isVisible', 1)
+                    ->with([
+                        'GlobalItem' => function ($q) {
+                            $q->where('isVisible', 1)
+                                ->with(
+                                    'Type',
+                                );
+                        },
+                        'SUnit',
+                        'Size',
+                        'MyItems'
+                    ]);
+            },
+            // 'MyItem' => function ($q) use ($hotelId) {
+            //     $q->where('hotelId', $hotelId)
+            //         ->where('isVisible', 1);
+            // }
+        ])
+            ->where('pId', $pId)
+            ->where('isVisible', 1)
+            ->get();
+
+        foreach ($purchaseDetails as $pd) {
+            $gid = $pd->GIDetails;
+
+            $myItem = $gid->MyItems->firstWhere('hotelId', $hotelId);
+
+            if (!$gid)
+                continue;
+
+            $GItem = [
+                'id' => $gid->gItemId,
+                'value' => $gid->GlobalItem->gItemName ?? '',
+                'type' => $gid->GlobalItem->typeId ?? null,
+                'typeName' => $gid->GlobalItem->Type->typeName ?? '',
+                'Mfg' => $pd->mfg,
+                'Batch' => $pd->batch,
+            ];
+
+            $extraArray = [];
+            $extraArray[] = implode(':', [
+                $gid->sizeId,
+                'bottle',
+                $gid->SUnit->unitName ?? '',
+                $gid->Size->sizeML ?? '',
+                $myItem->purchaseRate ?? 0, // From MyItem
+                $myItem->saleRate ?? 0,     // From MyItem
+                '1.00',
+                $gid->relation ?? '',
+                $pd->giDetailId,
+                $pd->qty,
+            ]);
+
+            $GItem['extra'] = implode(',', $extraArray);
+            $response['GItem'][] = $GItem;
+        }
+
+        return response()->json($response['GItem']);
+        // return response()->json([$response['GItem'], 'data' => $purchaseDetails]);
+    }
+
+
+
+
 }

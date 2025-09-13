@@ -69,15 +69,14 @@
     <div class="container-fluid" style="max-width: -webkit-fill-available;" onload="setFocus();">
         <div class="row">
             <div class="col-lg-12">
-            </div>
-            <div class="col-lg-12">
                 <div class="card">
                     <div class="card-body">
                         <div class="page-title-box d-flex align-items-center justify-content-between">
-                            <h4 class="mb-2">Add New purchase Entry</h4>
+                            <h4 class="mb-2">Add New Purchase Entry</h4>
                         </div>
-                        <form id="mainform" name="mainform" method="post" action="NewInsertPurchase.php"
+                        <form id="mainform" name="mainform" method="post" action="{{ route('purchase.store') }}"
                             enctype="multipart/form-data" onsubmit="return (checkData()==&#39;pass&#39;);">
+                            <!-- <form id="mainform" name="mainform" method="post" enctype=" multipart/form-data"> -->
                             @csrf
                             <div class="row ">
                                 <div class="col-md-6">
@@ -95,7 +94,7 @@
                                                         onfocus="this.select();" autocomplete="off"
                                                         ondblclick="fetchSupplier('s_id', 's_coname');">
                                                     <input type="text" class="form-control form-control-sm" id="Supp_Id"
-                                                        name="Supp_Id" value="" hidden="">
+                                                        name="Supp_Id" value="1" hidden="1">
                                                 </div>
                                             </div>
                                         </div>
@@ -114,9 +113,10 @@
                                     </div>
                                 </div>
                                 <div class="col-md-6 text-end">
-                                    <button type="submit" class="btn btn-success btn-sm me-2">
-                                        Submit
-                                    </button>
+                                    <input type="button" class="btn btn-info btn-sm" id="2" name="2" value="Cancel"
+                                        onclick="location.reload();">
+                                    <input type="submit" class="btn btn-success btn-sm" id="2" name="2" value="Save">
+                                    <input type="hidden" id="entry_type" name="entry_type" value="new">
                                 </div>
                             </div>
                             <hr>
@@ -225,7 +225,7 @@
 
                                 <div class="col-md-8">
                                     <div class="border p-3 rounded">
-                                        <h5 class="card-title mb-3">purchase Summary</h5>
+                                        <h5 class="card-title mb-3">Purchase Summary</h5>
 
                                         <div class="row mb-3">
                                             <div class="col-md-6">
@@ -268,15 +268,15 @@
                                 </div>
                             </div>
                             <div id="postdata">&nbsp;</div>
-                            <input type="hidden" id="s_id" name="s_id" value="1">
-                            <input type="hidden" id="today" name="today" value="2024-09-13">
-                            <input type="hidden" id="dryday" name="dryday" value="">
-                            <input type="hidden" id="usrid" name="usrid" value="121">
-                            <input type="hidden" id="data4company" name="data4company" value="257">
-                            <input type="hidden" id="" name="Hotel_Id" value="">
-                            <input type="hidden" id="lastPurchaseDate" name="lastPurchaseDate" value="2024-09-09">
-                            <input type="hidden" id="finyear" name="finyear" value="24">
-                            <input type="hidden" id="QCO" name="QCO" value="">
+                            <!-- <input type="hidden" id="s_id" name="s_id" value="1"> -->
+                            <!-- <input type="hidden" id="today" name="today" value="2024-09-13"> -->
+                            <!-- <input type="hidden" id="dryday" name="dryday" value=""> -->
+                            <!-- <input type="hidden" id="usrid" name="usrid" value="121"> -->
+                            <!-- <input type="hidden" id="data4company" name="data4company" value="257"> -->
+                            <!-- <input type="hidden" id="" name="Hotel_Id" value=""> -->
+                            <!-- <input type="hidden" id="lastPurchaseDate" name="lastPurchaseDate" value="2024-09-09"> -->
+                            <!-- <input type="hidden" id="finyear" name="finyear" value="24"> -->
+                            <!-- <input type="hidden" id="QCO" name="QCO" value=""> -->
 
 
 
@@ -321,12 +321,12 @@
 
 @section('customJs')
 
-    <script src="{{ asset('assets/libs//Purchase_files/jquery-ui.min.js') }}"></script>
+    <script src="{{ asset('assets/libs/Purchase_files/jquery-ui.min.js') }}"></script>
     <script src="{{ asset('assets/js/purchase.js') }}"></script>
     <script>
         const EditDate = parseInt(" <?= $Edit_Days ?? 0 ?>"); </script>
     <script>
-      
+
         function focusFindStr() {
             document.getElementById('findstr').focus();
         }
@@ -356,10 +356,10 @@
                 document.getElementById(focusField).focus();
             }
         }
-        function checkData() {
-            document.getElementById('QCO').value = 'PASSED';
-            return 'pass';
-        }
+        // function checkData() {
+        //     document.getElementById('QCO').value = 'PASSED';
+        //     return 'pass';
+        // }
     </script>
 
 @endsection

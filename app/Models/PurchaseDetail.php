@@ -15,7 +15,7 @@ class PurchaseDetail extends Model
         'pdId',
         'pId',
         'hotelId',
-        'gItemId',
+        // 'gItemId',
         'giDetailId',
         'batch',
         'mfg',
@@ -41,7 +41,7 @@ class PurchaseDetail extends Model
 
     public function Purchase()
     {
-        return $this->belongsTo(Purchase::class, 'sId', 'sId');
+        return $this->belongsTo(Purchase::class, 'pId', 'pId');
     }
 
     public function GItem()
@@ -54,8 +54,13 @@ class PurchaseDetail extends Model
         return $this->belongsTo(GlobalItemDetail::class, 'giDetailId', 'giDetailId');
     }
 
+    public function MyItem()
+    {
+        return $this->hasMany(MyItem::class, 'giDetailId', 'giDetailId');
+    }
+
     public function ModifyBy()
     {
-        return $this->belongsTo(User::class, 'id', 'modifyBy');
+        return $this->belongsTo(User::class, 'modifyBy', 'id')->select('id', 'name');
     }
 }

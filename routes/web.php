@@ -181,9 +181,16 @@ Route::group(['middleware' => 'auth:admin'], function () {
     });
 
 
+    Route::post('/getSupplier', [SearchController::class, 'getSupplier'])->name('getSupplier');
+    Route::post('/p-autocomplete', [SearchController::class, 'p_autocomplete'])->name('purchase.autocomplete');
+    Route::post('/getEditPurchaseData', [SearchController::class, 'getPData'])->name('purchase.getPData');
+    Route::post('/checkTP', [SearchController::class, 'checkTP'])->name('checkTP');
+
+    Route::get('/s-autocomplete', [SearchController::class, 'autocomplete'])->name('sale.autocomplete');
+
+
 
     Route::group(['prefix' => 'purchase'], function () {
-        Route::post('/p-autocomplete', [SearchController::class, 'p_autocomplete'])->name('purchase.autocomplete');
         Route::get('/index', [PurchaseController::class, 'index'])->name('purchase');
         Route::get('/create', [PurchaseController::class, 'create'])->name('purchase.create');
         Route::post('/store', [PurchaseController::class, 'store'])->name('purchase.store');
@@ -193,7 +200,6 @@ Route::group(['middleware' => 'auth:admin'], function () {
 
     });
 
-    Route::get('/s-autocomplete', [SearchController::class, 'autocomplete'])->name('sale.autocomplete');
 
     Route::group(['prefix' => 'sale'], function () {
         Route::get('/index', [SaleController::class, 'index'])->name('sale');

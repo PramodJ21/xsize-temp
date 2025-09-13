@@ -12,7 +12,6 @@ class Purchase extends Model
     protected $primaryKey = 'pId';
 
     protected $fillable = [
-        'pId',
         'hotelId',
         'tpDate',
         'tpNo',
@@ -52,8 +51,14 @@ class Purchase extends Model
         return $this->belongsTo(GlobalItemDetail::class, 'giDetailId', 'giDetailId');
     }
 
+    public function Supplier()
+    {
+        return $this->belongsTo(Supplier::class, 'supplierId', 'id');
+    }
+
+
     public function ModifyBy()
     {
-        return $this->belongsTo(User::class, 'id', 'modifyBy');
+        return $this->belongsTo(User::class, 'modifyBy', 'id')->select('id', 'name');
     }
 }

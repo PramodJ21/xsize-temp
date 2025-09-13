@@ -11,13 +11,13 @@ $(document).ready(function () {
 $(document).ready(function () {
     if ($("#entry_type").val() === "edit") {
         gr_date = $("#gr_date").val();
-        PId = $("#PId").val();
-        console.log(PId, gr_date);
+        gr_id = $("#gr_id").val();
+        console.log(gr_id, gr_date);
         $.ajax({
-            url: "getPurchaseDetails.php",
+            url: "/getEditPurchaseData",
             type: "post",
             data: {
-                P_Id: PId,
+                gr_id: gr_id,
                 TP_Date: gr_date,
             },
             dataType: "json",
@@ -33,29 +33,40 @@ $(document).ready(function () {
                         const size = item.extra;
                         const pieces = item.extra.split(":");
                         const sid = parseFloat(pieces[0]); //sizeId
+
                         const batch = item.Batch;
                         const mfg = item.Mfg;
-                        let rate = parseFloat(pieces[2]) || 0;
+                        let rate = parseFloat(pieces[5]) || 0;
                         let gid = parseInt(pieces[8]);
                         let qty = parseFloat(pieces[9]) || 0;
+
+                        // console.log(rate);
 
                         const total = rate * qty;
                         const row = `
                            <tr onClick='fillValue(this);'>
-                             <td align='center'>${rowCount + 1}</td>
-                             <td>${name}</td>
-                             <td>${
+                             <td class="text-nowrap" align='center'>${
+                                 rowCount + 1
+                             }</td>
+                             <td class="text-nowrap">${name}</td>
+                             <td class="text-nowrap">${
                                  pieces[1] +
                                  " (" +
                                  pieces[2] +
                                  ") Rs. " +
                                  pieces[3]
                              }</td>
-                             <td align='center'>${batch}</td>
-                             <td align='center'>${mfg}</td>
-                             <td align='right'>${rate.toFixed(2)}</td>
-                             <td align='right'>${qty.toFixed(2)}</td>
-                             <td align='right'>${total.toFixed(2)}</td>
+                             <td class="text-nowrap" align='center'>${batch}</td>
+                             <td class="text-nowrap" align='center'>${mfg}</td>
+                             <td class="text-nowrap" align='right'>${rate.toFixed(
+                                 2
+                             )}</td>
+                             <td class="text-nowrap" align='right'>${qty.toFixed(
+                                 2
+                             )}</td>
+                             <td class="text-nowrap" align='right'>${total.toFixed(
+                                 2
+                             )}</td>
                              <td style='display: none;'>${gid}</td>
                              <td style='display: none;'>${sid}</td>
                              <td style='display: none;'>${size}</td>
@@ -105,10 +116,10 @@ $(document).on("focus", ".autocomplete", function (e) {
         .autocomplete({
             minLength: 2,
             autoFocus: true,
-            delay: 0,
+            delay: 300,
             source: function (request, response) {
                 $.ajax({
-                    url: "p-autocomplete",
+                    url: "/p-autocomplete",
                     type: "post",
                     dataType: "json",
                     async: false,
@@ -164,39 +175,54 @@ $(document).on("focus", ".autocomplete", function (e) {
         .autocomplete({
             minLength: 2,
             autoFocus: true,
-            delay: 0,
+            delay: 300,
             source: function (request, response) {
                 $.ajax({
-                    url: "autocomplete.php",
+                    url: "/getSupplier",
                     type: "post",
                     dataType: "json",
                     async: false,
                     data: {
-                        searcharg: "supplier1",
                         term: request.term,
                         limit: 15,
                     },
                     success: function (data) {
-                        // console.log(data.Supplier);
-                        // console.log(data.Supplier);
-                        response(data.Supplier);
+                        response(
+                            $.map(data.Supplier, function (item) {
+                                return {
+                                    id: item.id,
+                                    name: item.name,
+                                    label: item.name,
+                                    value: item.name,
+                                };
+                            })
+                        );
                     },
                     error: function (xhr, status, error) {
-                        console.log("AJAX request failed: ", status, error); // Log any error that occurs
+                        console.log("AJAX request failed: ", status, error);
                     },
-                }); // end of ajax
+                });
             },
             select: function (event, ui) {
-                $("#Supp_Id").val(ui.item.Supp_Id);
-                $("#s_coname").val(ui.item.Supp_Name);
+                $("#Supp_Id").val(ui.item.id);
+                $("#s_coname").val(ui.item.name);
                 return false;
             },
         })
         .autocomplete("instance")._renderItem = function (ul, item) {
         return $("<li>")
-            .append("<div>" + item.Supp_Id + " - " + item.Supp_Name + "</div>")
+            .append("<div>" + item.id + " - " + item.name + "</div>")
             .appendTo(ul);
     };
+
+    $("#s_coname").on("blur", function () {
+        const inputVal = $(this).val().trim();
+        const suppId = $("#Supp_Id").val().trim();
+        if (inputVal === "" || suppId === "") {
+            $(this).val("Direct");
+            $("#Supp_Id").val(1);
+        }
+    });
 });
 
 $("#gr_tpno").focusout(function () {
@@ -210,9 +236,8 @@ $("#gr_tpno").focusout(function () {
     // console.log(gr_tpno);
     $.ajax({
         type: "POST",
-        url: "checkTP.php",
+        url: "/checkTP",
         data: {
-            gr_id: gr_id,
             gr_tpno: gr_tpno,
         },
         dataType: "json",
@@ -825,7 +850,9 @@ function checkData() {
         var dataStr = `${i_id}:${i_sid}:${batch}:${mfg}:${rate}:${rqty}:${total}`;
         html +=
             "<input type='hidden' name='dataStr[]' value='" + dataStr + "'>";
+        console.log(dataStr);
     });
+
     $("#postdata").html(html);
     $("#QCO").val("PASSED");
     return "pass";

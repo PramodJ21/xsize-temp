@@ -51,7 +51,7 @@
             <div class="col-lg-3">
                 <div class="card w-100">
                     <div class="card-header d-flex justify-content-center bg-primary-subtle">
-                        <h4 class="mb-0">Ganaral</h4>
+                        <h4 class="mb-0">General</h4>
                     </div>
                     <div class="card-body py-2 px-0">
                         <ul>

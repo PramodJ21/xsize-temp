@@ -23,7 +23,7 @@ class GlobalItemDetail extends Model
         'isVisible',
     ];
 
-    public function GIDetails()
+    public function GlobalItem()
     {
         return $this->belongsTo(GlobalItem::class, 'gItemId', 'gItemId');
     }
@@ -43,18 +43,15 @@ class GlobalItemDetail extends Model
     }
     public function PUnit()
     {
-        return $this->belongsTo(Unit::class, 'pUnitId', 'unitId'); // lowercase u
+        return $this->belongsTo(Unit::class, 'pUnitId', 'unitId');
     }
-
     public function SUnit()
     {
         return $this->belongsTo(Unit::class, 'sUnitId', 'unitId');
     }
 
-
-
     public function ModifyBy()
     {
-        return $this->belongsTo(User::class, 'id', 'modifyBy');
+        return $this->belongsTo(User::class, 'modifyBy', 'id')->select('id', 'name');
     }
 }
