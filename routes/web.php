@@ -167,6 +167,7 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::post('/store', [GlobalItemController::class, 'store'])->name('globalItem.store');
         Route::get('/edit/{id}', [GlobalItemController::class, 'edit'])->name('globalItem.edit');
         Route::put('/update/{id}', [GlobalItemController::class, 'update'])->name('globalItem.update');
+        Route::post('/delete', [GlobalItemController::class, 'delete'])->name('globalItem.delete');
     });
 
 
