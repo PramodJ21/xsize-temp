@@ -92,7 +92,7 @@
                                                         class="form-control form-control-sm autocomplete ui-autocomplete-input"
                                                         id="s_coname" name="s_coname" value="Direct"
                                                         onfocus="this.select();" autocomplete="off"
-                                                        ondblclick="fetchSupplier('s_id', 's_coname');">
+                                                        ondblclick="fetchSupplier('Supp_Id', 's_coname');">
                                                     <input type="text" class="form-control form-control-sm" id="Supp_Id"
                                                         name="Supp_Id" value="1" hidden="1">
                                                 </div>
@@ -269,14 +269,15 @@
                             </div>
                             <div id="postdata">&nbsp;</div>
                             <!-- <input type="hidden" id="s_id" name="s_id" value="1"> -->
-                            <!-- <input type="hidden" id="today" name="today" value="2024-09-13"> -->
-                            <!-- <input type="hidden" id="dryday" name="dryday" value=""> -->
-                            <!-- <input type="hidden" id="usrid" name="usrid" value="121"> -->
-                            <!-- <input type="hidden" id="data4company" name="data4company" value="257"> -->
-                            <!-- <input type="hidden" id="" name="Hotel_Id" value=""> -->
-                            <!-- <input type="hidden" id="lastPurchaseDate" name="lastPurchaseDate" value="2024-09-09"> -->
-                            <!-- <input type="hidden" id="finyear" name="finyear" value="24"> -->
-                            <!-- <input type="hidden" id="QCO" name="QCO" value=""> -->
+                            <input type="hidden" id="today" name="today" value="{{ now() }}">
+                            <input type="hidden" id="dryday" name="dryday" value="">
+                            <input type="hidden" id="usrid" name="usrid" value="{{ auth()->user()->id }}">
+                            <input type="hidden" id="data4company" name="data4company" value="">
+                            <input type="hidden" id="" name="Hotel_Id" value="">
+                            <input type="hidden" id="lastPurchaseDate" name="lastPurchaseDate"
+                                value="{{ $lastPurchaseDate }}">
+                            <input type="hidden" id="finyear" name="finyear" value="24">
+                            <input type="hidden" id="QCO" name="QCO" value="pass">
 
 
 

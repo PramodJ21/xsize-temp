@@ -812,7 +812,8 @@ function checkData() {
     }
     let gr_date = $("#gr_date").val();
     let gr_tpno = parseInt($("#gr_tpno").val());
-    let s_id = $("#s_id").val();
+    // let s_id = $("#s_id").val();
+    let s_id = $("#Supp_Id").val();
     // date check
     if (gr_date == "") {
         alert("Please select TP Date...!!!");

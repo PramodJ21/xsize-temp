@@ -51,8 +51,14 @@ class PurchaseController extends Controller
         } else {
             $editDates = 0;
         }
+        $lastPurchaseDate = Purchase::select('tpDate')
+            ->forHotel()
+            ->orderBy('tpDate', 'DESC')
+            ->value('tpDate');
 
-        return view('purchase.create', compact('editDates'));
+        // $driyday = ;
+
+        return view('purchase.create', compact('editDates', 'lastPurchaseDate'));
     }
 
     /**
@@ -187,11 +193,18 @@ class PurchaseController extends Controller
             $editDates = 0;
         }
 
+        $lastPurchaseDate = Purchase::select('tpDate')
+            ->forHotel()
+            ->orderBy('tpDate', 'DESC')
+            ->value('tpDate');
+
+
         return view('purchase.edit', compact(
             'pId',
             'tpNo',
             'tpDate',
-            'editDates'
+            'editDates',
+            'lastPurchaseDate'
         ));
     }
 

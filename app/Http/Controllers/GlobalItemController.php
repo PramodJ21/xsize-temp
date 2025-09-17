@@ -55,16 +55,13 @@ class GlobalItemController extends Controller
         $request->validate([
             'Name' => 'required|string'
         ]);
-
         $name = $request->input('Name');
-
-        // Check if name already exists (case-insensitive)
-        $exists = GlobalItem::where('gItemName', 'LIKE', $name)
-            ->orWhere('gItemName', $name)
+        $exists = GlobalItem::
+            where('isVisible', 1)->where('gItemName', 'LIKE', $name)
             ->exists();
-
         return response()->json($exists ? 1 : 0);
     }
+
 
     public function checkSCMcode(Request $request)
     {
@@ -73,17 +70,18 @@ class GlobalItemController extends Controller
         ]);
 
         $scmCode = $request->input('SCM_Code');
-
-        // Check if SCM code exists and get the related global item name
-        $existingRecord = GlobalItemDetail::with('GIDetails')
+        $existingRecord = GlobalItemDetail::with('GlobalItem')
             ->where('scmCode', $scmCode)
+            ->whereHas('GlobalItem', function ($q) {
+                $q->where('isVisible', 1);
+            })
             ->first();
 
         if ($existingRecord) {
             return response()->json([
                 'success' => 1,
                 'SCM_Code' => $scmCode,
-                'GItem_Name' => $existingRecord->GIDetails->gItemName ?? 'Unknown Item'
+                'GItem_Name' => $existingRecord->GlobalItem->gItemName ?? 'Unknown Item'
             ]);
         }
 
@@ -123,7 +121,7 @@ class GlobalItemController extends Controller
             $cases = Cases::where('caseName', 'LIKE', '%' . $term . '%')
                 ->select('caseId', 'caseName')
                 ->limit(10)
-                ->orderBy('caseId', 'DESC')
+                ->orderBy('caseId', 'asc')
                 ->get();
 
             $data = $cases->map(function ($case) {

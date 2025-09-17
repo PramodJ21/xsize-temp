@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Cases;
 use App\Models\Size;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -62,5 +63,14 @@ class SizeSeeder extends Seeder
             ['sizeML' => '50000'],
         ];
         Size::insert($sizes);
+
+
+        $case = [
+            ['caseName' => 'CAN'],
+            ['caseName' => 'PET'],
+            ['caseName' => '24'],
+            ['caseName' => '96'],
+        ];
+        Cases::insert($case);
     }
 }

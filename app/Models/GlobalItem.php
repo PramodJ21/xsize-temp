@@ -21,6 +21,23 @@ class GlobalItem extends Model
         'isActive'
     ];
 
+
+    // public function scopeavailable($query, $user, $adminId = null)
+    // {
+    //     $query->where('isVisible', 1);
+    //     if ($user->userType === 'admin') {
+    //         $query->where('adminId', $user->id);
+    //     } elseif ($user->userType === 'superAdmin') {
+    //         if (!empty($adminId)) {
+    //             $query->where('adminId', $adminId);
+    //         }
+    //     }
+
+    //     return $query;
+    // }
+
+
+
     public function GIDetails()
     {
         return $this->hasMany(GlobalItemDetail::class, 'gItemId', 'gItemId');

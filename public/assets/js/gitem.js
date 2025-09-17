@@ -230,11 +230,26 @@ function updateFromSize(rawVal) {
     $("#relation").val(relation);
     // $("#size").blur();
 }
-// getsize
+
+
+// Reusable invalidation function
+function invalidateField($field, extraReset = []) {
+    $field.data("valid-selection", false);
+    $field.removeData("selected-size-id");
+    $field.removeData("selected-case-id");
+    $field.val("");
+    if (extraReset.length) {
+        $(extraReset.join(", ")).val(""); // reset linked fields like punit, sunit
+    }
+    alert(`Please select a valid ${$field.attr("id")} from the list!`);
+    $field.focus();
+}
+
+
 $(document).ready(function () {
     const $size = $("#size");
     $size
-        .sute({
+        .autocomplete({
             source: function (request, responseCallback) {
                 $.ajax({
                     url: "/getdata",
@@ -242,8 +257,6 @@ $(document).ready(function () {
                     dataType: "json",
                     data: { term: request.term, fetchType: "size" },
                     success: function (res) {
-                        console.log(res);
-
                         if (res.success && Array.isArray(res.data)) {
                             const mapped = res.data.map((item) => ({
                                 label: item.sizeName,
@@ -270,26 +283,37 @@ $(document).ready(function () {
                 $size.blur();
                 return false;
             },
-            change: function (event, ui) {
+            change: function () {
                 if (!$size.data("valid-selection") || !$size.val()) {
-                    $size.data("valid-selection", false);
-                    $size.removeData("selected-size-id");
-                    $size.val("");
-                    $size.focus();
-                    $("#punit, #sunit, #relation").val("");
-                    alert("Please select a valid Size from the list!");
+                    invalidateField($size, ["#punit", "#sunit", "#relation"]);
                 }
             },
         })
         .on("focus", function () {
-            $(this).sute("search", "");
+            $(this).autocomplete("search", "");
         })
         .on("input", function () {
             $(this).data("valid-selection", false);
+        })
+        .on("keydown", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                const val = $(this).val().trim().toLowerCase();
+                const menu = $(this).autocomplete("instance").menu.element;
+                const $matched = menu.find("li div").filter(function () {
+                    return $(this).text().toLowerCase() === val;
+                });
+
+                if ($matched.length) {
+                    $matched.click(); // valid selection
+                } else {
+                    invalidateField($size, ["#punit", "#sunit", "#relation"]);
+                }
+            }
         });
 });
 
-// getsize
+// getcase
 $(document).ready(function () {
     const $case = $("#case");
     $case
@@ -301,8 +325,6 @@ $(document).ready(function () {
                     dataType: "json",
                     data: { term: request.term, fetchType: "case" },
                     success: function (res) {
-                        console.log(res);
-
                         if (res.success && Array.isArray(res.data)) {
                             const mapped = res.data.map((item) => ({
                                 label: item.caseName,
@@ -325,17 +347,12 @@ $(document).ready(function () {
                 $case.val(ui.item.label);
                 $case.data("selected-case-id", ui.item.id);
                 $case.data("valid-selection", true);
-                // updateFromcase(ui.item.label);
                 $case.blur();
                 return false;
             },
-            change: function (event, ui) {
+            change: function () {
                 if (!$case.data("valid-selection") || !$case.val()) {
-                    $case.data("valid-selection", false);
-                    $case.removeData("selected-case-id");
-                    $case.val("");
-                    $case.focus();
-                    alert("Please select a valid case from the list!");
+                    invalidateField($case);
                 }
             },
         })
@@ -344,6 +361,22 @@ $(document).ready(function () {
         })
         .on("input", function () {
             $(this).data("valid-selection", false);
+        })
+        .on("keydown", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                const val = $(this).val().trim().toLowerCase();
+                const menu = $(this).autocomplete("instance").menu.element;
+                const $matched = menu.find("li div").filter(function () {
+                    return $(this).text().toLowerCase() === val;
+                });
+
+                if ($matched.length) {
+                    $matched.click(); // valid selection
+                } else {
+                    invalidateField($case);
+                }
+            }
         });
 });
 
@@ -370,9 +403,9 @@ function checkSCM(code) {
                         );
                         $("#code").val("");
                         $("#code").focus();
-                        resolve(false); // SCM code exists, return false
+                        resolve(false);
                     } else {
-                        resolve(true); // SCM code doesn't exist, return true
+                        resolve(true);
                     }
                 },
                 error: function (error) {
@@ -381,7 +414,7 @@ function checkSCM(code) {
                 },
             });
         } else {
-            resolve(true); // Empty input, allow to continue
+            resolve(true);
         }
     });
 }
@@ -389,10 +422,21 @@ function checkSCM(code) {
 async function add() {
     let code = $("#code").val();
 
-    // Check SCM code first
-    const isSCMAvailable = await checkSCM(code);
+    let duplicate = false;
+    $("#tbody tr").each(function () {
+        let existingCode = $(this).find('input[name="scmCode[]"]').val();
+        if (existingCode && existingCode.trim() === code.trim()) {
+            duplicate = true;
+            return false;
+        }
+    });
+    if (duplicate) {
+        alert("This SCM Code is already added in the table!");
+        $("#code").focus();
+        return;
+    }
 
-    // If SCM code exists, stop execution
+    const isSCMAvailable = await checkSCM(code);
     if (!isSCMAvailable) {
         return;
     }
@@ -400,7 +444,7 @@ async function add() {
     let size = $("#size").data("selected-size-id");
     let sizeText = $("#size").val();
 
-    let caseVal = $("#case").data("selected-case-id");
+    let caseVal = $("#case").data("selected-case-id") ?? 0;
     let caseText = $("#case").val();
 
     let punit = $("#punit").val();
@@ -410,7 +454,7 @@ async function add() {
     let sunitText = $("#sunit option:selected").text();
 
     let relation = $("#relation").val();
-    console.log(code, size, punit, sunit, relation);
+    console.log(code, size, caseVal, punit, sunit, relation);
 
     if (!code || !size || !punit || !sunit || !relation) {
         alert("Please fill in all fields before adding.");
@@ -554,4 +598,3 @@ $(document).on("click", ".deleteBtn", function () {
     renumberRows();
     checkSubmitBtn();
 });
-
