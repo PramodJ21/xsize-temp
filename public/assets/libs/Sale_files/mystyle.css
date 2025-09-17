@@ -1,0 +1,268 @@
+/* change Bootstrap default */
+
+/*
+body {
+  margin-top: 65px;
+  margin-bottom: 60px;
+}
+*/
+
+html, body {
+ font-size: 13px;
+}
+
+a {
+  color: black;
+  text-decoration: none;
+}
+
+a:hover {
+  color: darkslategray;
+}
+
+.container, .container-fluid {
+  padding-top: 7px;
+  padding-bottom: 60px;
+}
+
+.card {
+  margin-bottom: 10px !important;
+  display: block;
+  cursor:pointer;
+}
+
+.card img {
+  padding: 5px;
+  width: 100%;
+}
+
+.card-block {
+  color: darkslategray;
+  font-weight: bold;
+  padding: 5px;
+}
+
+/*
+.report-head {
+  background-color: black;
+  padding: 5px;
+  color: gray;
+}
+*/
+
+  /* autocomplete */
+  ul.ui-autocomplete {
+    z-index: 1200;
+  }
+
+  /* datetime picker */
+  div.ui-datepicker {
+    z-index: 1200 !important;
+  }
+
+  .number {
+    text-align: right;
+  }
+
+  select {
+    height: 25px;
+  }
+
+  select[multiple] {
+    height: 200px;
+  }
+
+  textarea {
+    height: 50px !important;
+  }
+
+  .left-me {
+    text-align: left !important;
+  }
+
+  .center-me {
+    text-align: center !important;
+  }
+
+  .right-me {
+    text-align: right !important;
+  }
+
+  .float-right-me, .pull-right-me {
+    float: right;
+    text-align: right;
+    margin-bottom: 10px;
+  }
+  small.search {
+    padding-left: 10px;
+    font-style: italic;
+    margin: 0px;
+  }
+
+.table > thead > tr > th {
+  text-align: center;
+  vertical-align: middle;
+}
+
+  .title-div {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    /*background-color: #3d698f;
+    margin-left: 1px;
+    margin-right: 1px;
+    padding: 5px;
+    border: 1px solid black;*/
+  }
+
+  .form-control, .input-group-text, .form-select {
+    height: 28px;
+  }
+
+  .input-group > button {
+    height: 28px;
+    font-size: 20px;
+    font-weight: bold;
+    padding-top: 0px;
+    padding-bottom: 0px;
+  }
+
+.badge {
+  font-size: 11px;
+}
+
+/* to show jquery date-picker next & prev button */
+/*
+.ui-datepicker-prev,
+.ui-datepicker-next {
+  margin: 3px;
+  background-color: white;
+}
+
+.ui-widget-header .ui-icon {
+  background-image: url(images/ui-icons_cc0000_256x240.png);
+}
+*/
+
+.ui-datepicker-month {
+  margin-right: 3px !important;
+}
+
+.ui-timepicker-select.ui-state-default.ui-corner-all {
+    width: 100%;
+}
+
+.form-check-input:checked {
+  background-color: black;
+  border-color: black;
+}
+
+/*
+.input-group-text {
+    height: 32px;
+}
+*/
+
+  .timeout {
+    display: inline-block; 
+    border: 1px solid darkslategray; 
+    padding: 2px; 
+    border-radius: 3px;
+    background-color: white;
+    color: gray !important;
+  }
+
+/*
+  .blink-me {
+    animation: blinker 4s linear infinite;
+  }
+
+  @keyframes blinker {
+    25% {
+      opacity: 0.25;
+    }
+    50% {
+      opacity: 0.5;
+    }
+    75% {
+      opacity: 0.75;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+*/
+  
+  .blink-me {
+    animation: 3s linear infinite blink_effect;
+  }
+
+
+  @keyframes blink_effect {
+    0% {
+      visibility: visible;
+    }
+    50% {
+      visibility: visible;
+    }
+    75% {
+      visibility: hidden;
+    }
+    100% {
+      visibility: hidden;
+    }
+  }
+
+@media print {
+
+  html, body {
+   font-size: 12px;
+   margin: 0px;
+  }
+
+/*
+  .table {
+    border: 1px solid gray;
+    border-collapse: collapse;
+  }
+
+  .table > thead > tr > th,
+  .table > thead > tr > td,
+  .table > tfoot > tr > th,
+  .table > tfoot > tr > td {
+    background-color: white;
+    color: black !important;
+    border: 1px solid gray;
+  }
+
+  .table > tbody > tr > th, 
+  .table > tbody > tr > td {
+    color: black;
+    padding: 5px;
+    border: 1px solid gray;
+  }
+*/  
+
+ .table > :not(:first-child) {
+   border-top: 0;
+ }
+
+ .table {
+   border: 1px solid black;	
+   --bs-table-bg:;
+ }
+
+ .table > thead > tr > th,
+ .table > tbody > tr > td,
+ .table > tfoot > tr > th {
+   border: 1px solid black;
+   font-size: 12px;
+ }
+
+  .table > tbody > tr > td > a {
+    text-decoration: none;
+  }
+
+  /*dt, dd {
+    font-size: 13px;
+  }*/
+}

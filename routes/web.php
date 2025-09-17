@@ -1,9 +1,9 @@
 <?php
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MyItemController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SearchController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\PermissionController;
@@ -20,7 +20,6 @@ use App\Http\Controllers\mgmt\TypeController;
 use App\Http\Controllers\mgmt\UnitController;
 use App\Http\Controllers\mgmt\CaseController;
 use App\Http\Controllers\mgmt\DryDayController;
-
 
 
 
@@ -185,11 +184,6 @@ Route::group(['middleware' => 'auth:admin'], function () {
     Route::post('/p-autocomplete', [SearchController::class, 'p_autocomplete'])->name('purchase.autocomplete');
     Route::post('/getEditPurchaseData', [SearchController::class, 'getPData'])->name('purchase.getPData');
     Route::post('/checkTP', [SearchController::class, 'checkTP'])->name('checkTP');
-
-    Route::get('/s-autocomplete', [SearchController::class, 'autocomplete'])->name('sale.autocomplete');
-
-
-
     Route::group(['prefix' => 'purchase'], function () {
         Route::get('/index', [PurchaseController::class, 'index'])->name('purchase');
         Route::get('/create', [PurchaseController::class, 'create'])->name('purchase.create');
@@ -200,7 +194,14 @@ Route::group(['middleware' => 'auth:admin'], function () {
 
     });
 
+    Route::post('/getDryday', [SearchController::class, 'getDryday']);
+    Route::post('/checkSales', [SearchController::class, 'checkSales']);
+    Route::get('/show-history', [SearchController::class, 'showHistory'])->name('show.history');
 
+
+    Route::post('/s-autocomplete', [SearchController::class, 's_autocomplete'])->name('sale.autocomplete');
+    Route::get('/getItemStock', [SearchController::class, 'getItemStock'])->name('sale.getItemStock');
+    Route::post('/getEditSaleData', [SearchController::class, 'getSData'])->name('sale.getPData');
     Route::group(['prefix' => 'sale'], function () {
         Route::get('/index', [SaleController::class, 'index'])->name('sale');
         Route::get('/create', [SaleController::class, 'create'])->name('sale.create');

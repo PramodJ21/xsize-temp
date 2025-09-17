@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DryDay;
+use App\Models\GlobalItemDetail;
 use App\Models\Hotel;
 use App\Models\Purchase;
 use App\Models\PurchaseDetail;
+use App\Models\Sale;
 use App\Models\SaleDetail;
 use App\Models\Supplier;
 use Carbon\Carbon;
@@ -149,6 +152,62 @@ class SearchController extends Controller
     }
 
 
+    public function getDryday(Request $request)
+    {
+        $request->validate([
+            'ddate' => 'required|date',
+        ]);
+
+        $gi_date = Carbon::parse($request->ddate)->format('Y-m-d');
+
+        $dryDays = DryDay::whereDate('eventDate', $gi_date)
+            ->where('isVisible', 1)
+            ->get();
+
+        if ($dryDays->isEmpty()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No record found',
+                'DryDays' => [],
+            ]);
+        }
+
+        // Format the response
+        $responseData = $dryDays->map(function ($day) {
+            return [
+                'Dry_Id' => $day->dryDayId,
+                'Event_Name' => $day->eventName,
+                'Event_Date' => Carbon::parse($day->eventDate)->format('d M Y'),
+                'Added_On' => $day->created_at->format('d M Y H:i:s'),
+                'Is_Visible' => $day->isVisible,
+                'User_Id' => $day->modifyBy,
+            ];
+        });
+
+        return response()->json([
+            'success' => true,
+            'DryDays' => $responseData,
+        ]);
+    }
+
+
+    public function checkSales(Request $request)
+    {
+        $request->validate([
+            'cdate' => 'required|date',
+        ]);
+        $hotelId = session('hotelId');
+        $date = Carbon::parse($request->cdate)->format('Y-m-d');
+        $exists = Sale::whereDate('date', $date)
+            ->where('hotelId', $hotelId)
+            ->where('isVisible', 1)
+            ->exists();
+        return response()->json([
+            'success' => $exists
+        ]);
+    }
+
+
     public function getPData(Request $request)
     {
         $pId = $request->input('gr_id');
@@ -219,7 +278,275 @@ class SearchController extends Controller
         // return response()->json([$response['GItem'], 'data' => $purchaseDetails]);
     }
 
+    public function getItemStock(Request $request)
+    {
+        $gItemId = $request->get('m_id');
+        // $gItemId = 1;
+        $hotelId = session('hotelId');
+        $selectedDate = $request->get('gi_date')
+            ? date('Y-m-d', strtotime($request->get('gi_date')))
+            : now()->toDateString();
+
+        $response = [
+            "GItem" => [],
+            "data" => []
+        ];
+
+        // Fetch item with relations
+        $gItem = GlobalItem::with(['type', 'brand', 'quality'])
+            ->where('gItemId', $gItemId)
+            ->where('isVisible', 1)
+            ->first();
+
+        if (!$gItem) {
+            return response()->json(['error' => 'Item not found']);
+        }
+
+        $gItemData = [
+            'gItemId' => $gItem->gItemId,
+            'gItemName' => $gItem->gItemName,
+            'typeId' => $gItem->typeId,
+            'typeName' => $gItem->type->typeName ?? null,
+            'brandName' => $gItem->brand->brandName ?? null,
+            'qualityName' => $gItem->quality->qualityName ?? null,
+            'Active' => $gItem->isActive,
+            'GItemDetails' => []
+        ];
+
+        // Fetch item details
+        $gItemDetails = GlobalItemDetail::with([
+            'size:sizeId,sizeML',
+            'PUnit:unitId,unitName',
+            'SUnit:unitId,unitName'
+        ])
+            ->where('trn_global_item_detail.gItemId', $gItemId)
+            ->where('trn_global_item_detail.isVisible', 1)
+            ->whereHas('myItems', function ($q) use ($hotelId) {
+                $q->where('hotelId', $hotelId)->where('isVisible', 1);
+            })
+            ->join('trn_sizes as s', 'trn_global_item_detail.sizeId', '=', 's.sizeId')
+            ->orderByRaw("CAST(SUBSTRING(s.sizeML, 1, LOCATE(' ', s.sizeML) - 1) AS UNSIGNED) ASC")
+            ->select('trn_global_item_detail.*')
+            ->get();
 
 
 
+
+        // dd($gItemDetails);
+
+
+        foreach ($gItemDetails as $detail) {
+            // $relation = $detail->Relation;
+            $relation = $detail->relation > 0 ? $detail->relation : 1;
+
+            $myItem = $detail->myItems()
+                ->where('hotelId', $hotelId)
+                ->where('isVisible', 1)
+                ->first();
+
+            $initialStock = $myItem->initialStock ?? 0;
+            $saleRate = $myItem->saleRate ?? 0;
+
+            // Purchases till selected date
+            $purchases = PurchaseDetail::query()
+                ->select(DB::raw("SUM(qty) as totalQty"))
+                ->join('trn_purchase as P', 'P.pId', '=', 'trn_purchase_details.pId')
+                ->where('trn_purchase_details.giDetailId', $detail->giDetailId)
+                ->where('trn_purchase_details.hotelId', $hotelId)
+                ->where('trn_purchase_details.isVisible', 1)
+                ->whereDate('P.tpDate', '<=', $selectedDate)
+                ->first();
+
+            $totalPurchaseQty = $purchases->totalQty ?? 0;
+            $totalPurchaseInPeg = StockHelper::bottleToPeg($totalPurchaseQty, $relation);
+            $totalPurchaseBottle = StockHelper::pegToBottle($totalPurchaseInPeg, $relation);
+
+            // Sales till selected date
+            $sales = SaleDetail::query()
+                ->select(DB::raw("SUM(freeQty) as totalFree, SUM(saleQty) as totalSale"))
+                ->join('trn_sale as S', 'S.sId', '=', 'trn_sale_details.sId')
+                ->where('trn_sale_details.giDetailId', $detail->giDetailId)
+                ->where('trn_sale_details.hotelId', $hotelId)
+                ->where('trn_sale_details.isVisible', 1)
+                ->whereDate('S.date', '<=', $selectedDate)
+                ->first();
+
+            $totalFreeQty = $sales->totalFree ?? 0;
+            $totalSaleQty = $sales->totalSale ?? 0;
+
+            $totalSaleInPeg = StockHelper::bottleToPeg($totalFreeQty + $totalSaleQty, $relation);
+            $totalSaleBottle = StockHelper::pegToBottle($totalSaleInPeg, $relation);
+
+            // Opening stock
+            $initialStockPeg = StockHelper::bottleToPeg($initialStock, $relation);
+            $openingStockPeg = ($initialStockPeg + $totalPurchaseInPeg) - $totalSaleInPeg;
+            $openingStockBottle = StockHelper::pegToBottle(round($openingStockPeg), $relation);
+
+
+            // dd($detail->PUnit->unitName);
+
+            $detailData = [
+                'GI_Detail_Id' => $detail->giDetailId,
+                'Size_Id' => $detail->sizeId,
+                'Size_Name' => $detail->sizeML,
+                'Purchase_Unit_Name' => $detail->PUnit->unitName ?? null,
+                'Sale_Unit_Name' => $detail->SUnit->unitName ?? null,
+                'SaleRate' => $saleRate,
+                'Initial_Stock' => $initialStock,
+                'Relation' => $relation,
+                'totalP' => $totalPurchaseBottle,
+                'totalS' => $totalSaleBottle,
+                'Stock' => $openingStockBottle
+            ];
+
+            $gItemData['GItemDetails'][] = $detailData;
+
+            $response["data"][] = [
+                'id' => $gItem->gItemId,
+                'name' => $gItem->gItemName,
+                'type' => $gItem->typeId,
+                'typeName' => $gItem->type->typeName ?? null,
+                'gid' => $detail->giDetailId,
+                'sid' => $detail->sizeId,
+                'runit' => $detail->PUnit->unitName ?? null,
+                'iunit' => $detail->SUnit->unitName ?? null,
+                'irate' => $saleRate,
+                'Initial_Stock' => $initialStock,
+                'Relation' => $relation,
+                'stock' => $openingStockBottle,
+                'cstock' => $openingStockBottle,
+            ];
+        }
+
+        $response["GItem"][] = $gItemData;
+
+        return response()->json($response["data"]);
+    }
+
+
+
+
+    public function showHistory(Request $request)
+    {
+        $hotelId = session('hotelId');
+        $mId = $request->query('m_id');
+        $mSid = $request->query('m_sid');
+        $date = $request->query('date') ? Carbon::parse($request->query('date')) : Carbon::now();
+
+        $response = ['Details' => []];
+
+        $itemDetail = GlobalItemDetail::with(['Size', 'PUnit', 'SUnit', 'MyItems', 'GlobalItem'])
+            ->where('gItemId', $mId)
+            ->where('sizeId', $mSid)
+            ->where('isVisible', 1)
+            ->first();
+
+        if (!$itemDetail) {
+            // return response()->json(['success' => false, 'message' => 'Item not found']);
+            return view('sale.history');
+        }
+
+        $relation = $itemDetail->relation ?? 1;
+        $giDetailId = $itemDetail->giDetailId;
+
+        // dd($itemDetail);
+
+
+
+        $myItem = $itemDetail->MyItems->first();
+        $initialStock = $myItem->initialStock ?? 0;
+
+
+
+        // Purchase Details
+        $purchaseDetails = PurchaseDetail::with('purchase')
+            ->where('giDetailId', $giDetailId)
+            ->where('hotelId', $hotelId)
+            ->where('isVisible', 1)
+            ->whereHas('purchase', function ($q) use ($date) {
+                $q->whereDate('tpDate', '<=', $date);
+            })
+            ->get();
+
+        $totalP = 0;
+        $PDetails = [];
+        foreach ($purchaseDetails as $pd) {
+            $qtyPeg = StockHelper::bottleToPeg($pd->qty, $relation);
+            $totalP += $qtyPeg;
+
+            $PDetails[] = (object) [
+                'P_Id' => $pd->pId,
+                'PD_Id' => $pd->pdId,
+                'TP_Date' => $pd->purchase->tpDate ?? null,
+                'TP_No' => $pd->purchase->tpNo ?? null,
+                'Supplier' => $pd->purchase->supplier ?? null,
+                'Rate' => $pd->rate,
+                'Qty' => $pd->qty,
+            ];
+        }
+
+        // Sale Details
+        $saleDetails = SaleDetail::where('giDetailId', $giDetailId)
+            ->where('hotelId', $hotelId)
+            ->where('isVisible', 1)
+            ->whereDate('Date', '<=', $date)
+            ->get();
+
+        $totalS = 0;
+        $totalFreeQty = 0;
+        $totalSaleQty = 0;
+
+
+
+
+        $SDetails = [];
+
+        foreach ($saleDetails as $sd) {
+            $freePeg = StockHelper::bottleToPeg($sd->freeQty, $relation);
+            $salePeg = StockHelper::bottleToPeg($sd->saleQty, $relation);
+
+            $totalS += $salePeg;
+            $totalFreeQty += $freePeg;
+            $totalSaleQty += $salePeg;
+
+            $SDetails[] = (object) [
+                'Sale_Id' => $sd->saleId,
+                'S_Id' => $sd->sId,
+                'Size_Id' => $sd->sizeId,
+                'FreeQty' => $sd->freeQty,
+                'SaleQty' => $sd->saleQty,
+                'Amount' => $sd->amount,
+                'SaleRate' => $sd->saleRate,
+                'Date' => $sd->date,
+                'Hotel_Id' => $sd->hotelId,
+            ];
+        }
+
+        $totalPurchaseBottle = StockHelper::pegToBottle($totalP, $relation);
+        $totalSaleBottle = StockHelper::pegToBottle($totalS, $relation);
+        $initialStockPeg = StockHelper::bottleToPeg($initialStock, $relation);
+        $totalPurchasePeg = StockHelper::bottleToPeg($totalPurchaseBottle, $relation);
+        $totalSalePeg = StockHelper::bottleToPeg($totalSaleBottle, $relation);
+
+        $openingStockPeg = ($totalPurchasePeg + $initialStockPeg) - $totalSalePeg;
+        $openingStock = StockHelper::pegToBottle(round($openingStockPeg), $relation);
+
+        $data = (object) [
+            'giDetailId' => $itemDetail->giDetailId,
+            'gItemName' => $itemDetail->GlobalItem->gItemName,
+            'sizeName' => $itemDetail->size->sizeML,
+            'PU_Name' => $itemDetail->PUnit->unitName,
+            'SU_Name' => $itemDetail->SUnit->unitName,
+            'Initial_Stock' => $initialStock,
+            'Relation' => $itemDetail->relation,
+            'Opening_Stock' => $openingStock,
+            'totalPurchaseBottle' => $totalPurchaseBottle,
+            'totalSaleBottle' => $totalSaleBottle,
+            'totalFreeQty' => $totalFreeQty,
+            'totalSaleQty' => $totalSaleQty,
+            'totalS' => $totalS,
+        ];
+
+        return view('sale.history', compact('data', 'PDetails', 'SDetails'));
+    }
 }
