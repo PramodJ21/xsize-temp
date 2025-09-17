@@ -1,7 +1,7 @@
 @extends('layouts.app') {{-- Make sure this includes Bootstrap --}}
 
 @section('customCss')
-    <link rel="stylesheet" href="{{ asset('assets/libs/Purchase_files/jquery-ui.min.css')}} " />
+    <link rel="stylesheet" href="{{ asset('assets/libs/Sale_files/jquery-ui.min.css')}} " />
     <style>
         .ui-datepicker .ui-state-highlight {
             border: 1px solid #5d87ff !important;
@@ -76,8 +76,9 @@
                                         </select>
                                         <input type="text" id="findstr" class="form-control border-primary"
                                             placeholder="Enter Name or Id" aria-label="Recipient's username"
-                                            aria-describedby="basic-addon2" name="q" value="{{ request('q') }}">
-                                        <button class="btn btn-outline-primary text-primary font-medium"
+                                            aria-describedby="basic-addon2" name="q" value="{{ request('q') }}"
+                                            autocomplete="off">
+                                        <button class=" btn btn-outline-primary text-primary font-medium"
                                             type="submit">Search</button>
                                         <a href="{{ route('purchase') }}"
                                             class="btn btn-outline-warning text-warning font-medium" type="button">Clear</a>

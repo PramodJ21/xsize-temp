@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Sale extends Model
 {
     use HasFactory;
-    protected $table = 'trn_purchase_details';
+    protected $table = 'trn_sale';
     protected $primaryKey = 'sId';
     protected $fillable = [
         'hotelId',

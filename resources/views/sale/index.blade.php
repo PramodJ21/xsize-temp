@@ -1,92 +1,235 @@
 @extends('layouts.app')
 
+@section('customCss')
+    <link rel="stylesheet" href="{{ asset('assets/libs/sale_files/jquery-ui.min.css')}} " />
+    <style>
+        .ui-datepicker .ui-state-highlight {
+            border: 1px solid #5d87ff !important;
+            background: #cce0ff !important;
+            color: #000 !important;
+            height: auto !important;
+            margin-bottom: 0 !important;
+            border-radius: 0% !important;
+            box-shadow: none !important;
+            animation: none !important;
+        }
+
+        div.ui-datepicker {
+            z-index: 1200 !important;
+        }
+    </style>
+@endsection
+
 @section('content')
     <div class="container-fluid px-5 " style="max-width: -webkit-fill-available;">
         <div class="row">
             <div class="card bg-info-subtle shadow-none position-relative overflow-hidden mb-4">
                 <div class="card-body px-4 py-3">
-                    <div class="row align-items-center">
+                    <div class="d-flex align-items-center justify-content-between">
                         <div class="col-3">
                             <h4 class="fw-semibold mb-0">Sale</h4>
                         </div>
-                        <div class="col-6">
-                            <form class="d-flex" role="search">
-                                <input class="form-control me-2 border-dark" type="search" placeholder="Enter Name Or Id"
-                                    aria-label="Search" />
-                                <button class="btn btn-outline-success" type="submit">Search</button>
-                            </form>
-                        </div>
-                        <div class="col-3">
-                            <div class="text-center">
-                                <a class="btn btn-primary" href="{{ route('sale.create') }}"><i class="ti ti-plus"></i> Add
-                                    Sale</a>
+                        <div class=" d-flex justify-self-end justify-content-between">
+                            <div> {{-- <span class="ms-3 fs-6"><a href="print_sale_list.php"><i
+                                            class="fa-solid fa-file-arrow-down text-dark"></i></a></span>--}}
+
+                                <a href="javascript:void(0)" class="btn btn-info font-medium me-2" type="button"><i
+                                        class="fa-solid fa-file-arrow-down  fs-6"></i></a>
                             </div>
+                            <div class="text-end"><a type="button" class="btn btn-outline-primary"
+                                    href="{{ route('sale.create') }}"><i class="ti ti-plus"></i>Add Sale</a></div>
                         </div>
                     </div>
                 </div>
             </div>
             @if(session('success'))
                 <div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
-                    <strong>{{ session('success') }}</strong>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            @endif
+                    <strong>{{ session('success') }}</strong><button type="button" class="btn-close" data-bs-dismiss="alert"
+                        aria-label="Close"></button>
+            </div>@endif
             @if(session('error'))
                 <div class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
-                    <strong>{{ session('error') }}</strong>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            @endif
+                    <strong>{{ session('error') }}</strong><button type="button" class="btn-close" data-bs-dismiss="alert"
+                        aria-label="Close"></button>
+            </div>@endif
             @if($errors->any())
                 <div class="alert alert-danger alert-dismissible fade show">
                     <ul class="mb-0">
                         @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        <li>{{ $error }}</li>@endforeach
+                    </ul><button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             @endif
             <div class="product-list">
                 <div class="card">
                     <div class="card-body p-3">
+                        <div class="d-flex justify-content-end mb-3">
+                            <div class="col-4">
+                                <form class="d-flex mb-3" role="search" method="GET" action="{{ route('sale') }}">
+                                    <div class="input-group">
+                                        <select class="form-select mx-1 border-primary" id="field" name="field"
+                                            onchange="focusFindStr()">
+                                            <option value="sId">ID</option>
+                                            <option value="date">Date</option>
+                                        </select>
+                                        <input type="text" id="findstr" class="form-control border-primary"
+                                            placeholder="Enter Name or Id" aria-label="Recipient's username"
+                                            aria-describedby="basic-addon2" name="q" value="{{ request('q') }}"
+                                            autocomplete="off">
+                                        <button class="btn btn-outline-primary text-primary font-medium"
+                                            type="submit">Search</button>
+                                        <a href="{{ route('sale') }}"
+                                            class="btn btn-outline-warning text-warning font-medium" type="button">Clear</a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
                         <table class="table align-middle text-nowrap mb-0 text-center">
-                            <thead>
+                            <thead class="text-center">
                                 <tr class="table-primary">
                                     <th scope="col">Sr.No</th>
                                     <th scope="col">ID</th>
-                                    <th scope="col">Date</th>
-                                    <th scope="col">Created</th>
+                                    <th scope="col">TP No</th>
+                                    <th scope="col">TP Date</th>
+                                    <th scope="col">Supplier</th>
+                                    <th scope="col">Created At</th>
                                     <th scope="col">Modified</th>
+                                    <th scope="col">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="productRow">
-                                    <td class="text-center">
-                                        <h6 class="fw-semibold mb-0">1</h6>
-                                    </td>
-                                    <td class="text-center">
-                                        <a href="{{ route('sale.view') }}">
-                                            <h6 class="fw-semibold mb-0">45123</h6>
-                                        </a>
-                                    </td>
-                                    <td class="text-center">
-                                        <p class="mb-0 fw-normal">12-21-25</p>
-                                    </td>
-                                    <td class="text-center">
-                                        <p class="mb-0 fw-normal">23-24-25</p>
-                                    </td>
-                                    <td class="text-center">
-                                        <p class="mb-0 fw-normal">Indian</p>
-                                    </td>
-                                <tr>
-                                    <td colspan="8"> No Data Found !</td>
-                                </tr>
+                                @if ($sale->isNotEmpty())
+                                    @foreach ($sale as $key => $item)
+                                        <tr class="userRow">
+                                            <td class="text-center">
+                                                <h6 class="fw-semibold mb-0">
+                                                    {{ ($sale->currentPage() - 1) * $sale->perPage() + $key + 1 }}
+                                                </h6>
+                                            </td>
+                                            <td class="text-center">
+                                                <a href="{{ route('sale.edit', $item->sId) }}">
+                                                    <h6 class=" fw-semibold mb-0">#{{ $item->sId }} </h6>
+                                                </a>
+                                            </td>
+                                            <td class="text-center">
+                                                <h6 class="fw-semibold mb-0 ">{{ $item->tpNo }}</h6>
+                                            </td>
+                                            <td class="text-center">
+                                                <h6 class="fw-semibold mb-0 ">
+                                                    {{ \Carbon\Carbon::parse($item->tpDate)->format('d-M-Y') }}
+                                                </h6>
+                                            </td>
+                                            <td class="text-center">
+                                                <p class="mb-0 fw-normal">{{ $item->Supplier->name }}</p>
+                                            </td>
+                                            <td class="text-center">
+                                                <p class="mb-0 fw-normal">
+                                                    {{ \Carbon\Carbon::parse($item->created_at)->format('d-M-Y') }}
+                                                </p>
+                                            </td>
+                                            <td class="text-center">
+                                                <p class="mb-0 fw-normal">{{ $item->ModifyBy->name }}</p>
+                                            </td>
+                                            <td class="text-center">
+                                                <a class="btn btn-primary btn-sm me-2"
+                                                    href="{{ route('sale.edit', $item->sId) }}"><i class="fa-solid fa-pen"></i>
+                                                </a>
+                                                <button class="btn btn-outline-danger btn-sm sa-confirm" data-id="{{ $item->sId }}"
+                                                    data-name="{{ $item->tpNo }}"><i class="fa-solid fa-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                @else
+                                    <tr>
+                                        <td colspan="8">No Data Found !</td>
+                                    </tr>
+                                @endif
                             </tbody>
                         </table>
+                    </div>
+                    <div class="card-footer text-body-secondary pb-0">
+                        {{ $sale->links() }}
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+</div>@endsection
+
+@section('customJs')
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script>function focusFindStr() {
+            var ddvalue = document.getElementById('field').value;
+            var findstr = document.getElementById('findstr');
+            if (!findstr) return;
+
+            if (ddvalue.toLowerCase() === 'date') {
+                $(findstr).val('');
+                $(findstr).datepicker({
+                    maxDate: new Date(),
+                    dateFormat: "dd-M-yy",
+                    language: "en",
+                    autoClose: true,
+                });
+            }
+
+            else {
+                $(findstr).val('');
+                if ($(findstr).data('datepicker')) {
+                    $(findstr).datepicker('destroy');
+                }
+            }
+
+            setTimeout(function () {
+                findstr.focus();
+                findstr.value = '';
+            }, 10);
+        }
+
+
+
+
+        $(document).on("click", ".sa-confirm", function () {
+            const Id = $(this).data("id");
+            const Name = $(this).data("name");
+
+            Swal.fire({
+                title: "Are you sure?",
+                text: `You want to delete '${Name}' Item !`,
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Yes, delete it!",
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: "{{ route('sale.delete') }}",
+                        type: "POST",
+                        dataType: "json",
+                        data: {
+                            id: Id,
+                        },
+                        success: function (response) {
+                            if (response.success) {
+                                Swal.fire("Deleted!", response.message, "success").then(() => {
+                                    $(`.sa-confirm[data-id='${Id}']`).closest(".userRow").remove();
+                                    setTimeout(function () {
+                                        location.reload();
+                                    }, 1000);
+                                });
+                            }
+                            else {
+                                Swal.fire("Error!", "Something went wrong. Please try again.", "error");
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            Swal.fire("Error!", "Something went wrong. Please try again.", "error");
+                            console.error("AJAX Error:", error);
+                        },
+                    });
+                }
+            });
+        });
+    </script>
 @endsection
