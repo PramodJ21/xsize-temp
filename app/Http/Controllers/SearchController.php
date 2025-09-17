@@ -64,7 +64,7 @@ class SearchController extends Controller
                 // Total Purchase from PurchaseDetail table
                 $totalPurchase = PurchaseDetail::join('trn_purchase as P', 'P.pId', '=', 'trn_purchase_details.pId')
                     ->where('trn_purchase_details.hotelId', $hotelId)
-                    ->where('trn_purchase_details.isVisible', 'Y')
+                    ->where('trn_purchase_details.isVisible', 1)
                     ->whereDate('P.tpDate', '<=', $selectedDate)
                     ->where('trn_purchase_details.giDetailId', $giDetailId)
                     ->sum('trn_purchase_details.qty');
@@ -72,7 +72,7 @@ class SearchController extends Controller
                 // Total Sale from SaleDetail table
                 $saleData = SaleDetail::join('trn_sale as S', 'S.sId', '=', 'trn_sale_details.sId')
                     ->where('trn_sale_details.hotelId', $hotelId)
-                    ->where('trn_sale_details.isVisible', 'Y')
+                    ->where('trn_sale_details.isVisible', 1)
                     ->whereDate('trn_sale_details.Date', '<=', $selectedDate)
                     ->where('trn_sale_details.giDetailId', $giDetailId)
                     ->selectRaw('SUM(trn_sale_details.saleQty) as totalSale, SUM(trn_sale_details.freeQty) as totalFree')

@@ -11,9 +11,6 @@ use Illuminate\Http\Request;
 
 class PurchaseController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request)
     {
         $query = Purchase::forHotel()->where('isVisible', 1);
@@ -40,9 +37,6 @@ class PurchaseController extends Controller
         return view('purchase.index', compact('pur', 'field', 'search'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         $user = auth()->user();
@@ -61,9 +55,6 @@ class PurchaseController extends Controller
         return view('purchase.create', compact('editDates', 'lastPurchaseDate'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         // dd($request->all());
@@ -138,14 +129,14 @@ class PurchaseController extends Controller
 
             if (!is_null($insert) && $insert == 1) {
                 $details = GlobalItemDetail::where('gItemId', $gItemId)
-                    ->where('isVisible', 'Y')
+                    ->where('isVisible', 1)
                     ->pluck('giDetailId');
 
                 foreach ($details as $giDetailId1) {
                     $exists = MyItem::where('gItemId', $gItemId)
                         ->where('giDetailId', $giDetailId1)
                         ->where('hotelId', $hotelId)
-                        ->where('isVisible', 'Y')
+                        ->where('isVisible', 1)
                         ->exists();
 
                     if (!$exists) {
@@ -168,17 +159,6 @@ class PurchaseController extends Controller
 
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Purchase $purchase)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit($id)
     {
         $pId = $id;
@@ -208,19 +188,106 @@ class PurchaseController extends Controller
         ));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Purchase $purchase)
+    public function update(Request $request, $id)
     {
-        dd($request->all());
+        $request->validate([
+            'totitem' => 'required|integer',
+            'gr_date' => 'required|date',
+            'gr_tpno' => 'required|string',
+            's_coname' => 'required|string',
+            'Supp_Id' => 'required|string',
+            'totamt' => 'required|numeric',
+            'dataStr' => 'required|array',
+        ]);
+
+        $hotelId = session('hotelId');
+        $RowCount = $request->totitem;
+        $TP_Date = date('Y-m-d', strtotime($request->gr_date));
+        $TP_No = $request->gr_tpno;
+        $Supplier = $request->Supp_Id;
+        $Amount = $request->totamt;
+        $dataStr = $request->dataStr;
+        $userId = auth()->id();
+
+        $purchase = Purchase::findOrFail($id);
+        $purchase->update([
+            'tpDate' => $TP_Date,
+            'tpNo' => $TP_No,
+            'supplierId' => $Supplier,
+            'modifyBy' => $userId,
+            'amount' => $Amount,
+            'hotelId' => $hotelId,
+        ]);
+
+        PurchaseDetail::where('pId', $purchase->pId)
+            ->where('hotelId', $hotelId)
+            ->update(['isVisible' => 0]);
+
+        for ($i = 0; $i < $RowCount; $i++) {
+            $data = explode(':', $dataStr[$i]);
+
+            $giDetailId = $data[0];
+            $Batch = $data[2];
+            $Mfg = $data[3];
+            $Rate = $data[4];
+            $Qty = $data[5];
+            $insert = $data[7] ?? null;
+            $gItemId = $data[8] ?? null;
+
+            PurchaseDetail::create([
+                'pId' => $purchase->pId,
+                'giDetailId' => $giDetailId,
+                'batch' => $Batch,
+                'mfg' => $Mfg,
+                'rate' => $Rate,
+                'qty' => $Qty,
+                'hotelId' => $hotelId,
+                'modifyBy' => $userId,
+                'isVisible' => 1,
+            ]);
+
+            if (!is_null($insert) && $insert == 1) {
+                $details = GlobalItemDetail::where('gItemId', $gItemId)
+                    ->where('isVisible', 1)
+                    ->pluck('giDetailId');
+
+                foreach ($details as $giDetailId1) {
+                    $exists = MyItem::where('gItemId', $gItemId)
+                        ->where('giDetailId', $giDetailId1)
+                        ->where('hotelId', $hotelId)
+                        ->where('isVisible', 1)
+                        ->exists();
+
+                    if (!$exists) {
+                        MyItem::insert([
+                            'gItemId' => $gItemId,
+                            'giDetailId' => $giDetailId1,
+                            'hotelId' => $hotelId,
+                            'purchaseRate' => 0,
+                            'saleRate' => 0,
+                            'initialStock' => 0,
+                            'modifyBy' => $userId,
+                        ]);
+                    }
+                }
+            }
+        }
+        return redirect()->route('purchase')
+            ->with("success", "Purchase updated successfully!");
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Purchase $purchase)
+    public function delete(Request $request)
     {
-        //
+        $purchase = Purchase::where('pId', $request->id)->first();
+
+        if (!$purchase) {
+            return response()->json(['success' => false, 'errors' => 'Item not found']);
+        }
+        $purchase->isVisible = 0;
+        $purchase->save();
+        PurchaseDetail::where('pId', $request->id)
+            ->update(['isVisible' => 0]);
+
+        return response()->json(['success' => true, 'message' => 'Item deleted successfully']);
     }
 }

@@ -74,8 +74,9 @@
                         <div class="page-title-box d-flex align-items-center justify-content-between">
                             <h4 class="mb-2">Edit Purchase Entry</h4>
                         </div>
-                        <form id="mainform" name="mainform" method="post" action="{{ route('purchase.edit', $pId) }}"
+                        <form id="mainform" name="mainform" method="post" action="{{ route('purchase.update', $pId) }}"
                             enctype="multipart/form-data" onsubmit="return (checkData()==&#39;pass&#39;);">
+                            @method('PUT')
                             @csrf
                             <div class="row ">
                                 <div class="col-md-6">
@@ -265,6 +266,15 @@
                                 </div>
                             </div>
                             <div id="postdata">&nbsp;</div>
+                            <input type="hidden" id="today" name="today" value="{{ now() }}">
+                            <input type="hidden" id="dryday" name="dryday" value="">
+                            <input type="hidden" id="usrid" name="usrid" value="{{ auth()->user()->id }}">
+                            <input type="hidden" id="data4company" name="data4company" value="">
+                            <input type="hidden" id="" name="Hotel_Id" value="">
+                            <input type="hidden" id="lastPurchaseDate" name="lastPurchaseDate"
+                                value="{{ $lastPurchaseDate }}">
+                            <input type="hidden" id="finyear" name="finyear" value="24">
+                            <input type="hidden" id="QCO" name="QCO" value="pass">
                             {{-- model --}}
                             <div class="modal fade" id="myModal" data-bs-backdrop="static" data-bs-keyboard="false"
                                 tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true">
