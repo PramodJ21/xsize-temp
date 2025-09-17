@@ -270,7 +270,7 @@ class GlobalItemController extends Controller
 
     public function update(Request $request, string $id)
     {
-        dd($request->all());
+        // dd($request->all());
 
         // Validate basic inputs
         $validated = $request->validate([

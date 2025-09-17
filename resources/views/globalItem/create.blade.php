@@ -14,7 +14,7 @@
                         <div class="col-3">
                             <div class="text-end">
                                 <a href="{{ route('globalItem') }}" class="btn btn-info btn-sm">
-                                    Cancle
+                                    Cancel
                                 </a>
                                 <a href="javascript:void(0);" onclick="document.getElementById('globalItemForm').submit();"
                                     class="btn btn-success btn-sm">

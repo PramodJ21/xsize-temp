@@ -45,7 +45,7 @@ $(document).ready(function () {
                             }" /></div>
                         </td>
                         <td class="px-1">
-                            <div><input type="text" class="form-control form-control-sm onlyNumber" name="initialStock[]" value="${
+                            <div><input type="text" class="form-control form-control-sm onlyNumberDecimal" name="initialStock[]" value="${
                                 item.initialStock
                             }" /></div>
                         </td>
@@ -161,7 +161,7 @@ function fetchDetails(gitemId) {
                             <div><input type="text" class="form-control form-control-sm onlyNumberDecimal" name="saleRate[]" value="0.00" /></div>
                         </td>
                         <td class="px-1">
-                            <div><input type="text" class="form-control form-control-sm onlyNumber" name="initialStock[]" value="0" /></div>
+                            <div><input type="text" class="form-control form-control-sm onlyNumberDecimal" name="initialStock[]" value="0" /></div>
                         </td>
                         <td class="px-1 d-none">
                             <div><input type="text" class="form-control form-control-sm onlyNumber" name="giDetailId[]" value="${
