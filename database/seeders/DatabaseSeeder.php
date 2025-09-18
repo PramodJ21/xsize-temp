@@ -131,9 +131,5 @@ class DatabaseSeeder extends Seeder
         $this->call(GlobalItemSeeder::class);
         $this->call(GlobalItemDetailSeeder::class);
         $this->call(DryDaySeeder::class);
-
-
-
-
     }
 }

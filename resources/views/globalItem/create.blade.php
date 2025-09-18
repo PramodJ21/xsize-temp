@@ -114,6 +114,7 @@
                                             <td class="px-1">
                                                 <div class="">
                                                     <input type="text" class="form-control form-control-sm" id="code"
+                                                    oninput="this.value = this.value.toUpperCase()"
                                                         required />
                                                 </div>
                                             </td>
