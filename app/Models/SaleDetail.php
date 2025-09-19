@@ -18,7 +18,7 @@ class SaleDetail extends Model
         'gItemId',
         'giDetailId',
         'sizeId',
-        'Date',
+        'date',
         'freeQty',
         'saleQty',
         'amount',

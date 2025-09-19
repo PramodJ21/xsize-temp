@@ -201,7 +201,7 @@ Route::group(['middleware' => 'auth:admin'], function () {
 
     Route::post('/s-autocomplete', [SearchController::class, 's_autocomplete'])->name('sale.autocomplete');
     Route::get('/getItemStock', [SearchController::class, 'getItemStock'])->name('sale.getItemStock');
-    Route::post('/getEditSaleData', [SearchController::class, 'getSData'])->name('sale.getPData');
+    Route::post('/getEditSaleData', [SearchController::class, 'getSData'])->name('sale.getSData');
     Route::group(['prefix' => 'sale'], function () {
         Route::get('/index', [SaleController::class, 'index'])->name('sale');
         Route::get('/create', [SaleController::class, 'create'])->name('sale.create');

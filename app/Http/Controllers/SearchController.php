@@ -151,7 +151,6 @@ class SearchController extends Controller
         }
     }
 
-
     public function getDryday(Request $request)
     {
         $request->validate([
@@ -190,7 +189,6 @@ class SearchController extends Controller
         ]);
     }
 
-
     public function checkSales(Request $request)
     {
         $request->validate([
@@ -206,7 +204,6 @@ class SearchController extends Controller
             'success' => $exists
         ]);
     }
-
 
     public function getPData(Request $request)
     {
@@ -230,10 +227,6 @@ class SearchController extends Controller
                         'MyItems'
                     ]);
             },
-            // 'MyItem' => function ($q) use ($hotelId) {
-            //     $q->where('hotelId', $hotelId)
-            //         ->where('isVisible', 1);
-            // }
         ])
             ->where('pId', $pId)
             ->where('isVisible', 1)
@@ -421,6 +414,112 @@ class SearchController extends Controller
         $response["GItem"][] = $gItemData;
 
         return response()->json($response["data"]);
+    }
+
+    public function getSData(Request $request)
+    {
+        $sId = $request->input('sId');
+        $hotelId = session('hotelId');
+        $selectedDate = $request->input('gi_date')
+            ? Carbon::parse($request->input('gi_date'))->format('Y-m-d')
+            : Carbon::now()->format('Y-m-d');
+
+        $response = ["GItem" => []];
+
+        $saleDetails = SaleDetail::with([
+            'GIDetails' => function ($q) use ($hotelId) {
+                $q->where('isVisible', 1)
+                    ->with([
+                        'GlobalItem' => function ($q) {
+                            $q->where('isVisible', 1)->with('Type');
+                        },
+                        'SUnit',
+                        'PUnit',
+                        'Size',
+                        'MyItems' => function ($q) use ($hotelId) {
+                            $q->where('hotelId', $hotelId)
+                                ->where('isVisible', 1);
+                        }
+                    ]);
+            }
+        ])
+            ->where('sId', $sId)
+            ->where('isVisible', 1)
+            ->get();
+
+        foreach ($saleDetails as $sd) {
+            $gid = $sd->GIDetails;
+            if (!$gid)
+                continue;
+
+            $myItem = $gid->MyItems->firstWhere('hotelId', $hotelId);
+            $relation = (float) ($gid->relation ?? 0);
+            $initialStock = $myItem->opStock ?? 0;
+
+
+            $totalPurchase = PurchaseDetail::where('giDetailId', $gid->giDetailId)
+                ->whereHas('Purchase', function ($q) use ($selectedDate) {
+                    $q->where('tpDate', '<=', $selectedDate);
+                })
+                ->where('hotelId', $hotelId)
+                ->where('isVisible', 1)
+                ->sum('qty');
+
+            $totalPurchasePeg = StockHelper::bottleToPeg($totalPurchase, $relation);
+
+
+            $sales = SaleDetail::where('giDetailId', $gid->giDetailId)
+                ->where('hotelId', $hotelId)
+                ->where('isVisible', 1)
+                ->whereDate('date', '<=', $selectedDate)
+                ->get(['freeQty', 'saleQty']);
+
+            $totalSalePeg = 0;
+            foreach ($sales as $s) {
+                $freePeg = StockHelper::bottleToPeg($s->freeQty, $relation);
+                $salePeg = StockHelper::bottleToPeg($s->saleQty, $relation);
+                $totalSalePeg += ($freePeg + $salePeg);
+            }
+
+
+            $initialStockPeg = StockHelper::bottleToPeg($initialStock, $relation);
+            $openingStockPeg = ($totalPurchasePeg + $initialStockPeg) - $totalSalePeg;
+
+            $openingStock = $openingStockPeg > 0
+                ? StockHelper::pegtobottle(round($openingStockPeg), $relation)
+                : 0;
+
+
+            $GItem = [
+                'id' => $gid->gItemId,
+                'value' => $gid->GlobalItem->gItemName ?? '',
+                'type' => $gid->GlobalItem->typeId ?? null,
+                'typeName' => $gid->GlobalItem->Type->typeName ?? '',
+                'FreeQty' => $sd->freeQty,
+                'SaleQty' => $sd->saleQty,
+            ];
+
+            $extraArray = [];
+            $extraArray[] = implode(':', [
+                $gid->sizeId,
+                'bottle',
+                $gid->SUnit->unitName ?? '',
+                $gid->Size->sizeML ?? '',
+                $myItem->purchaseRate ?? 0,
+                $myItem->saleRate ?? 0,
+                '1.00',
+                $relation,
+                $openingStock,
+                $sd->giDetailId,
+                $sd->freeQty,
+                $sd->saleQty,
+            ]);
+
+            $GItem['extra'] = implode(',', $extraArray);
+            $response['GItem'][] = $GItem;
+        }
+
+        return response()->json($response['GItem']);
     }
 
 

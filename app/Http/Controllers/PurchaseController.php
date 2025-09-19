@@ -66,9 +66,10 @@ class PurchaseController extends Controller
             'Supp_Id' => 'required|string',
             'totamt' => 'required|numeric',
             'dataStr' => 'required|array',
+            'hotelId' => 'required|integer',
         ]);
 
-        $hotelId = session('hotelId');
+        $hotelId = $request->hotelId;
         $RowCount = $request->totitem;
         $TP_Date = date('Y-m-d', strtotime($request->gr_date));
         $TP_No = $request->gr_tpno;

@@ -49,7 +49,7 @@ class Sale extends Model
 
     public function ModifyBy()
     {
-        return $this->belongsTo(User::class, 'id', 'modifyBy');
+        return $this->belongsTo(User::class, 'modifyBy', 'id');
     }
 
 }

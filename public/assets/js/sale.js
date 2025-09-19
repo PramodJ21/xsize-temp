@@ -11,19 +11,17 @@ $(document).ready(function () {
 $(document).ready(function () {
     if ($("#entry_type").val() === "edit") {
         gi_date = $("#gi_date").val();
-        saleID = $("#saleID").val();
+        saleID = $("#gr_id").val();
         // console.log(gi_date, saleID);
         $.ajax({
             url: "/getEditSaleData",
             type: "post",
             data: {
-                sale_Id: saleID,
+                sId: saleID,
                 gi_date: gi_date,
             },
             dataType: "json",
             success: function (response) {
-                // console.log(response);
-
                 if (response && response.length > 0) {
                     response.forEach((item, index) => {
                         // console.log(item);
@@ -42,13 +40,10 @@ $(document).ready(function () {
                         let sqty = parseFloat(pieces[11]) || 0;
                         let gid = parseInt(pieces[9]);
 
+                        // console.log(fqty, sqty, gid);
+
                         const total_qty = fqty + sqty;
                         const total = rate * total_qty;
-
-                        // console.log((total_qty, "=", fqty, "+", sqty));
-                        // console.log(total);
-
-                        // if (total_qty <= 0 || total_qty > stock) return;
 
                         const row = `
                           <tr onClick='fillValue(this);'>
@@ -139,7 +134,7 @@ $(document).on("focus", ".date-picker", function (e) {
                     },
                     dataType: "json",
                     success: function (res) {
-                        console.log(res);
+                        // console.log(res);
                         if (res.success && res.DryDays.length > 0) {
                             const dryDay = res.DryDays[0];
                             const eventName = dryDay.Event_Name;
@@ -216,7 +211,7 @@ $(document).on("focus", ".date-picker", function (e) {
 
 $(document).on("focus", ".autocomplete", function (e) {
     var date = $("#gi_date").val() != "" ? $("#gi_date").val() : "";
-    console.log(date);
+    // console.log(date);
     $("#m_name")
         .autocomplete({
             minLength: 2,
@@ -236,7 +231,7 @@ $(document).on("focus", ".autocomplete", function (e) {
                     },
                     success: function (data) {
                         response(data.GItem);
-                        console.log(data.GItem);
+                        // console.log(data.GItem);
                     },
                     error: function (xhr, status, error) {
                         console.log("AJAX request failed: ", status, error);
@@ -1594,9 +1589,7 @@ $(document).on(
     }
 );
 
-
 function PopupCenter(url, title, w, h) {
-    // Fixes dual-screen position                             Most browsers      Firefox
     const dualScreenLeft =
         window.screenLeft !== undefined ? window.screenLeft : screen.left;
     const dualScreenTop =
@@ -1632,4 +1625,3 @@ function PopupCenter(url, title, w, h) {
     if (window.focus) newWindow.focus();
     return newWindow;
 }
-

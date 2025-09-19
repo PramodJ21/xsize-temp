@@ -88,7 +88,7 @@ function loadItem(input) {
                     dataType: "json",
                     success: function (res) {
                         response(res.data);
-                        // console.log(res.data);
+                        console.log(res.data);
                     },
                     error: function () {
                         alert("Failed to fetch Item!");

@@ -78,8 +78,14 @@ class DatabaseSeeder extends Seeder
         // 3. Create Permissions
         $permissions = [
             'manage users',
-            'edit posts',
-            'view dashboard'
+            'view size',
+            'view case',
+            'view type',
+            'view quality',
+            'view unit',
+            'view Brand',
+            'view dd',
+            'view State',
         ];
 
         foreach ($permissions as $permissionName) {
@@ -90,11 +96,12 @@ class DatabaseSeeder extends Seeder
         }
 
         // 4. Assign Permissions to Roles
-        $superAdminRole->syncPermissions(Permission::all());
+        // $superAdminRole->syncPermissions(Permission::all());
+        $adminRole->syncPermissions(Permission::all());
 
-        $adminRole->syncPermissions(
-            Permission::whereIn('name', ['manage users', 'view dashboard'])->get()
-        );
+        // $adminRole->syncPermissions(
+        //     Permission::whereIn('name', ['manage users', 'view dashboard'])->get()
+        // );
 
         $userRole->syncPermissions(
             Permission::where('name', 'view dashboard')->first()

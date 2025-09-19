@@ -273,7 +273,7 @@
                             <input type="hidden" id="dryday" name="dryday" value="">
                             <input type="hidden" id="usrid" name="usrid" value="{{ auth()->user()->id }}">
                             <input type="hidden" id="data4company" name="data4company" value="">
-                            <input type="hidden" id="" name="Hotel_Id" value="">
+                            <input type="hidden" id="hotelId" name="hotelId" value="{{ session('hotelId') }}">
                             <input type="hidden" id="lastPurchaseDate" name="lastPurchaseDate"
                                 value="{{ $lastPurchaseDate }}">
                             <input type="hidden" id="finyear" name="finyear" value="24">

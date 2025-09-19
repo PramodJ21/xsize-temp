@@ -16,7 +16,7 @@ return new class extends Migration {
             $table->unsignedBigInteger('hotelId')->nullable();
             $table->unsignedBigInteger('giDetailId')->nullable();
             $table->unsignedBigInteger('sizeId')->nullable();
-            $table->date('Date')->nullable();
+            $table->date('date')->nullable();
             $table->decimal('freeQty', 10, 2)->nullable();
             $table->decimal('saleQty', 10, 2)->nullable();
             $table->decimal('amount', 10, 2)->nullable();

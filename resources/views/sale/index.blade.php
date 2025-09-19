@@ -89,9 +89,7 @@
                                 <tr class="table-primary">
                                     <th scope="col">Sr.No</th>
                                     <th scope="col">ID</th>
-                                    <th scope="col">TP No</th>
-                                    <th scope="col">TP Date</th>
-                                    <th scope="col">Supplier</th>
+                                    <th scope="col">Date</th>
                                     <th scope="col">Created At</th>
                                     <th scope="col">Modified</th>
                                     <th scope="col">Action</th>
@@ -111,16 +109,15 @@
                                                     <h6 class=" fw-semibold mb-0">#{{ $item->sId }} </h6>
                                                 </a>
                                             </td>
+                                            {{--
                                             <td class="text-center">
                                                 <h6 class="fw-semibold mb-0 ">{{ $item->tpNo }}</h6>
                                             </td>
+                                            --}}
                                             <td class="text-center">
                                                 <h6 class="fw-semibold mb-0 ">
-                                                    {{ \Carbon\Carbon::parse($item->tpDate)->format('d-M-Y') }}
+                                                    {{ \Carbon\Carbon::parse($item->date)->format('d-M-Y') }}
                                                 </h6>
-                                            </td>
-                                            <td class="text-center">
-                                                <p class="mb-0 fw-normal">{{ $item->Supplier->name }}</p>
                                             </td>
                                             <td class="text-center">
                                                 <p class="mb-0 fw-normal">

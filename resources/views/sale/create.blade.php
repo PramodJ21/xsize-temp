@@ -86,6 +86,16 @@
                         <form method="POST" action="{{ route('sale.store') }}" enctype="multipart/form-data" id="mainform"
                             name="mainform">
                             @csrf
+                            @if ($errors->any())
+                                <div class="alert alert-danger">
+                                    <ul class="mb-0">
+                                        @foreach ($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
+
                             <div class="row ">
                                 <div class="col-md-3">
                                     <div class=" d-flex justify-content-around align-items-center">
@@ -279,6 +289,7 @@
                             <input type="hidden" id="dryday" name="dryday" value="">
                             <input type="hidden" id="usrid" name="usrid" value="{{ auth()->user()->id }}">
                             <input type="hidden" id="data4company" name="data4company" value="257">
+                            <input type="hidden" id="hotelId" name="hotelId" value="{{ session('hotelId') }}">
                             <input type="hidden" id="entry_type" name="entry_type" value="new">
                             <input type="hidden" id="lastSaleDate" name="lastSaleDate" value="{{ $lastSaleDate }}">
                             <input type="hidden" id="QCO" name="QCO" value="">

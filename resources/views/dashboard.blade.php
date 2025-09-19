@@ -11,6 +11,19 @@
     <div class="container-fluid px-5 " style="max-width: -webkit-fill-available;">
         <div class="row">
             <div class="col-lg-12">
+                @if(session('hotelId') === null && auth()->user()->userType === 'admin')
+                    <div class="alert alert-warning alert-dismissible fade show d-flex align-items-center" role="alert">
+                        <i class="fa-solid fa-triangle-exclamation fs-8 mx-4"></i>
+                        <div>
+                            <strong>Oops!</strong> You don't have a hotel assigned yet.<br>
+                            Please <a href="{{ route('mgmt-hotels') }}" class="alert-link fw-bold">add a hotel</a> to continue
+                            managing
+                            items.
+                        </div>
+                    </div>
+                @endif
+
+
                 <div class="row">
                     <div class="col-lg-2 col-sm-4 ">
                         <div class="card">
@@ -66,7 +79,9 @@
                             <hr class="m-1">
                             --}}
                             <li class="bg-hover py-2 px-4  d-flex align-items-center  justify-content-center dropdown-item">
-                                <a href="{{ route('purchase') }}" class="">
+                                <a href="{{ session('hotelId') ? route('purchase') : 'javascript:void(0)' }}"
+                                    class="{{ session('hotelId') ? '' : 'disabled text-muted' }}"
+                                    style="{{ session('hotelId') ? '' : 'pointer-events: none; opacity: 0.6;' }}">
                                     <div class="w-75 d-inline-block v-middle">
                                         <h6 class="mb-1 fw-semibold">Purchase</h6>
                                     </div>
@@ -74,7 +89,9 @@
                             </li>
                             <hr class="m-1">
                             <li class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                <a href="{{ route('sale') }}" class="">
+                                <a href="{{ session('hotelId') ? route('sale') : 'javascript:void(0)' }}"
+                                    class="{{ session('hotelId') ? '' : 'disabled text-muted' }}"
+                                    style="{{ session('hotelId') ? '' : 'pointer-events: none; opacity: 0.6;' }}">
                                     <div class="w-75 d-inline-block v-middle">
                                         <h6 class="mb-1 fw-semibold">Sale</h6>
                                     </div>
@@ -283,19 +300,32 @@
                             </li>
                             <hr class="m-1">
                             <li class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
+                                {{--
                                 <a href="{{ route('myItem') }}" class="">
                                     <div class="w-75 d-inline-block v-middle">
                                         <h6 class="mb-1 fw-semibold">My Item List</h6>
                                     </div>
                                 </a>
+                                --}}
+                                <a href="{{ session('hotelId') ? route('myItem') : 'javascript:void(0)' }}"
+                                    class="{{ session('hotelId') ? '' : 'disabled text-muted' }}"
+                                    style="{{ session('hotelId') ? '' : 'pointer-events: none; opacity: 0.6;' }}">
+                                    <div class="w-75 d-inline-block v-middle">
+                                        <h6 class="mb-1 fw-semibold">My Item List</h6>
+                                    </div>
+                                </a>
                             </li>
+
                             <hr class="m-1">
                             <li class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                <a href="{{ route('changeCompany') }}" class="">
+                                <a href="{{ session('hotelId') ? route('changeCompany') : 'javascript:void(0)' }}"
+                                    class="{{ session('hotelId') ? '' : 'disabled text-muted' }}"
+                                    style="{{ session('hotelId') ? '' : 'pointer-events: none; opacity: 0.6;' }}">
                                     <div class="w-75 d-inline-block v-middle">
                                         <h6 class="mb-1 fw-semibold">Change Company</h6>
                                     </div>
                                 </a>
+
                             </li>
                             <hr class="m-1">
                             <li class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">

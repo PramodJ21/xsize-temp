@@ -13,7 +13,7 @@ return new class extends Migration {
         Schema::create('trn_my_item', function (Blueprint $table) {
             $table->id('myItemId');
             $table->unsignedBigInteger('adminId')->nullable();
-            $table->unsignedBigInteger('hotelId')->nullable(false);
+            $table->unsignedBigInteger('hotelId')->nullable();
             $table->unsignedBigInteger('gItemId')->nullable();
             $table->unsignedBigInteger('giDetailId')->nullable();
             $table->decimal('purchaseRate', 10, 2)->nullable();

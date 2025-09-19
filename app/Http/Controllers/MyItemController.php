@@ -62,6 +62,7 @@ class MyItemController extends Controller
 
     public function getItems(Request $request)
     {
+        $hotelId = session('hotelId');
         $query = GlobalItem::with(
             'Type',
             'Brand',
@@ -74,26 +75,33 @@ class MyItemController extends Controller
                 'qualityId',
             )
             ->where('isVisible', 1)
-            ->limit($request->limit)->get()->map(function ($item) {
-                return [
-                    'id' => $item->id,
-                    'value' => $item->value,
-                    'typeName' => $item->Type->typeName ?? null,
-                    'brandName' => $item->Brand->brandName ?? null,
-                    'qualityName' => $item->Quality->qualityName ?? null,
-                ];
+            ->whereDoesntHave('MyItems', function ($q) use ($hotelId) {
+                $q->where('hotelId', $hotelId)
+                    ->where('isVisible', 1);
             });
 
-        if ($request->filled('q')) {
+
+        if ($request->filled('term')) {
             $term = $request->term;
             $query->where(function ($qBuilder) use ($term) {
                 $qBuilder->where('gItemName', 'like', "%{$term}%")
                     ->orWhere('gItemId', $term);
             });
         }
+        $items = $query->limit($request->limit)->get()->map(function ($item) {
+            return [
+                'id' => $item->id,
+                'value' => $item->value,
+                'typeName' => $item->Type->typeName ?? null,
+                'brandName' => $item->Brand->brandName ?? null,
+                'qualityName' => $item->Quality->qualityName ?? null,
+            ];
+        });
+
+
         return response()->json([
             'success' => true,
-            'data' => $query,
+            'data' => $items,
             'message' => 'Data fetched successfully!'
         ]);
     }
