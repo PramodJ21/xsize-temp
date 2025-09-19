@@ -107,7 +107,7 @@ class GlobalItemController extends Controller
             $sizes = Size::where('sizeML', 'LIKE', '%' . $term . '%')
                 ->select('sizeId', 'sizeML as sizeName')
                 ->limit(10)
-                ->orderBy('sizeId', 'DESC')
+                ->orderBy('sizeML', 'DESC')
                 ->get();
 
             $data = $sizes->map(function ($size) {
@@ -270,7 +270,7 @@ class GlobalItemController extends Controller
 
     public function update(Request $request, string $id)
     {
-        dd($request->all());
+        // dd($request->all());
 
         // Validate basic inputs
         $validated = $request->validate([

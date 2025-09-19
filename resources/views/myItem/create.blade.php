@@ -20,7 +20,7 @@
                         <div class="col-3">
                             <div class="text-end">
                                 <a href="{{ route('myItem') }}" class="btn btn-info btn-sm">
-                                    Cancle
+                                    Cancel
                                 </a>
                                 <button type="submit" class="btn btn-success btn-sm" id="submit-Btn" form="myItemForm">
                                     Submit
@@ -111,8 +111,8 @@
                                             <th scope="col" class="text-nowrap">SCM Code</th>
                                             <th scope="col" class="text-nowrap">Size</th>
                                             <th scope="col" class="text-nowrap">Relation</th>
-                                            <th scope="col" class="text-nowrap">Purchase Unit</th>
-                                            <th scope="col" class="text-nowrap">Sale Unit</th>
+                                            <th scope="col" class="text-nowrap">Purchase Rate</th>
+                                            <th scope="col" class="text-nowrap">Sale Rate</th>
                                             <th scope="col" class="text-nowrap">Opening Stock</th>
                                             <th scope="col" class="text-nowrap">Action</th>
                                         </tr>

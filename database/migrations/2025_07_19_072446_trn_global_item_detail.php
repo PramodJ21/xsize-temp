@@ -15,7 +15,7 @@ return new class extends Migration {
             $table->unsignedInteger('gItemId')->nullable(false);
             $table->string('scmCode', 20)->nullable(false);
             $table->unsignedInteger('sizeId')->nullable(false);
-            $table->unsignedInteger('caseId');
+            $table->unsignedInteger('caseId')->nullable();
             $table->unsignedInteger('pUnitId')->nullable(false);
             $table->unsignedInteger('sUnitId')->nullable(false);
             $table->unsignedInteger('relation')->nullable(false);

@@ -135,10 +135,8 @@ class DatabaseSeeder extends Seeder
         $this->call(TrnHotelsSeeder::class);
         $this->call(PermissionsTableSeeder::class);
         $this->call(SizeSeeder::class);
+        $this->call(GlobalItemSeeder::class);
+        $this->call(GlobalItemDetailSeeder::class);
         $this->call(DryDaySeeder::class);
-
-
-
-
     }
 }

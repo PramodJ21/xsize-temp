@@ -29,9 +29,7 @@ class SizeSeeder extends Seeder
             ['sizeML' => '200'],
             ['sizeML' => '250'],
             ['sizeML' => '275'],
-            ['sizeML' => '280'],
             ['sizeML' => '300'],
-            ['sizeML' => '325'],
             ['sizeML' => '330'],
             ['sizeML' => '340'],
             ['sizeML' => '350'],
@@ -44,7 +42,6 @@ class SizeSeeder extends Seeder
             ['sizeML' => '700'],
             ['sizeML' => '720'],
             ['sizeML' => '750'],
-            ['sizeML' => '900'],
             ['sizeML' => '1000'],
             ['sizeML' => '1500'],
             ['sizeML' => '1750'],
@@ -61,6 +58,9 @@ class SizeSeeder extends Seeder
             ['sizeML' => '25000'],
             ['sizeML' => '30000'],
             ['sizeML' => '50000'],
+            ['sizeML' => '900'],
+            ['sizeML' => '280'],
+            ['sizeML' => '325'],
         ];
         Size::insert($sizes);
 
