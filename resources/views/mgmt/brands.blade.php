@@ -9,9 +9,9 @@
                         <h4 class="fw-semibold mb-0">Liquor Brand</h4>
                     </div>
                     <div class="col-3">
-                        <div class="text-center">
+                        <div class="text-center">                                @can(['edit brand'])
                             <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#Add"
-                                href="javascript:void(0)"><i class="ti ti-plus"></i> Add Liquor Brand </a>
+                                href="javascript:void(0)"><i class="ti ti-plus"></i> Add Liquor Brand </a>                                @endcan
                         </div>
                     </div>
                 </div>
@@ -48,7 +48,9 @@
                                 <th scope="col">Sr.No</th>
                                 <th scope="col">Brand</th>
                                 <th scope="col">Type</th>
+                                                                @can(['edit brand'])
                                 <th scope="col">Action</th>
+                                                                @endcan
                             </tr>
                         </thead>
                         <tbody>
@@ -70,6 +72,7 @@
                                                     class="badge bg-success rounded-3 fw-semibold">{{ $data->type->typeName }}</span>
                                             </div>
                                         </td>
+                                                                        @can(['edit brand'])
                                         <td>
                                             <div class="dropdown">
                                                 <a class="fs-6 text-muted" href="javascript:void(0)" data-bs-toggle="dropdown"
@@ -91,6 +94,7 @@
                                                 </ul>
                                             </div>
                                         </td>
+                                                                        @endcan
                                     </tr>
                                     <div class="modal fade" id="edit{{ $data->brandId }}" tabindex="-1"
                                         aria-labelledby="exampleModalLabel" aria-hidden="true">

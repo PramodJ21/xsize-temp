@@ -405,8 +405,8 @@ function fillValue(row) {
     $("#m_mfg").val($(row).find("td:eq(4)").text());
     $("#m_rate").val($(row).find("td:eq(5)").text());
     $("#m_rqty").val($(row).find("td:eq(6)").text());
-    console.log($(row).find("td:eq(6)").text());
-    console.log($("#m_rqty"));
+    // console.log($(row).find("td:eq(6)").text());
+    // console.log($("#m_rqty"));
 
     // $("#m_giu").val(giu);
     $("#typeName").val($(row).find("td:eq(11)").text());
@@ -643,10 +643,10 @@ function setRate() {
             let pcs = obj_value.split(":");
             let obj_desc = pcs[1] + " (" + pcs[2] + ") Rs. " + pcs[3];
             // let gru = parseFloat(pcs[6]);
-            let relation = parseFloat(pcs[7]);
+            let relation = parseFloat(pcs[6]);
             let gdid = parseFloat(pcs[8]);
             // console.log(pcs[8]);
-            // console.log(pcs);
+            console.log(pcs);
             $("#dataTable > tbody").append(`
 	        <tr>
            <td style='display: none;'>${pcs[0]}</td>
@@ -690,6 +690,13 @@ function validateAndSetValue(
     relationId
 ) {
     let isValid = true;
+    // console.log(
+    //     element,
+    // userEnteredValue,
+    // typename,
+    // sizeNumber,
+    // relationId,
+    // );
 
     if (typename === "Spirits") {
         if (sizeNumber >= 500 && Number.isFinite(userEnteredValue)) {

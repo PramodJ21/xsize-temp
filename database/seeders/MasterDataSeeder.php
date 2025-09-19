@@ -61,11 +61,6 @@ class MasterDataSeeder extends Seeder
             Unit::create(['unitName' => $unitName]);
         }
 
-        $case = ['CAN'];
-        foreach ($case as $c) {
-            Cases::create(['caseName' => $c]);
-        }
-
         $qualities = ['Imported', 'Indian'];
 
         foreach ($qualities as $quality) {

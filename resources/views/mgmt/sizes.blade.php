@@ -10,8 +10,10 @@
                     </div>
                     <div class="col-3">
                         <div class="text-center">
-                            <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#Add"
-                                href="javascript:void(0)"><i class="ti ti-plus"></i> Add New Size</a>
+                            @can(['create size'])
+                                <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#Add"
+                                    href="javascript:void(0)"><i class="ti ti-plus"></i> Add New Size</a>
+                            @endcan
                         </div>
                     </div>
                 </div>
@@ -47,7 +49,9 @@
                             <tr>
                                 <th scope="col">Sr.No</th>
                                 <th scope="col">Size</th>
-                                <th scope="col">Actions</th>
+                                @can(['edit size'])
+                                    <th scope="col">Actions</th>
+                                @endcan
                             </tr>
                         </thead>
                         <tbody>
@@ -64,26 +68,28 @@
                                                 <span class="badge bg-danger rounded-3 fw-semibold">{{ $us->sizeML }} ML</span>
                                             </div>
                                         </td>
-                                        <td>
-                                            <div class="dropdown">
-                                                <a class="fs-6 text-muted" href="javascript:void(0)" data-bs-toggle="dropdown"
-                                                    aria-expanded="false" data-bs-placement="top" data-bs-title="Options">
-                                                    <i class="ti ti-dots-vertical"></i>
-                                                </a>
-                                                <ul class="dropdown-menu">
-                                                    <li>
-                                                        <a class="dropdown-item text-primary" data-bs-toggle="modal"
-                                                            data-bs-target="#edit{{ $us->sizeId }}" href="javascript:void(0)">
-                                                            <i class="ti ti-pencil"></i> Edit
-                                                        </a>
-                                                    </li>
-                                                    <li>
-                                                        <a class="dropdown-item text-danger sa-confirm" data-id="{{ $us->sizeId }}"
-                                                            data-name="{{ $us->sizeML }}"><i class="ti ti-trash"></i> Delete</a>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </td>
+                                        @can(['edit size'])
+                                            <td>
+                                                <div class="dropdown">
+                                                    <a class="fs-6 text-muted" href="javascript:void(0)" data-bs-toggle="dropdown"
+                                                        aria-expanded="false" data-bs-placement="top" data-bs-title="Options">
+                                                        <i class="ti ti-dots-vertical"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu">
+                                                        <li>
+                                                            <a class="dropdown-item text-primary" data-bs-toggle="modal"
+                                                                data-bs-target="#edit{{ $us->sizeId }}" href="javascript:void(0)">
+                                                                <i class="ti ti-pencil"></i> Edit
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="dropdown-item text-danger sa-confirm" data-id="{{ $us->sizeId }}"
+                                                                data-name="{{ $us->sizeML }}"><i class="ti ti-trash"></i> Delete</a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        @endcan
                                     </tr>
                                     <div class="modal fade" id="edit{{ $us->sizeId }}" tabindex="-1"
                                         aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -94,8 +100,8 @@
                                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                         aria-label="Close"></button>
                                                 </div>
-                                                <form method="post" enctype="multipart/form-data" 
-                                                action="{{ route('mgmt-sizes.update', $us->sizeId) }}">
+                                                <form method="post" enctype="multipart/form-data"
+                                                    action="{{ route('mgmt-sizes.update', $us->sizeId) }}">
                                                     @csrf
                                                     @method('PUT')
                                                     <div class="modal-body">
@@ -143,8 +149,8 @@
                             <div class="modal-body">
                                 <div class="mb-3">
                                     <label for="name" class="form-label">ML Size</label>
-                                    <input type="text" name="name" id="name" class="form-control" 
-                                    oninput="this.value = this.value.replace(/[^0-9]/g, '');">
+                                    <input type="text" name="name" id="name" class="form-control"
+                                        oninput="this.value = this.value.replace(/[^0-9]/g, '');">
                                     <p></p>
                                 </div>
                             </div>

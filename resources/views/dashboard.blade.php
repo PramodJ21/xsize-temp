@@ -318,13 +318,14 @@
 
                             <hr class="m-1">
                             <li class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                <a href="{{ session('hotelId') ? route('changeCompany') : 'javascript:void(0)' }}"
-                                    class="{{ session('hotelId') ? '' : 'disabled text-muted' }}"
-                                    style="{{ session('hotelId') ? '' : 'pointer-events: none; opacity: 0.6;' }}">
+                                <a href="{{ (session('hotelId') || auth()->user()->userType == 'superAdmin') ? route('changeCompany') : 'javascript:void(0)' }}"
+                                    class="{{ (session('hotelId') || auth()->user()->userType == 'superAdmin') ? '' : 'disabled text-muted' }}"
+                                    style="{{ (session('hotelId') || auth()->user()->userType == 'superAdmin') ? '' : 'pointer-events: none; opacity: 0.6;' }}">
                                     <div class="w-75 d-inline-block v-middle">
                                         <h6 class="mb-1 fw-semibold">Change Company</h6>
                                     </div>
                                 </a>
+
 
                             </li>
                             <hr class="m-1">

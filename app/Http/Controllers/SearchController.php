@@ -235,6 +235,8 @@ class SearchController extends Controller
         foreach ($purchaseDetails as $pd) {
             $gid = $pd->GIDetails;
 
+
+
             $myItem = $gid->MyItems->firstWhere('hotelId', $hotelId);
 
             if (!$gid)

@@ -10,6 +10,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 class DryDayController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:view dd')->only('index');
+    }
     public function index()
     {
         $dryDay = DryDay::where('isVisible', 1)->get();
@@ -20,14 +24,14 @@ class DryDayController extends Controller
     public function store(Request $request)
     {
         $user = auth()->user();
-        $validator = Validator::make($request->all(),[
+        $validator = Validator::make($request->all(), [
             'eventName' => 'required|string|max:255|min:3',
             'eventDate' => 'required|date',
         ]);
-        if($validator->passes()){
+        if ($validator->passes()) {
             DryDay::create(['eventName' => $request->eventName, 'eventDate' => $request->eventDate, 'modifyBy' => $user->id]);
             return response()->json(['success' => true, 'message' => 'DryDay registered succesfully']);
-        }else{
+        } else {
             return response()->json(['success' => false, 'errors' => $validator->errors()]);
         }
     }

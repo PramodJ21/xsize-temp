@@ -10,6 +10,10 @@ use Illuminate\support\Facades\Validator;
 
 class BrandController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:view brand')->only('index');
+    }
     public function index()
     {
         $brand = Brand::where('isVisible', 1)->with('type')->get();

@@ -9,6 +9,10 @@ use Illuminate\support\Facades\Validator;
 
 class QualityController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:view size')->only('index');
+    }
     public function index()
     {
         $quality = Quality::where('isVisible', 1)->get();

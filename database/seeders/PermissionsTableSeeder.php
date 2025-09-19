@@ -14,12 +14,12 @@ class PermissionsTableSeeder extends Seeder
     public function run(): void
     {
         $permissions = [
-           
 
 
 
 
-            'page.Global Item List',
+
+            // 'page.Global Item List',
             'page.My Item List',
             'page.Purchase',
             'page.Sale',

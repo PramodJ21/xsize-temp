@@ -12,8 +12,11 @@
 
                   <div class="col-3">
                      <div class="text-end">
-                        <a class="btn btn-primary" href="{{ route('globalItem.create') }}"><i class="ti ti-plus"></i> Add
-                           New Item</a>
+
+                        @can(['add Gitem'])
+                           <a class="btn btn-primary" href="{{ route('globalItem.create') }}"><i class="ti ti-plus"></i> Add
+                              New Item</a>
+                        @endcan
                      </div>
                   </div>
                </div>
@@ -76,7 +79,9 @@
                            <th scope="col">Quality</th>
                            <th scope="col">Mfg. State</th>
                            <th scope="col">Active</th>
-                           <th scope="col">Action</th>
+                           @can(['edit Gitem'])
+                              <th scope="col">Action</th>
+                           @endcan
                         </tr>
                      </thead>
                      <tbody>
@@ -108,12 +113,14 @@
                                  <td class="text-center">
                                     <span class="badge bg-success rounded-3 fw-semibold">Yes</span>
                                  </td>
-                                 <td class="text-center">
-                                    <a class="btn btn-primary btn-sm" href="{{ route('globalItem.edit', $item->gItemId) }}">
-                                       <i class="fa-solid fa-pen"></i></a>
-                                    <button class="btn btn-outline-danger btn-sm sa-confirm" data-id="{{ $item->gItemId }}"
-                                       data-name="{{ $item->gItemName }}"><i class="fa-solid fa-trash"></i></button>
-                                 </td>
+                                 @can(['edit Gitem'])
+                                    <td class="text-center">
+                                       <a class="btn btn-primary btn-sm" href="{{ route('globalItem.edit', $item->gItemId) }}">
+                                          <i class="fa-solid fa-pen"></i></a>
+                                       <button class="btn btn-outline-danger btn-sm sa-confirm" data-id="{{ $item->gItemId }}"
+                                          data-name="{{ $item->gItemName }}"><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                 @endcan
                               </tr>
                            @endforeach
                         @else

@@ -10,8 +10,10 @@
                     </div>
                     <div class="col-3">
                         <div class="text-center">
-                            <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#Add"
-                                href="javascript:void(0)"><i class="ti ti-plus"></i> Add New Event</a>
+                            @can(['edit dd'])
+                                <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#Add"
+                                    href="javascript:void(0)"><i class="ti ti-plus"></i> Add New Event</a>
+                            @endcan
                         </div>
                     </div>
                 </div>
@@ -48,7 +50,9 @@
                                 <th scope="col">Sr.No</th>
                                 <th scope="col">Event Name</th>
                                 <th scope="col">Date</th>
-                                <th scope="col">Action</th>
+                                @can(['edit dd'])
+                                    <th scope="col">Action</th>
+                                @endcan
                             </tr>
                         </thead>
                         <tbody>
@@ -64,27 +68,31 @@
                                         <td class="text-center">
                                             <p class="mb-0 fw-normal">{{ $data->eventDate }}</p>
                                         </td>
-                                        <td>
-                                            <div class="dropdown">
-                                                <a class="fs-6 text-muted" href="javascript:void(0)" data-bs-toggle="dropdown"
-                                                    aria-expanded="false" data-bs-placement="top" data-bs-title="Options">
-                                                    <i class="ti ti-dots-vertical"></i>
-                                                </a>
-                                                <ul class="dropdown-menu">
-                                                    <li>
-                                                        <a class="dropdown-item text-primary" data-bs-toggle="modal"
-                                                            data-bs-target="#edit{{ $data->dryDayId }}" href="javascript:void(0)">
-                                                            <i class="ti ti-pencil"></i> Edit
-                                                        </a>
-                                                    </li>
-                                                    <li>
-                                                        <a class="dropdown-item text-danger sa-confirm"
-                                                            data-id="{{ $data->dryDayId }}" data-name="{{ $data->eventName }}"><i
-                                                                class="ti ti-trash"></i> Delete</a>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </td>
+                                        @can(['edit dd'])
+
+                                            <td>
+                                                <div class="dropdown">
+                                                    <a class="fs-6 text-muted" href="javascript:void(0)" data-bs-toggle="dropdown"
+                                                        aria-expanded="false" data-bs-placement="top" data-bs-title="Options">
+                                                        <i class="ti ti-dots-vertical"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu">
+                                                        <li>
+                                                            <a class="dropdown-item text-primary" data-bs-toggle="modal"
+                                                                data-bs-target="#edit{{ $data->dryDayId }}" href="javascript:void(0)">
+                                                                <i class="ti ti-pencil"></i> Edit
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="dropdown-item text-danger sa-confirm"
+                                                                data-id="{{ $data->dryDayId }}" data-name="{{ $data->eventName }}"><i
+                                                                    class="ti ti-trash"></i> Delete</a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        @endcan
+
                                     </tr>
                                     <div class="modal fade" id="edit{{ $data->dryDayId }}" tabindex="-1"
                                         aria-labelledby="editEventModalLabel" aria-hidden="true">

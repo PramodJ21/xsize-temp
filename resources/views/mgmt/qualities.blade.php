@@ -10,8 +10,10 @@
                     </div>
                     <div class="col-3">
                         <div class="text-center">
+                                                            @can(['edit quality'])
                             <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#Add"
                                 href="javascript:void(0)"><i class="ti ti-plus"></i> Add New Quality</a>
+                                                                @endcan
                         </div>
                     </div>
                 </div>
@@ -47,7 +49,9 @@
                             <tr>
                                 <th scope="col">Sr.No</th>
                                 <th scope="col">Name</th>
+                                                                @can(['edit quality'])
                                 <th scope="col">Action</th>
+                                                                @endcan
                             </tr>
                         </thead>
                         <tbody>
@@ -62,6 +66,7 @@
                                         <td class="text-center">
                                             <h6 class="fw-semibold mb-0">{{ $data->qualityName }}</h6>
                                         </td>
+                                                                        @can(['edit quality'])
                                         <td>
                                             <div class="dropdown">
                                                 <a class="fs-6 text-muted" href="javascript:void(0)" data-bs-toggle="dropdown"
@@ -82,6 +87,7 @@
                                                 </ul>
                                             </div>
                                         </td>
+                                                                        @endcan
                                     </tr>
                                     <div class="modal fade" id="edit{{ $data->qualityId }}" tabindex="-1"
                                         aria-labelledby="exampleModalLabel" aria-hidden="true">

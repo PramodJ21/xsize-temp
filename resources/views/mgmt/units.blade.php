@@ -11,8 +11,12 @@
                     </div>
                     <div class="col-3">
                         <div class="text-center">
-                            <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#Add"
-                                href="javascript:void(0)"><i class="ti ti-plus"></i> Add New Unit</a>
+                            @can(['edit unit'])
+
+                                <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#Add"
+                                    href="javascript:void(0)"><i class="ti ti-plus"></i> Add New Unit</a>
+                            @endcan
+
                         </div>
                     </div>
                 </div>
@@ -48,7 +52,11 @@
                             <tr>
                                 <th scope="col">Sr.No</th>
                                 <th scope="col">Unit</th>
-                                <th scope="col">Actions</th>
+                                @can(['edit unit'])
+
+                                    <th scope="col">Actions</th>
+                                @endcan
+
                             </tr>
                         </thead>
                         <tbody>
@@ -62,28 +70,32 @@
                                             <h6 class="fw-semibold mb-0">{{ $data->unitName }}</h6>
                                         </td>
 
-                                        <td>
-                                            <div class="dropdown">
-                                                <a class="fs-6 text-muted" href="javascript:void(0)" data-bs-toggle="dropdown"
-                                                    aria-expanded="false" data-bs-placement="top" data-bs-title="Options">
-                                                    <i class="ti ti-dots-vertical"></i>
-                                                </a>
-                                                <ul class="dropdown-menu">
-                                                    <li>
-                                                        <a class="dropdown-item text-primary" data-bs-toggle="modal"
-                                                            data-bs-target="#edit{{ $data->unitId }}" href="javascript:void(0)">
-                                                            <i class="ti ti-pencil"></i> Edit
-                                                        </a>
-                                                    </li>
-                                                    <li>
-                                                        <a class="dropdown-item text-danger sa-confirm"
-                                                            data-id="{{ $data->unitId }}" data-name="{{ $data->unitName }}"><i
-                                                                class="ti ti-trash"></i>
-                                                            Delete</a>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </td>
+                                        @can(['edit unit'])
+
+                                            <td>
+                                                <div class="dropdown">
+                                                    <a class="fs-6 text-muted" href="javascript:void(0)" data-bs-toggle="dropdown"
+                                                        aria-expanded="false" data-bs-placement="top" data-bs-title="Options">
+                                                        <i class="ti ti-dots-vertical"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu">
+                                                        <li>
+                                                            <a class="dropdown-item text-primary" data-bs-toggle="modal"
+                                                                data-bs-target="#edit{{ $data->unitId }}" href="javascript:void(0)">
+                                                                <i class="ti ti-pencil"></i> Edit
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="dropdown-item text-danger sa-confirm"
+                                                                data-id="{{ $data->unitId }}" data-name="{{ $data->unitName }}"><i
+                                                                    class="ti ti-trash"></i>
+                                                                Delete</a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        @endcan
+
                                     </tr>
                                     <!-- Edit Unit Modal -->
                                     <div class="modal fade" id="edit{{ $data->unitId }}" tabindex="-1"

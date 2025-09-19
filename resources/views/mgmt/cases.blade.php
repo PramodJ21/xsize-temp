@@ -11,8 +11,10 @@
                     </div>
                     <div class="col-3">
                         <div class="text-center">
-                            <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#Add"
-                                href="javascript:void(0)"><i class="ti ti-plus"></i> Add New Case</a>
+                            @can(['edit case'])
+                                <a class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#Add"
+                                    href="javascript:void(0)"><i class="ti ti-plus"></i> Add New Case</a>
+                            @endcan
                         </div>
                     </div>
                 </div>
@@ -62,28 +64,30 @@
                                             <h6 class="fw-semibold mb-0">{{ $data->caseName }}</h6>
                                         </td>
 
-                                        <td>
-                                            <div class="dropdown">
-                                                <a class="fs-6 text-muted" href="javascript:void(0)" data-bs-toggle="dropdown"
-                                                    aria-expanded="false" data-bs-placement="top" data-bs-title="Options">
-                                                    <i class="ti ti-dots-vertical"></i>
-                                                </a>
-                                                <ul class="dropdown-menu">
-                                                    <li>
-                                                        <a class="dropdown-item text-primary" data-bs-toggle="modal"
-                                                            data-bs-target="#edit{{ $data->caseId }}" href="javascript:void(0)">
-                                                            <i class="ti ti-pencil"></i> Edit
-                                                        </a>
-                                                    </li>
-                                                    <li>
-                                                        <a class="dropdown-item text-danger sa-confirm"
-                                                            data-id="{{ $data->caseId }}" data-name="{{ $data->caseName }}"><i
-                                                                class="ti ti-trash"></i>
-                                                            Delete</a>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </td>
+                                        @can(['edit case'])
+                                            <td>
+                                                <div class="dropdown">
+                                                    <a class="fs-6 text-muted" href="javascript:void(0)" data-bs-toggle="dropdown"
+                                                        aria-expanded="false" data-bs-placement="top" data-bs-title="Options">
+                                                        <i class="ti ti-dots-vertical"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu">
+                                                        <li>
+                                                            <a class="dropdown-item text-primary" data-bs-toggle="modal"
+                                                                data-bs-target="#edit{{ $data->caseId }}" href="javascript:void(0)">
+                                                                <i class="ti ti-pencil"></i> Edit
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="dropdown-item text-danger sa-confirm"
+                                                                data-id="{{ $data->caseId }}" data-name="{{ $data->caseName }}"><i
+                                                                    class="ti ti-trash"></i>
+                                                                Delete</a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        @endcan
                                     </tr>
                                     <!-- Edit Case Modal -->
                                     <div class="modal fade" id="edit{{ $data->caseId }}" tabindex="-1"

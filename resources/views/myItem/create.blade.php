@@ -78,7 +78,7 @@
                                             <label for="type" class="form-label">Type <span
                                                     class="text-danger">*</span></label>
                                             <input type="text" class="form-control form-control-sm fetchItem" id="Type"
-                                                name="type" value="{{ old('type') }}" required>
+                                                name="type" value="{{ old('type') }}" disabled>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
@@ -86,7 +86,7 @@
                                             <label for="brand" class="form-label">Brand <span
                                                     class="text-danger">*</span></label>
                                             <input type="text" class="form-control form-control-sm fetchItem" id="Brand"
-                                                name="brand" value="{{ old('brand') }}" required>
+                                                name="brand" value="{{ old('brand') }}" disabled>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
@@ -94,7 +94,7 @@
                                             <label for="quality" class="form-label">Quality <span
                                                     class="text-danger">*</span></label>
                                             <input type="text" class="form-control form-control-sm fetchItem" id="Quality"
-                                                name="quality" value="{{ old('quality') }}" required>
+                                                name="quality" value="{{ old('quality') }}" disabled>
                                         </div>
                                     </div>
                                 </div>

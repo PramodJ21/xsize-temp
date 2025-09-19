@@ -10,23 +10,29 @@ use App\Models\Quality;
 use App\Models\Size;
 use App\Models\Type;
 use Illuminate\Http\Request;
-use function Laravel\Prompts\select;
 
 class GlobalItemController extends Controller
 {
 
     public function __construct()
     {
-        $this->middleware(function ($request, $next) {
-            $user = auth()->user();
-            if ($user->userType === 'user') {
-                if (!$user->can('page.Global Item List')) {
-                    abort(403, 'You do not have permission to access this page.');
-                }
-            }
-            return $next($request);
-        })->only(['index', 'create', 'show', 'edit', 'delete']);
+        // $this->middleware('permission:page.Global Item List')->only('index');
+        // $this->middleware('permission:manage users|create users')->only('store');
+        // $this->middleware('permission:manage users|edit users')->only('update');
+        // $this->middleware('permission:manage users|delete users')->only('delete');
     }
+    // public function __construct()
+    // {
+    //     $this->middleware(function ($request, $next) {
+    //         $user = auth()->user();
+    //         if ($user->userType === 'user') {
+    //             if (!$user->can('page.Global Item List')) {
+    //                 abort(403, 'You do not have permission to access this page.');
+    //             }
+    //         }
+    //         return $next($request);
+    //     })->only(['index', 'create', 'show', 'edit', 'delete']);
+    // }
     public function index(Request $request)
     {
         $query = GlobalItem::with('Type', 'Brand', 'Quality')

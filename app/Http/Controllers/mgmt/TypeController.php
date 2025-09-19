@@ -10,6 +10,10 @@ use Illuminate\support\Facades\Validator;
 
 class TypeController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:view quality')->only('index');
+    }
 
     public function index()
     {
