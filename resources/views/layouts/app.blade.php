@@ -25,6 +25,24 @@
         .nosidebar {
             padding-top: 75px !important;
         }
+
+        @if (
+                Auth::guard('admin')->check() &&
+                (Auth::guard('admin')->user()->userType === 'user')
+            )
+            @media (min-width: 1300px) {
+
+                #main-wrapper[data-layout=horizontal][data-sidebar-position=fixed] .body-wrapper>.container-fluid,
+                #main-wrapper[data-layout=horizontal][data-sidebar-position=fixed] .body-wrapper>.container-lg,
+                #main-wrapper[data-layout=horizontal][data-sidebar-position=fixed] .body-wrapper>.container-md,
+                #main-wrapper[data-layout=horizontal][data-sidebar-position=fixed] .body-wrapper>.container-sm,
+                #main-wrapper[data-layout=horizontal][data-sidebar-position=fixed] .body-wrapper>.container-xl,
+                #main-wrapper[data-layout=horizontal][data-sidebar-position=fixed] .body-wrapper>.container-xxl {
+                    padding-top: 100px !important;
+                }
+            }
+
+        @endif
     </style>
 
 </head>

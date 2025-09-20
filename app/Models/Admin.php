@@ -30,6 +30,15 @@ class Admin extends Authenticatable
         return $this->hasMany(Hotel::class, 'hotelId');
     }
 
+    public function parentAdmin()
+    {
+        return $this->belongsTo(Admin::class, 'parent_id');
+    }
+
+    public function guardName()
+    {
+        return 'admin';
+    }
 }
 
 

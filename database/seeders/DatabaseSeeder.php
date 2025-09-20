@@ -126,7 +126,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'role_id' => $userRole->id,
-                'model_type' => 'App\Models\User',
+                'model_type' => 'App\Models\Admin',
                 'model_id' => $user->id,
             ]
         ]);
@@ -138,5 +138,7 @@ class DatabaseSeeder extends Seeder
         $this->call(GlobalItemSeeder::class);
         $this->call(GlobalItemDetailSeeder::class);
         $this->call(DryDaySeeder::class);
+        $this->call(SupplierSeeder::class);
+
     }
 }

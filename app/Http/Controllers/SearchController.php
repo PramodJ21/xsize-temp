@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\DB;
 
 class SearchController extends Controller
 {
-    public function p_autocomplete(Request $request)
+    public function autocomplete(Request $request)
     {
         $term = $request->input('term', 'ma');
         $hotelId = session('hotelId');

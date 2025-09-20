@@ -78,49 +78,15 @@
                             </li>
                             <hr class="m-1">
                             --}}
-                            <li class="bg-hover py-2 px-4  d-flex align-items-center  justify-content-center dropdown-item">
-                                <a href="{{ session('hotelId') ? route('purchase') : 'javascript:void(0)' }}"
-                                    class="{{ session('hotelId') ? '' : 'disabled text-muted' }}"
-                                    style="{{ session('hotelId') ? '' : 'pointer-events: none; opacity: 0.6;' }}">
-                                    <div class="w-75 d-inline-block v-middle">
-                                        <h6 class="mb-1 fw-semibold">Purchase</h6>
-                                    </div>
-                                </a>
-                            </li>
+                            <x-menu-link permission="page.Purchase" route="purchase" label="Purchase" />
                             <hr class="m-1">
-                            <li class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                <a href="{{ session('hotelId') ? route('sale') : 'javascript:void(0)' }}"
-                                    class="{{ session('hotelId') ? '' : 'disabled text-muted' }}"
-                                    style="{{ session('hotelId') ? '' : 'pointer-events: none; opacity: 0.6;' }}">
-                                    <div class="w-75 d-inline-block v-middle">
-                                        <h6 class="mb-1 fw-semibold">Sale</h6>
-                                    </div>
-                                </a>
-                            </li>
+                            <x-menu-link permission="page.Sale" route="sale" label="Sale" />
                             <hr class="m-1">
-                            <li class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                <a href="javascript:void(0)" class="">
-                                    <div class="w-75 d-inline-block v-middle">
-                                        <h6 class="mb-1 fw-semibold">Bill</h6>
-                                    </div>
-                                </a>
-                            </li>
+                            <x-menu-link permission="page.Bill" route="" label="Bill" />
                             <hr class="m-1">
-                            <li class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                <a href="javascript:void(0)" class="">
-                                    <div class="w-75 d-inline-block v-middle">
-                                        <h6 class="mb-1 fw-semibold">Bulk TP Uploads</h6>
-                                    </div>
-                                </a>
-                            </li>
+                            <x-menu-link permission="page.Bulk TP Uploads" route="" label="Bulk TP Uploads" />
                             <hr class="m-1">
-                            <li class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                <a href="javascript:void(0)" class="">
-                                    <div class="w-75 d-inline-block v-middle">
-                                        <h6 class="mb-1 fw-semibold">Bulk Sale Uploads</h6>
-                                    </div>
-                                </a>
-                            </li>
+                            <x-menu-link permission="page.Bulk Sale Uploads" route="" label="Bulk Sale Uploads" />
                             <hr class="m-1">
                         </ul>
                     </div>
@@ -136,146 +102,44 @@
                         <div class="row">
                             <div class="col-lg-6">
                                 <ul>
-                                    <li
-                                        class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                        <a href="{{ route('flr3a.index') }}" class="">
-                                            <div class="w-75 d-inline-block v-middle">
-                                                <h6 class="mb-1 fw-semibold">FLR - 3A</h6>
-                                            </div>
-                                        </a>
-                                    </li>
+                                    <x-menu-link permission="report.FLR-3A" route="flr3a.index" label="FLR - 3A" />
                                     <hr class="m-1">
-                                    <li
-                                        class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                        <a href="javascript:void(0)" class="">
-                                            <div class="w-75 d-inline-block v-middle">
-                                                <h6 class="mb-1 fw-semibold">FLR - 3 (Chatai)</h6>
-                                            </div>
-                                        </a>
-                                    </li>
+                                    <x-menu-link permission="report.FLR-3 (Chatai)" route="" label="FLR - 3 (Chatai)" />
                                     <hr class="m-1">
-                                    <li
-                                        class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                        <a href="javascript:void(0)" class="">
-                                            <div class="w-75 d-inline-block v-middle">
-                                                <h6 class="mb-1 fw-semibold">FLR - 4</h6>
-                                            </div>
-                                        </a>
-                                    </li>
+                                    <x-menu-link permission="report.FLR-4" route="" label="FLR - 4" />
                                     <hr class="m-1">
-                                    <li
-                                        class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                        <a href="javascript:void(0)" class="">
-                                            <div class="w-75 d-inline-block v-middle">
-                                                <h6 class="mb-1 fw-semibold">FLR - 5</h6>
-                                            </div>
-                                        </a>
-                                    </li>
+                                    <x-menu-link permission="report.FLR-5" route="" label="FLR - 5" />
                                     <hr class="m-1">
-                                    <li
-                                        class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                        <a href="javascript:void(0)" class="">
-                                            <div class="w-75 d-inline-block v-middle">
-                                                <h6 class="mb-1 fw-semibold">FLR - 6</h6>
-                                            </div>
-                                        </a>
-                                    </li>
+                                    <x-menu-link permission="report.FLR-6" route="" label="FLR - 6" />
                                     <hr class="m-1">
-                                    <li
-                                        class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                        <a href="javascript:void(0)" class="">
-                                            <div class="w-75 d-inline-block v-middle">
-                                                <h6 class="mb-1 fw-semibold">TP Analysis</h6>
-                                            </div>
-                                        </a>
-                                    </li>
+                                    <x-menu-link permission="report.TP Analysis" route="" label="TP Analysis" />
                                     <hr class="m-1">
-
-                                    <li
-                                        class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                        <a href="javascript:void(0)" class="">
-                                            <div class="w-75 d-inline-block v-middle">
-                                                <h6 class="mb-1 fw-semibold">Retail Sale (Bulk Ltr)</h6>
-                                            </div>
-                                        </a>
-                                    </li>
+                                    <x-menu-link permission="report.Retail Sale (Bulk Ltr)" route=""
+                                        label="Retail Sale (Bulk Ltr)" />
                                     <hr class="m-1">
 
                                 </ul>
                             </div>
                             <div class="col-lg-6">
                                 <ul>
-                                    <li
-                                        class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                        <a href="javascript:void(0)" class="">
-                                            <div class="w-75 d-inline-block v-middle">
-                                                <h6 class="mb-1 fw-semibold">Daily Sale (Bulk Ltr)</h6>
-                                            </div>
-                                        </a>
-                                    </li>
+                                    <x-menu-link permission="report.Daily Sale (Bulk Ltr)" route=""
+                                        label="Daily Sale (Bulk Ltr)" />
                                     <hr class="m-1">
-                                    <li
-                                        class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                        <a href="javascript:void(0)" class="">
-                                            <div class="w-75 d-inline-block v-middle">
-                                                <h6 class="mb-1 fw-semibold">Daily Sale</h6>
-                                            </div>
-                                        </a>
-                                    </li>
+                                    <x-menu-link permission="report.Daily Sale" route="" label="Daily Sale" />
                                     <hr class="m-1">
-                                    <li
-                                        class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                        <a href="javascript:void(0)" class="">
-                                            <div class="w-75 d-inline-block v-middle">
-                                                <h6 class="mb-1 fw-semibold">Purchase & Sale</h6>
-                                            </div>
-                                        </a>
-                                    </li>
+                                    <x-menu-link permission="report.Purchase & Sale" route="" label="Purchase & Sale" />
                                     <hr class="m-1">
-                                    <li
-                                        class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                        <a href="javascript:void(0)" class="">
-                                            <div class="w-75 d-inline-block v-middle">
-                                                <h6 class="mb-1 fw-semibold">Country Liquor (Brand)</h6>
-                                            </div>
-                                        </a>
-                                    </li>
+                                    <x-menu-link permission="report.Country Liquor (Brand)" route=""
+                                        label="Country Liquor (Brand)" />
                                     <hr class="m-1">
-                                    <li
-                                        class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                        <a href="javascript:void(0)" class="">
-                                            <div class="w-75 d-inline-block v-middle">
-                                                <h6 class="mb-1 fw-semibold">Country Liquor (Chatai)</h6>
-                                            </div>
-                                        </a>
-                                    </li>
+                                    <x-menu-link permission="report.Country Liquor (Chatai)" route=""
+                                        label="Country Liquor (Chatai)" />
                                     <hr class="m-1">
-                                    <li
-                                        class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                        <a href="javascript:void(0)" class="">
-                                            <div class="w-75 d-inline-block v-middle">
-                                                <h6 class="mb-1 fw-semibold">Country Liquor (TP Analysis)</h6>
-                                            </div>
-                                        </a>
-                                    </li>
+                                    <x-menu-link permission="report.Country Liquor (TP Analysis)" route=""
+                                        label="Country Liquor (TP Analysis)" />
                                     <hr class="m-1">
-                                    <li
-                                        class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                        <a href="javascript:void(0)" class="">
-                                            <div class="w-75 d-inline-block v-middle">
-                                                <h6 class="mb-1 fw-semibold">Country Liquor (Statement)</h6>
-                                            </div>
-                                        </a>
-                                    </li>
-                                    <hr class="m-1">
-                                    <li
-                                        class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                        <a href="javascript:void(0)" class="">
-                                            <div class="w-75 d-inline-block v-middle">
-                                                <h6 class="mb-1 fw-semibold">Dry Days</h6>
-                                            </div>
-                                        </a>
-                                    </li>
+                                    <x-menu-link permission="report.Country Liquor (Statement)" route=""
+                                        label="Country Liquor (Statement)" />
                                     <hr class="m-1">
                                 </ul>
                             </div>
@@ -299,67 +163,17 @@
                                 </a>
                             </li>
                             <hr class="m-1">
-                            <li class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                {{--
-                                <a href="{{ route('myItem') }}" class="">
-                                    <div class="w-75 d-inline-block v-middle">
-                                        <h6 class="mb-1 fw-semibold">My Item List</h6>
-                                    </div>
-                                </a>
-                                --}}
-                                <a href="{{ session('hotelId') ? route('myItem') : 'javascript:void(0)' }}"
-                                    class="{{ session('hotelId') ? '' : 'disabled text-muted' }}"
-                                    style="{{ session('hotelId') ? '' : 'pointer-events: none; opacity: 0.6;' }}">
-                                    <div class="w-75 d-inline-block v-middle">
-                                        <h6 class="mb-1 fw-semibold">My Item List</h6>
-                                    </div>
-                                </a>
-                            </li>
-
+                            <x-menu-link permission="page.My Item List" route="myItem" label="My Item List" />
                             <hr class="m-1">
-                            <li class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                <a href="{{ (session('hotelId') || auth()->user()->userType == 'superAdmin') ? route('changeCompany') : 'javascript:void(0)' }}"
-                                    class="{{ (session('hotelId') || auth()->user()->userType == 'superAdmin') ? '' : 'disabled text-muted' }}"
-                                    style="{{ (session('hotelId') || auth()->user()->userType == 'superAdmin') ? '' : 'pointer-events: none; opacity: 0.6;' }}">
-                                    <div class="w-75 d-inline-block v-middle">
-                                        <h6 class="mb-1 fw-semibold">Change Company</h6>
-                                    </div>
-                                </a>
-
-
-                            </li>
+                            <x-menu-link permission="" route="changeCompany" label="Change Company" />
                             <hr class="m-1">
-                            <li class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                <a href="javascript:void(0)" class="">
-                                    <div class="w-75 d-inline-block v-middle">
-                                        <h6 class="mb-1 fw-semibold">Change Password</h6>
-                                    </div>
-                                </a>
-                            </li>
+                            <x-menu-link permission="" route="" label="Change Password" />
                             <hr class="m-1">
-                            <li class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                <a href="javascript:void(0)" class="">
-                                    <div class="w-75 d-inline-block v-middle">
-                                        <h6 class="mb-1 fw-semibold">User Activities</h6>
-                                    </div>
-                                </a>
-                            </li>
+                            <x-menu-link permission="" route="userActivity" label="User Activities" />
                             <hr class="m-1">
-                            <li class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                <a href="javascript:void(0)" class="">
-                                    <div class="w-75 d-inline-block v-middle">
-                                        <h6 class="mb-1 fw-semibold">Supplier</h6>
-                                    </div>
-                                </a>
-                            </li>
+                            <x-menu-link permission="" route="" label="Supplier" />
                             <hr class="m-1">
-                            <li class="bg-hover py-2 px-4  d-flex align-items-center justify-content-center dropdown-item">
-                                <a href="javascript:void(0)" class="">
-                                    <div class="w-75 d-inline-block v-middle">
-                                        <h6 class="mb-1 fw-semibold">Permit Holder List</h6>
-                                    </div>
-                                </a>
-                            </li>
+                            <x-menu-link permission="" route="" label="Permit Holder List" />
                             <hr class="m-1">
                         </ul>
                     </div>

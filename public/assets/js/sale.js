@@ -220,7 +220,7 @@ $(document).on("focus", ".autocomplete", function (e) {
             source: function (request, response) {
                 // console.log(request);
                 $.ajax({
-                    url: "/p-autocomplete",
+                    url: "/autocomplete",
                     type: "post",
                     dataType: "json",
                     async: false,

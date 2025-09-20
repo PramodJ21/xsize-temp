@@ -13,7 +13,7 @@ class PurchaseController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Purchase::forHotel()->where('isVisible', 1);
+        $query = Purchase::with('Supplier')->forHotel()->where('isVisible', 1);
 
         $field = $request->input('field', 'pId'); // default field
         $search = $request->input('q');
@@ -33,6 +33,7 @@ class PurchaseController extends Controller
         }
 
         $pur = $query->paginate(20)->withQueryString();
+        // dd($pur);
 
         return view('purchase.index', compact('pur', 'field', 'search'));
     }

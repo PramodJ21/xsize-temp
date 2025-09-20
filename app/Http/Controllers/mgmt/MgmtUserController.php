@@ -95,7 +95,7 @@ class MgmtUserController extends Controller
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
-        $user = new User();
+        $user = new Admin();
         $user->name = $request->name;
         $user->email = $request->email;
         $user->userType = 'user';
@@ -120,7 +120,7 @@ class MgmtUserController extends Controller
     public function edit($id)
     {
         $admin = Auth::user();
-        $user = User::with(['roles', 'permissions'])
+        $user = Admin::with(['roles', 'permissions'])
             ->where('userType', 'user')
             ->where('id', $id)
             ->firstOrFail();
@@ -155,7 +155,7 @@ class MgmtUserController extends Controller
 
     public function update($id, Request $request)
     {
-        $user = User::findOrFail($id);
+        $user = Admin::findOrFail($id);
         $rules = [
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email,' . $id,
@@ -196,8 +196,6 @@ class MgmtUserController extends Controller
                 ->pluck('name')
                 ->toArray();
             $user->syncRoles($roles);
-        } else {
-            $user->syncRoles([]);
         }
 
         if (!empty($request->permissions)) {

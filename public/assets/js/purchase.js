@@ -119,7 +119,7 @@ $(document).on("focus", ".autocomplete", function (e) {
             delay: 300,
             source: function (request, response) {
                 $.ajax({
-                    url: "/p-autocomplete",
+                    url: "/autocomplete",
                     type: "post",
                     dataType: "json",
                     async: false,

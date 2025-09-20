@@ -1,4 +1,6 @@
 <?php
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\UserActivityController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MyItemController;
 use App\Http\Controllers\PurchaseController;
@@ -50,6 +52,8 @@ Route::group(['middleware' => 'auth:admin'], function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
+    // Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     //profile
@@ -63,21 +67,6 @@ Route::group(['middleware' => 'auth:admin'], function () {
     Route::get('/changeCompany', [ChangeCompanyController::class, 'index'])->name('changeCompany');
     Route::post('/changeCompany', [ChangeCompanyController::class, 'store'])
         ->name('changeCompany.store');
-
-
-    // Route::get('/changeCompany', function () {
-    //     $userType = auth()->user()->userType;
-    //     $hotels = Hotel::where('isVisible', 1);
-    //     if ($userType == 'admin') {
-    //         $hotels->where('adminId', auth()->user()->id);
-    //     } elseif ($userType == 'user') {
-    //         $hotels->where('adminId', auth()->user()->parent_id);
-    //     }
-    //     $hotels = $hotels->get();
-    //     // dd($hotels);
-    //     return view('changeCompany', compact('hotels'));
-    // })->name('changeCompany');
-
 
     //ANCHOR - Management
     Route::group(['prefix' => 'mgmt'], function () {
@@ -107,13 +96,11 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::put('/sizes/{id}', [SizeController::class, 'update'])->name('mgmt-sizes.update');
         Route::post('/sizes/delete', [SizeController::class, 'delete'])->name('mgmt-sizes.delete');
 
-
         //quantities
         Route::get('/quality', [QualityController::class, 'index'])->name('mgmt-quality');
         Route::post('/quality', [QualityController::class, 'store'])->name('mgmt-quality.store');
         Route::put('/quality/{id}', [QualityController::class, 'update'])->name('mgmt-quality.update');
         Route::post('/quality/delete', [QualityController::class, 'delete'])->name('mgmt-quality.delete');
-
 
         //type
         Route::get('/types', [TypeController::class, 'index'])->name('mgmt-types');
@@ -180,8 +167,8 @@ Route::group(['middleware' => 'auth:admin'], function () {
     });
 
 
+    Route::post('/autocomplete', [SearchController::class, 'autocomplete']);
     Route::post('/getSupplier', [SearchController::class, 'getSupplier'])->name('getSupplier');
-    Route::post('/p-autocomplete', [SearchController::class, 'p_autocomplete'])->name('purchase.autocomplete');
     Route::post('/getEditPurchaseData', [SearchController::class, 'getPData'])->name('purchase.getPData');
     Route::post('/checkTP', [SearchController::class, 'checkTP'])->name('checkTP');
     Route::group(['prefix' => 'purchase'], function () {
@@ -199,7 +186,6 @@ Route::group(['middleware' => 'auth:admin'], function () {
     Route::get('/show-history', [SearchController::class, 'showHistory'])->name('show.history');
 
 
-    Route::post('/s-autocomplete', [SearchController::class, 's_autocomplete'])->name('sale.autocomplete');
     Route::get('/getItemStock', [SearchController::class, 'getItemStock'])->name('sale.getItemStock');
     Route::post('/getEditSaleData', [SearchController::class, 'getSData'])->name('sale.getSData');
     Route::group(['prefix' => 'sale'], function () {
@@ -213,41 +199,11 @@ Route::group(['middleware' => 'auth:admin'], function () {
     });
 
 
+    Route::group(['prefix' => 'userActivity'], function () {
+        Route::get('/index', [UserActivityController::class, 'index'])->name('userActivity');
+        Route::post('/report', [UserActivityController::class, 'report'])->name('userActivity.report');
+    });
 
-
-
-    // Route::get('/sale/index', function () {
-    //     return view('sale.index');
-    // })->name('sale.index');
-
-    // Route::get('/sale/create', function () {
-    //     return view('sale.create');
-    // })->name('sale.create');
-
-    // Route::get('/sale/view', function () {
-    //     return view('sale.view');
-    // })->name('sale.view');
-
-    // Route::get('/sale/edit', function () {
-    //     return view('sale.edit');
-    // })->name('sale.edit');
-
-
-    // Route::get('/purchase/index', function () {
-    //     return view('purchase.index');
-    // })->name('purchase.index');
-
-    // Route::get('/purchase/create', function () {
-    //     return view('purchase.create');
-    // })->name('purchase.create');
-
-    // Route::get('/purchase/view', function () {
-    //     return view('purchase.view');
-    // })->name('purchase.view');
-
-    // Route::get('/purchase/edit', function () {
-    //     return view('purchase.edit');
-    // })->name('purchase.edit');
 
 
     Route::get('/flr3a/index', function () {

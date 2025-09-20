@@ -24,6 +24,8 @@ class PermissionsTableSeeder extends Seeder
             'page.Purchase',
             'page.Sale',
             'page.Bill',
+            'page.Bulk TP Uploads',
+            'page.Bulk Sale Uploads',
             // 'page.changeCompany',
             // 'page.manageUsers',
             // 'page.manageRoles',
@@ -45,16 +47,17 @@ class PermissionsTableSeeder extends Seeder
             'report.Country Liquor (Chatai)',
             'report.Country Liquor (TP Analysis)',
             'report.Country Liquor (Statement)',
-            'report.Dry Days',
+
+            // 'report.Dry Days',
             'report.Invoice',
             'report.SCM Code',
             'report.Opening Stock Excel',
             'report.Sales Excel',
             'report.SCM Credential',
-            'report.TP Upload',
             'report.Country Opening Stock',
             'report.Country Sales Excel',
-            'report.Daily Sale Upload',
+            // 'report.TP Upload',
+            // 'report.Daily Sale Upload',
         ];
 
         foreach ($permissions as $permission) {
