@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\GlobalItemDetail;
+use App\Models\Hotel;
 use App\Models\MyItem;
 use App\Models\Purchase;
 use App\Models\PurchaseDetail;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use PhpOffice\PhpSpreadsheet\IOFactory;
 
 class PurchaseController extends Controller
 {
@@ -58,6 +60,7 @@ class PurchaseController extends Controller
 
     public function store(Request $request)
     {
+        $adminId = Hotel::where('hotelId', $request->hotelId)->value('adminId');
         // dd($request->all());
         $request->validate([
             'totitem' => 'required|integer',
@@ -104,6 +107,7 @@ class PurchaseController extends Controller
             'hotelId' => $hotelId,
         ]);
 
+
         for ($i = 0; $i < $RowCount; $i++) {
             $data = explode(':', $dataStr[$i]);
 
@@ -142,7 +146,8 @@ class PurchaseController extends Controller
                         ->exists();
 
                     if (!$exists) {
-                        MyItem::insert([
+                        MyItem::create([
+                            'adminId' => $adminId,
                             'gItemId' => $gItemId,
                             'giDetailId' => $giDetailId1,
                             'hotelId' => $hotelId,
@@ -150,6 +155,8 @@ class PurchaseController extends Controller
                             'saleRate' => 0,
                             'initialStock' => 0,
                             'modifyBy' => $userId,
+                            'isVisible' => 1,
+                            'isActive' => 1,
                         ]);
                     }
                 }
@@ -292,4 +299,121 @@ class PurchaseController extends Controller
 
         return response()->json(['success' => true, 'message' => 'Item deleted successfully']);
     }
+
+
+
+    public function bulkp()
+    {
+        return view('purchase.bulkUpload');
+    }
+
+    // public function storebulkp(Request $request)
+    // {
+    //     return view('purchase.bulkUpload');
+    // }
+    public function processExcel(Request $request)
+    {
+
+        // dd($request->all());
+        $request->validate([
+            'tp_No' => 'required|string',
+            'excelFile' => 'required|file|mimes:xls,xlsx'
+        ]);
+
+        $hotelId = session('hotelId');
+        $tpNo = $request->tp_No;
+
+        // Check if TP already exists
+        $exists = Purchase::where('tpNo', $tpNo)
+            ->where('hotelId', $hotelId)
+            ->where('isVisible', 1)
+            ->exists();
+
+        if ($exists) {
+            return response()->json([
+                'success' => false,
+                'message' => 'TP No Already Present.',
+                'Hotel_Id' => $hotelId
+            ]);
+        }
+
+        // Load Excel
+        $file = $request->file('excelFile');
+        $spreadsheet = IOFactory::load($file->getPathname());
+        $sheet = $spreadsheet->getActiveSheet();
+        $max = $sheet->getHighestRow();
+
+        $excelData = [];
+        $currentIndex = null;
+
+        for ($r = 2; $r <= $max; $r++) {
+            $rowData = [];
+            for ($col = 'A'; $col <= 'L'; $col++) {
+                $cellValue = $sheet->getCell($col . $r)->getValue();
+                $rowData[] = trim((string) $cellValue);
+            }
+
+            if (!empty($rowData[0])) {
+                // New item row
+                $excelData[] = [
+                    'srNo' => $rowData[0],
+                    'itemName' => $rowData[1] ?? '',
+                    'size' => $rowData[2] ?? '',
+                    'qty' => $rowData[3] ?? '',
+                    'batchNo' => $rowData[6] ?? '',
+                    'Mfg' => $rowData[7] ?? '',
+                    'rate' => $rowData[8] ?? '',
+                    'totalBottle' => $rowData[11] ?? '',
+                    'scmCode' => null,
+                    'isFound' => 'N',
+                ];
+                $currentIndex = count($excelData) - 1;
+            } elseif (
+                $currentIndex !== null &&
+                isset($rowData[1]) &&
+                stripos($rowData[1], 'SCM Code:') === 0
+            ) {
+                $currentCode = trim(substr($rowData[1], 9));
+                $excelData[$currentIndex]['scmCode'] = $currentCode;
+
+                // dd($currentCode);
+
+
+                $match = MyItem::with('GIDetails')
+                    ->whereHas('GIDetails', function ($q) use ($currentCode) {
+                        $q->where('scmCode', $currentCode)
+                            ->where('isVisible', 1);
+                    })
+                    ->where('hotelId', $hotelId)
+                    ->where('isVisible', 1)
+                    ->select('myItemId', 'giDetailId')
+                    ->first();
+                // dd($match);
+
+                if ($match) {
+                    $excelData[$currentIndex]['MyItem_Id'] = $match->myItemId;
+                    $excelData[$currentIndex]['GI_Detail_Id'] = $match->giDetailId;
+                    $excelData[$currentIndex]['Size_Id'] = $match->sizeId;
+                    $excelData[$currentIndex]['isFound'] = 'Y';
+                } else {
+                    // Fallback: search in GlobalItemDetail only
+                    $rowDb = GlobalItemDetail::where('scmCode', $currentCode)->first();
+                    if ($rowDb) {
+                        $excelData[$currentIndex]['search'] = 'Y';
+                        $excelData[$currentIndex]['GI_Detail_Id'] = $rowDb->giDetailId;
+                        $excelData[$currentIndex]['GItem_Id'] = $rowDb->gItemId;
+                    }
+                }
+            }
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Excel processed successfully.',
+            'Hotel_Id' => $hotelId,
+            'data' => $excelData,
+        ]);
+    }
+
+
 }

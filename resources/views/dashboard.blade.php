@@ -84,9 +84,9 @@
                             <hr class="m-1">
                             <x-menu-link permission="page.Bill" route="" label="Bill" />
                             <hr class="m-1">
-                            <x-menu-link permission="page.Bulk TP Uploads" route="" label="Bulk TP Uploads" />
+                            <x-menu-link permission="page.Bulk TP Uploads" route="purchase.bulk" label="Bulk TP Uploads" />
                             <hr class="m-1">
-                            <x-menu-link permission="page.Bulk Sale Uploads" route="" label="Bulk Sale Uploads" />
+                            <x-menu-link permission="page.Bulk Sale Uploads" route="sale.bulk" label="Bulk Sale Uploads" />
                             <hr class="m-1">
                         </ul>
                     </div>
