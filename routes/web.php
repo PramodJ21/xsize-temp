@@ -1,5 +1,7 @@
 <?php
+use App\Http\Controllers\DailySaleController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\UserActivityController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MyItemController;
@@ -184,10 +186,6 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::get('/edit/{id}', [PurchaseController::class, 'edit'])->name('purchase.edit');
         Route::put('/update/{id}', [PurchaseController::class, 'update'])->name('purchase.update');
         Route::post('/delete', [PurchaseController::class, 'delete'])->name('purchase.delete');
-
-        // Route::get('/BulkUpload', [PurchaseController::class, 'bulkp'])->name('purchase.bulk');
-
-
     });
 
     //Sale
@@ -205,7 +203,6 @@ Route::group(['middleware' => 'auth:admin'], function () {
     Route::group(['prefix' => 'Bulk-Upload'], function () {
         Route::get('/Purchase', [PurchaseController::class, 'bulkp'])->name('purchase.bulk');
         Route::get('/Sale', [SaleController::class, 'bulks'])->name('sale.bulk');
-
         Route::post('/processPExcel', [PurchaseController::class, 'processExcel'])->name('purchase.processExcel');
         Route::post('/processSExcel', [SaleController::class, 'processExcel'])->name('sale.processExcel');
         Route::post('/getSaleSample', [SaleController::class, 'getSale'])->name('sale.getSale');
@@ -213,10 +210,29 @@ Route::group(['middleware' => 'auth:admin'], function () {
     });
 
 
-    //reports
+    Route::group(['prefix' => 'supplier'], function () {
+        Route::get('/index', [SupplierController::class, 'index'])->name('supplier');
+        Route::get('/create', [SupplierController::class, 'create'])->name('supplier.create');
+        Route::post('/store', [SupplierController::class, 'store'])->name('supplier.store');
+        Route::get('/edit/{id}', [SupplierController::class, 'edit'])->name('supplier.edit');
+        Route::put('/update/{id}', [SupplierController::class, 'update'])->name('supplier.update');
+        Route::post('/delete', [SupplierController::class, 'delete'])->name('supplier.delete');
+    });
+
+
+
+    //Reports
+
+    // userActivity
     Route::group(['prefix' => 'userActivity'], function () {
         Route::get('/index', [UserActivityController::class, 'index'])->name('userActivity');
         Route::post('/report', [UserActivityController::class, 'report'])->name('userActivity.report');
+    });
+
+    //dailySale
+    Route::group(['prefix' => 'dailySale'], function () {
+        Route::get('/index', [DailySaleController::class, 'index'])->name('dailySale');
+        Route::post('/report', [DailySaleController::class, 'report'])->name('dailySale.report');
     });
 
 
