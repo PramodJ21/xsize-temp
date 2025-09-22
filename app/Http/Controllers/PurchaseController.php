@@ -306,11 +306,6 @@ class PurchaseController extends Controller
     {
         return view('purchase.bulkUpload');
     }
-
-    // public function storebulkp(Request $request)
-    // {
-    //     return view('purchase.bulkUpload');
-    // }
     public function processExcel(Request $request)
     {
 

@@ -204,11 +204,12 @@ Route::group(['middleware' => 'auth:admin'], function () {
     // Bulk TP Upload
     Route::group(['prefix' => 'Bulk-Upload'], function () {
         Route::get('/Purchase', [PurchaseController::class, 'bulkp'])->name('purchase.bulk');
-        Route::get('/Purchase-store', [PurchaseController::class, 'storebulkp'])->name('purchase.storebulk');
         Route::get('/Sale', [SaleController::class, 'bulks'])->name('sale.bulk');
-        Route::get('/Purchase-store', [SaleController::class, 'storebulks'])->name('sale.storebulk');
 
-        Route::post('/processExcel', [PurchaseController::class, 'processExcel'])->name('purchase.processExcel');
+        Route::post('/processPExcel', [PurchaseController::class, 'processExcel'])->name('purchase.processExcel');
+        Route::post('/processSExcel', [SaleController::class, 'processExcel'])->name('sale.processExcel');
+        Route::post('/getSaleSample', [SaleController::class, 'getSale'])->name('sale.getSale');
+
     });
 
 

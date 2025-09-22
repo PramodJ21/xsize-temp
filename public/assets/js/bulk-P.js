@@ -65,7 +65,7 @@ document.getElementById("uploadForm").addEventListener("submit", function (e) {
     const formData = new FormData(this);
     // console.log(FormData);
 
-    fetch("processExcel", {
+    fetch("processPExcel", {
         method: "POST",
         body: formData,
     })
