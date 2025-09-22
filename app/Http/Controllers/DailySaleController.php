@@ -16,36 +16,25 @@ class DailySaleController extends Controller
 
     public function report(Request $request)
     {
-        // dd($request->all());
-app/Http/Controllers/ReportController.php
 
-namespace App\Http\Controllers;
-
-use App\Models\Hotel;
-use App\Models\Sale;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-
-class ReportController extends Controller
-{
-    public function getSalesReport(Request $request)
-    {
         $request->validate([
             'Start_Date' => 'required|date',
-            'End_Date'   => 'required|date|after_or_equal:Start_Date',
+            'End_Date' => 'required|date|after_or_equal:Start_Date',
         ]);
 
-        $hotelId = session('hotelId'); 
-        $userId  = auth()->id();  
+        $hotelId = session('hotelId');
+        $userId = auth()->id();
 
-        $hotel = Hotel::with(['sales' => function ($q) use ($request) {
-            $q->whereBetween('Date', [
-                $request->Start_Date,
-                $request->End_Date
-            ])->where('isVisible', 1);
-        }])->where('isVisible', 1)
-          ->where('Hotel_Id', $hotelId)
-          ->first();
+        $hotel = Hotel::with([
+            'sales' => function ($q) use ($request) {
+                $q->whereBetween('Date', [
+                    $request->Start_Date,
+                    $request->End_Date
+                ])->where('isVisible', 1);
+            }
+        ])->where('isVisible', 1)
+            ->where('Hotel_Id', $hotelId)
+            ->first();
 
         if (!$hotel) {
             return response()->json(['error' => 'Hotel not found'], 404);
@@ -59,18 +48,16 @@ class ReportController extends Controller
             ->groupBy('Date')
             ->get();
 
-        return response()->json([
-            'Hotel' => [
-                'Hotel_Name'    => $hotel->Hotel_Name,
-                'Hotel_Location'=> $hotel->Hotel_Location,
-                'Licence_No'    => $hotel->Licence_No,
-                'Address'       => $hotel->Address,
-                'Type'          => $hotel->Type,
-            ],
-            'Details' => $salesSummary,
-        ]);
-    }
+        // return response()->json([
+        //     'Hotel' => [
+        //         'Hotel_Name' => $hotel->Hotel_Name,
+        //         'Hotel_Location' => $hotel->Hotel_Location,
+        //         'Licence_No' => $hotel->Licence_No,
+        //         'Address' => $hotel->Address,
+        //         'Type' => $hotel->Type,
+        //     ],
+        //     'Details' => $salesSummary,
+        // ]);
         return view('dailySale.report', compact('user', 'activities', 'startDate', 'endDate', 'viewFile', 'hotelName', 'startDateInput', 'endDateInput'));
-
     }
 }
