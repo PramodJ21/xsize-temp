@@ -84,9 +84,9 @@
                             <hr class="m-1">
                             <x-menu-link permission="page.Bill" route="" label="Bill" />
                             <hr class="m-1">
-                            <x-menu-link permission="page.Bulk TP Uploads" route="" label="Bulk TP Uploads" />
+                            <x-menu-link permission="page.Bulk TP Uploads" route="purchase.bulk" label="Bulk TP Uploads" />
                             <hr class="m-1">
-                            <x-menu-link permission="page.Bulk Sale Uploads" route="" label="Bulk Sale Uploads" />
+                            <x-menu-link permission="page.Bulk Sale Uploads" route="sale.bulk" label="Bulk Sale Uploads" />
                             <hr class="m-1">
                         </ul>
                     </div>
@@ -125,7 +125,7 @@
                                     <x-menu-link permission="report.Daily Sale (Bulk Ltr)" route=""
                                         label="Daily Sale (Bulk Ltr)" />
                                     <hr class="m-1">
-                                    <x-menu-link permission="report.Daily Sale" route="" label="Daily Sale" />
+                                    <x-menu-link permission="report.Daily Sale" route="dailySale" label="Daily Sale" />
                                     <hr class="m-1">
                                     <x-menu-link permission="report.Purchase & Sale" route="" label="Purchase & Sale" />
                                     <hr class="m-1">
@@ -167,11 +167,22 @@
                             <hr class="m-1">
                             <x-menu-link permission="" route="changeCompany" label="Change Company" />
                             <hr class="m-1">
+                            {{--
                             <x-menu-link permission="" route="" label="Change Password" />
                             <hr class="m-1">
+                            --}}
                             <x-menu-link permission="" route="userActivity" label="User Activities" />
                             <hr class="m-1">
-                            <x-menu-link permission="" route="" label="Supplier" />
+                            <li class="bg-hover py-2 px-4 d-flex align-items-center justify-content-center dropdown-item">
+                                <a href="{{ route('supplier') }}" class="">
+                                    <div class="w-75 d-inline-block v-middle">
+                                        <h6 class="mb-1 fw-semibold">Supplier</h6>
+                                    </div>
+                                </a>
+                            </li>
+                            {{--
+                            <x-menu-link permission="" route="supplier" label="Supplier" />
+                            --}}
                             <hr class="m-1">
                             <x-menu-link permission="" route="" label="Permit Holder List" />
                             <hr class="m-1">

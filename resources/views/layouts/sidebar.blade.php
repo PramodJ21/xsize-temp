@@ -95,6 +95,7 @@
 
                     </ul>
                 </li>
+                @canAny(['manage roles', 'manage permissions'])
                 <li class="sidebar-item">
                     <a class="sidebar-link has-arrow" href="#" aria-expanded="false">
                         <span>
@@ -103,12 +104,15 @@
                         <span class="hide-menu">Roles & Permissions </span>
                     </a>
                     <ul aria-expanded="false" class="collapse first-level">
-                        <li class="sidebar-item">
-                            <a href="{{ route('roles') }}" class="sidebar-link">
-                                <i class="ti ti-aperture"></i>
-                                <span class="hide-menu">Roles</span>
-                            </a>
-                        </li>
+                        @can('manage roles')
+
+                            <li class="sidebar-item">
+                                <a href="{{ route('roles') }}" class="sidebar-link">
+                                    <i class="ti ti-aperture"></i>
+                                    <span class="hide-menu">Roles</span>
+                                </a>
+                            </li>
+                        @endcan
                         @can('manage permissions')
                             <li class="sidebar-item">
                                 <a href="{{ route('permissions') }}" class="sidebar-link">
@@ -119,6 +123,7 @@
                         @endcan
                     </ul>
                 </li>
+                @endcanAny
                 <!-- ============================= -->
                 <!-- Home -->
                 <!-- ============================= -->
