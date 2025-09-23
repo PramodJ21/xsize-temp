@@ -1,4 +1,5 @@
 <?php
+
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\UserActivityController;
 use Illuminate\Support\Facades\Route;
@@ -12,6 +13,8 @@ use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ChangeCompanyController;
 use App\Http\Controllers\GlobalItemController;
+use App\Http\Controllers\Flr3aController;
+
 use App\Http\Controllers\mgmt\MgmtAdminController;
 use App\Http\Controllers\mgmt\MgmtUserController;
 use App\Http\Controllers\mgmt\QualityController;
@@ -163,7 +166,6 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::get('/edit/{id}', [MyItemController::class, 'edit'])->name('myItem.edit');
         Route::put('/update/{id}', [MyItemController::class, 'update'])->name('myItem.update');
         Route::post('/delete', [MyItemController::class, 'delete'])->name('myItem.delete');
-
     });
 
 
@@ -178,7 +180,6 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::get('/edit/{id}', [PurchaseController::class, 'edit'])->name('purchase.edit');
         Route::put('/update/{id}', [PurchaseController::class, 'update'])->name('purchase.update');
         Route::post('/delete', [PurchaseController::class, 'delete'])->name('purchase.delete');
-
     });
 
     Route::post('/getDryday', [SearchController::class, 'getDryday']);
@@ -195,7 +196,6 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::get('/edit/{id}', [SaleController::class, 'edit'])->name('sale.edit');
         Route::put('/update/{id}', [SaleController::class, 'update'])->name('sale.update');
         Route::post('/delete', [SaleController::class, 'delete'])->name('sale.delete');
-
     });
 
 
@@ -204,16 +204,20 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::post('/report', [UserActivityController::class, 'report'])->name('userActivity.report');
     });
 
+    Route::group(['prefix' => 'flr3a'], function () {
+        Route::get('/index', [Flr3aController::class, 'index'])->name('flr3a.index');
+        Route::post('/tqreport', [Flr3aController::class, 'report'])->name('flr3a.report');
+        Route::post('/tbqreport', [Flr3aController::class, 'report'])->name('newflr3a.report');
+    });
+
+    // Route::get('/flr3a/index', function () {
+    //     return view('flr3a.index');
+    // })->name('flr3a.index');
 
 
-    Route::get('/flr3a/index', function () {
-        return view('flr3a.index');
-    })->name('flr3a.index');
-
-
-    Route::get('/flr3a/report', function () {
-        return view('flr3a.report');
-    })->name('flr3a.report');
+    // Route::get('/flr3a/report', function () {
+    //     return view('flr3a.report');
+    // })->name('flr3a.report');
 
 
 
