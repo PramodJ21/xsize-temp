@@ -32,7 +32,7 @@
         let table2excel = new Table2Excel();
         table2excel.export(
             document.querySelector("#myTable"),
-            "{{ $viewFile ?? 'Report' }}_{{ $hotelName }}_({{ $startDateInput }}|{{ $endDateInput }})"
+            "{{ $viewFile ?? 'Report' }}_{{ $hotelName }}_({{ $startDate }}|{{ $endDate }})"
         );
     });
 </script>

@@ -45,5 +45,14 @@ class Hotel extends Model
         return $query;
     }
 
+     public function Sale()
+    {
+        return $this->belongsTo(Sale::class, 'sId', 'sId');
+    }
+     public function Purchase()
+    {
+        return $this->belongsTo(Purchase::class, 'pId', 'pId');
+    }
+
 
 }

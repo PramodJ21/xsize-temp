@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Hotel;
+use App\Models\Sale;
 use App\Models\User;
 use Auth;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class DailySaleController extends Controller
@@ -13,51 +16,55 @@ class DailySaleController extends Controller
         return view('dailySale.index');
     }
 
-
     public function report(Request $request)
     {
-
         $request->validate([
             'Start_Date' => 'required|date',
             'End_Date' => 'required|date|after_or_equal:Start_Date',
         ]);
 
-        $hotelId = session('hotelId');
-        $userId = auth()->id();
+        $startDate = Carbon::parse($request->Start_Date)->format('Y-m-d');
+        $endDate = Carbon::parse($request->End_Date)->format('Y-m-d');
 
-        $hotel = Hotel::with([
-            'sales' => function ($q) use ($request) {
-                $q->whereBetween('Date', [
-                    $request->Start_Date,
-                    $request->End_Date
-                ])->where('isVisible', 1);
-            }
-        ])->where('isVisible', 1)
-            ->where('Hotel_Id', $hotelId)
+        $hotelId = session('hotelId');
+
+        $hotel = Hotel::where('isVisible', 1)
+            ->where('hotelId', $hotelId)
             ->first();
 
         if (!$hotel) {
             return response()->json(['error' => 'Hotel not found'], 404);
         }
 
-        // ✅ Aggregate sales by Date
-        $salesSummary = Sale::selectRaw('Date, SUM(CAST(Amount as int)) as TotalAmount')
-            ->where('Hotel_Id', $hotelId)
-            ->where('Is_Visible', 'Y')
-            ->whereBetween('Date', [$request->Start_Date, $request->End_Date])
-            ->groupBy('Date')
-            ->get();
+       
+        $salesSummary = Sale::selectRaw('`date`, SUM(CAST(`amount` AS INT)) AS TotalAmount')
+        ->where('hotelId', $hotelId)
+        ->where('isVisible', 1)
+        ->whereBetween('date', [$startDate, $endDate])
+        ->groupBy('date')
+        ->get();
+        
 
-        // return response()->json([
-        //     'Hotel' => [
-        //         'Hotel_Name' => $hotel->Hotel_Name,
-        //         'Hotel_Location' => $hotel->Hotel_Location,
-        //         'Licence_No' => $hotel->Licence_No,
-        //         'Address' => $hotel->Address,
-        //         'Type' => $hotel->Type,
-        //     ],
-        //     'Details' => $salesSummary,
-        // ]);
-        return view('dailySale.report', compact('user', 'activities', 'startDate', 'endDate', 'viewFile', 'hotelName', 'startDateInput', 'endDateInput'));
+        // Prepare variables for view
+        $userName = Auth::user()->name;
+        $hotelName = $hotel->hotelName;
+        $licenceNo = $hotel->licenceNo;
+        $address = $hotel->address;
+        $startDate = $request->Start_Date;
+        $endDate = $request->End_Date;
+        $Details = $salesSummary;
+
+        // dd($Details);
+
+        return view('dailySale.report', compact(
+            'userName',
+            'hotelName',
+            'licenceNo',
+            'address',
+            'startDate',
+            'endDate',
+            'Details'
+        ));
     }
+
 }

@@ -1,8 +1,6 @@
 <?php
-use App\Http\Controllers\DailySaleController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\SupplierController;
-use App\Http\Controllers\UserActivityController;
+
+use App\Http\Controllers\Pur_SaleController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MyItemController;
 use App\Http\Controllers\PurchaseController;
@@ -15,7 +13,9 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ChangeCompanyController;
 use App\Http\Controllers\GlobalItemController;
 use App\Http\Controllers\Flr3aController;
-
+use App\Http\Controllers\DailySaleController;
+use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\UserActivityController;
 use App\Http\Controllers\mgmt\MgmtAdminController;
 use App\Http\Controllers\mgmt\MgmtUserController;
 use App\Http\Controllers\mgmt\QualityController;
@@ -243,6 +243,14 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::post('/report', [DailySaleController::class, 'report'])->name('dailySale.report');
     });
 
+     // purchase & sale
+    Route::group(['prefix' => 'purchase-sale'], function () {
+        Route::get('/index', [Pur_SaleController::class, 'index'])->name('pur-sale');
+        Route::post('/report', [Pur_SaleController::class, 'report'])->name('pur-sale.report');
+    });
+
+
+    
 
 
     // Route::get('/flr3a/index', function () {

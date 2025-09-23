@@ -50,6 +50,17 @@ class GlobalItemDetail extends Model
         return $this->belongsTo(Unit::class, 'sUnitId', 'unitId');
     }
 
+    public function PurchaseDetails()
+    {
+        return $this->hasMany(PurchaseDetail::class, 'giDetailId', 'giDetailId');
+    }
+    
+    public function SaleDetails()
+    {
+        return $this->hasMany(SaleDetail::class, 'giDetailId', 'giDetailId');
+    }
+
+
     public function ModifyBy()
     {
         return $this->belongsTo(User::class, 'modifyBy', 'id')->select('id', 'name');

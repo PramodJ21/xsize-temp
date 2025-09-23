@@ -19,4 +19,13 @@ class StockHelper
         $opStock = $opStockBottle + $opStockPeg;
         return $opStock;
     }
+
+     public static function bottleToAmount($Op_Stock, $Relation, $PurchaseRate)
+    {
+        $OpBottle = floor($Op_Stock);
+        $OpAmountBtl = $OpBottle * $PurchaseRate;
+        $OpPeg = ($Op_Stock - $OpBottle) * 100;
+        $OpAmountPeg = ($OpPeg / $Relation) * $PurchaseRate;
+        return number_format($OpAmountBtl + $OpAmountPeg, 2);
+    }
 }
