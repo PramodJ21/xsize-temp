@@ -229,11 +229,16 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::post('/report', [UserActivityController::class, 'report'])->name('userActivity.report');
     });
 
+    Route::group(['prefix' => 'flr3a'], function () {
+        Route::get('/index', [Flr3aController::class, 'index'])->name('flr3a.index');
+        Route::post('/tqreport', [Flr3aController::class, 'report'])->name('flr3a.report');
+        Route::post('/tbqreport', [Flr3aController::class, 'report'])->name('newflr3a.report');
+    });
 
 
-    Route::get('/flr3a/index', function () {
-        return view('flr3a.index');
-    })->name('flr3a.index');
+    // Route::get('/flr3a/index', function () {
+    //     return view('flr3a.index');
+    // })->name('flr3a.index');
 
 
     // Route::get('/flr3a/report', function () {
