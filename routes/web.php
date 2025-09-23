@@ -1,4 +1,5 @@
 <?php
+use App\Http\Controllers\DailySaleController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\UserActivityController;
@@ -229,11 +230,19 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::post('/report', [UserActivityController::class, 'report'])->name('userActivity.report');
     });
 
+    //flr3a
     Route::group(['prefix' => 'flr3a'], function () {
         Route::get('/index', [Flr3aController::class, 'index'])->name('flr3a.index');
         Route::post('/tqreport', [Flr3aController::class, 'report'])->name('flr3a.report');
         Route::post('/tbqreport', [Flr3aController::class, 'report'])->name('newflr3a.report');
     });
+
+    //dailySale
+    Route::group(['prefix' => 'dailySale'], function () {
+        Route::get('/index', [DailySaleController::class, 'index'])->name('dailySale');
+        Route::post('/report', [DailySaleController::class, 'report'])->name('dailySale.report');
+    });
+
 
 
     // Route::get('/flr3a/index', function () {
