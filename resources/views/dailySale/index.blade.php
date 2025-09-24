@@ -27,9 +27,7 @@
                                             <input type="text" class="form-control date-picker start_date_picker"
                                                 name="Start_Date" id="Start_Date" autocomplete="off"
                                                 value="{{ date('d-M-Y') }}">
-                                            <span class="input-group-text">
-                                                <i class="fas fa-calendar-alt"></i>
-                                            </span>
+                                            <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
                                         </div>
                                     </div>
                                 </div>
@@ -42,9 +40,7 @@
                                             <input type="text" class="form-control date-picker end_date_picker"
                                                 name="End_Date" id="End_Date" autocomplete="off"
                                                 value="{{ date('d-M-Y') }}">
-                                            <span class="input-group-text">
-                                                <i class="fas fa-calendar-alt"></i>
-                                            </span>
+                                            <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
                                         </div>
                                     </div>
                                 </div>
@@ -72,37 +68,36 @@
 
     <script>
         $(document).ready(function () {
-            // Initialize Start Date
-            $('.start_date_picker').datepicker({
+            $('.date-picker').datepicker({
                 format: "dd-M-yyyy",
                 autoclose: true,
                 todayHighlight: true,
                 endDate: "today",
-            }).on('changeDate', function (selected) {
-                var startDate = selected.date;
-                $('.end_date_picker').datepicker('setStartDate', startDate);
-                var endDate = $('.end_date_picker').datepicker('getDate');
-                if (endDate && endDate < startDate) {
-                    $('.end_date_picker').datepicker('setDate', startDate);
-                }
+                 orientation: "bottom" 
             });
-            $('.end_date_picker').datepicker({
-                format: "dd-M-yyyy",
-                autoclose: true,
-                todayHighlight: true,
-                endDate: "today",
-            }).on('changeDate', function (selected) {
-                var endDate = selected.date;
+            $('.start_date_picker').each(function () {
+                $(this).datepicker('update', $(this).val());
+            });
+            $('.end_date_picker').each(function () {
+                $(this).datepicker('update', $(this).val());
+            });
+            $('.start_date_picker').on('changeDate', function (e) {
+                var startDate = e.date;
+                $('.end_date_picker').datepicker('setStartDate', startDate);
+                $('.end_date_picker').datepicker('update', startDate);
+            });
+
+            $('.end_date_picker').on('changeDate', function (e) {
+                var endDate = e.date;
                 $('.start_date_picker').datepicker('setEndDate', endDate);
             });
+
             var startDate = $('.start_date_picker').datepicker('getDate');
             if (startDate) {
                 $('.end_date_picker').datepicker('setStartDate', startDate);
-            }
-            var endDate = $('.end_date_picker').datepicker('getDate');
-            if (endDate) {
-                $('.start_date_picker').datepicker('setEndDate', endDate);
+                $('.end_date_picker').datepicker('update', startDate);
             }
         });
+
     </script>
 @endsection

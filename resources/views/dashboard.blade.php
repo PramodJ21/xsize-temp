@@ -127,7 +127,7 @@
                                     <hr class="m-1">
                                     <x-menu-link permission="report.Daily Sale" route="dailySale" label="Daily Sale" />
                                     <hr class="m-1">
-                                    <x-menu-link permission="report.Purchase & Sale" route="" label="Purchase & Sale" />
+                                    <x-menu-link permission="report.Purchase & Sale" route="pur-sale" label="Purchase & Sale" />
                                     <hr class="m-1">
                                     <x-menu-link permission="report.Country Liquor (Brand)" route=""
                                         label="Country Liquor (Brand)" />
