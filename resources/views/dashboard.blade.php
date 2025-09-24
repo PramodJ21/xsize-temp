@@ -112,9 +112,9 @@
                                     <hr class="m-1">
                                     <x-menu-link permission="report.FLR-6" route="" label="FLR - 6" />
                                     <hr class="m-1">
-                                    <x-menu-link permission="report.TP Analysis" route="" label="TP Analysis" />
+                                    <x-menu-link permission="report.TP Analysis" route="tpAnalysis" label="TP Analysis" />
                                     <hr class="m-1">
-                                    <x-menu-link permission="report.Retail Sale (Bulk Ltr)" route=""
+                                    <x-menu-link permission="report.Retail Sale (Bulk Ltr)" route="retailSale"
                                         label="Retail Sale (Bulk Ltr)" />
                                     <hr class="m-1">
 
@@ -122,12 +122,13 @@
                             </div>
                             <div class="col-lg-6">
                                 <ul>
-                                    <x-menu-link permission="report.Daily Sale (Bulk Ltr)" route=""
+                                    <x-menu-link permission="report.Daily Sale (Bulk Ltr)" route="dailySaleBLR"
                                         label="Daily Sale (Bulk Ltr)" />
                                     <hr class="m-1">
                                     <x-menu-link permission="report.Daily Sale" route="dailySale" label="Daily Sale" />
                                     <hr class="m-1">
-                                    <x-menu-link permission="report.Purchase & Sale" route="pur-sale" label="Purchase & Sale" />
+                                    <x-menu-link permission="report.Purchase & Sale" route="pur-sale"
+                                        label="Purchase & Sale" />
                                     <hr class="m-1">
                                     <x-menu-link permission="report.Country Liquor (Brand)" route=""
                                         label="Country Liquor (Brand)" />

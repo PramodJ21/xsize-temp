@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Pur_SaleController;
+use App\Http\Controllers\RetailSaleController;
+use App\Http\Controllers\TPAnalysisController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MyItemController;
 use App\Http\Controllers\PurchaseController;
@@ -243,14 +245,34 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::post('/report', [DailySaleController::class, 'report'])->name('dailySale.report');
     });
 
-     // purchase & sale
+    //purchase & sale
     Route::group(['prefix' => 'purchase-sale'], function () {
         Route::get('/index', [Pur_SaleController::class, 'index'])->name('pur-sale');
         Route::post('/report', [Pur_SaleController::class, 'report'])->name('pur-sale.report');
     });
 
+    //Retail Sale
+    Route::group(['prefix' => 'retailSale'], function () {
+        Route::get('/index', [RetailSaleController::class, 'index'])->name('retailSale');
+        Route::post('/report', [RetailSaleController::class, 'report'])->name('retailSale.report');
+    });
 
-    
+
+    //Daily Sale (Bulk Ltr)
+    Route::group(['prefix' => 'dailySaleBLR'], function () {
+        Route::get('/index', [DailySaleController::class, 'indexBLR'])->name('dailySaleBLR');
+        Route::post('/report', [DailySaleController::class, 'reportBLR'])->name('dailySale.reportBLR');
+    });
+
+    //TP Analysis
+    Route::group(['prefix' => 'TPAnalysis'], function () {
+        Route::get('/index', [TPAnalysisController::class, 'index'])->name('tpAnalysis');
+        Route::post('/report', [TPAnalysisController::class, 'report'])->name('tpAnalysis.report');
+    });
+
+
+
+
 
 
     // Route::get('/flr3a/index', function () {

@@ -20,7 +20,7 @@ class StockHelper
         return $opStock;
     }
 
-     public static function bottleToAmount($Op_Stock, $Relation, $PurchaseRate)
+    public static function bottleToAmount($Op_Stock, $Relation, $PurchaseRate)
     {
         $OpBottle = floor($Op_Stock);
         $OpAmountBtl = $OpBottle * $PurchaseRate;
@@ -28,4 +28,24 @@ class StockHelper
         $OpAmountPeg = ($OpPeg / $Relation) * $PurchaseRate;
         return number_format($OpAmountBtl + $OpAmountPeg, 2);
     }
+
+    public static function toLiters($qty, $ml, $relation, $typeId)
+    {
+        if ($relation == 1) {
+            return $qty * $ml;
+        } else {
+            $bottle = floor($qty);
+            $peg = ($qty - $bottle) * 100;
+
+            if ($typeId == 3) {
+                return ($bottle * $ml) + ($peg * 30);
+            } else {
+                return ($bottle * $ml) + ($peg * 150);
+            }
+        }
+    }
+
+
+
+
 }

@@ -38,7 +38,7 @@ class Purchase extends Model
 
     public function PDetails()
     {
-        return $this->belongsTo(PurchaseDetail::class, 'pId', 'pId');
+        return $this->hasMany(PurchaseDetail::class, 'pId', 'pId');
     }
 
     public function GItem()
