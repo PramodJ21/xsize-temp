@@ -55,6 +55,16 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        $rathod = User::firstOrCreate(
+            ['email' => 'rathod@xsize.com'],
+            [
+                'name' => 'rathod',
+                'password' => Hash::make('1234'),
+                'userType' => 'user',
+                'parent_id' => $admin->id,
+            ]
+        );
+
         // 2. Create Roles
         $superAdminRole = Role::firstOrCreate([
             'name' => 'superAdmin',
@@ -128,6 +138,11 @@ class DatabaseSeeder extends Seeder
                 'role_id' => $userRole->id,
                 'model_type' => 'App\Models\Admin',
                 'model_id' => $user->id,
+            ],
+            [
+                'role_id' => $userRole->id,
+                'model_type' => 'App\Models\Admin',
+                'model_id' => $rathod->id,
             ]
         ]);
 

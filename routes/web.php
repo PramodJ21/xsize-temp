@@ -233,7 +233,7 @@ Route::group(['middleware' => 'auth:admin'], function () {
     //flr3a
     Route::group(['prefix' => 'flr3a'], function () {
         Route::get('/index', [Flr3aController::class, 'index'])->name('flr3a.index');
-        Route::post('/tqreport', [Flr3aController::class, 'report'])->name('flr3a.report');
+        Route::post('/report', [Flr3aController::class, 'report'])->name('flr3a.report');
         Route::post('/tbqreport', [Flr3aController::class, 'report'])->name('newflr3a.report');
     });
 
