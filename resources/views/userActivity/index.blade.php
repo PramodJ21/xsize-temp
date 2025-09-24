@@ -82,45 +82,35 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
 
     <script>
-        $(document).ready(function () {
-            // Initialize start date picker
-            $('.start_date_picker').datepicker({
+         $(document).ready(function () {
+            $('.date-picker').datepicker({
                 format: "dd-M-yyyy",
                 autoclose: true,
                 todayHighlight: true,
                 endDate: "today",
-                orientation: "bottom" 
-            }).on('changeDate', function (selected) {
-                var startDate = new Date(selected.date.valueOf());
-
-                // Set end date to same as start date
-                $('.end_date_picker').datepicker('setDate', startDate);
-
-                // Set start date constraint for end date picker
+                 orientation: "bottom" 
+            });
+            $('.start_date_picker').each(function () {
+                $(this).datepicker('update', $(this).val());
+            });
+            $('.end_date_picker').each(function () {
+                $(this).datepicker('update', $(this).val());
+            });
+            $('.start_date_picker').on('changeDate', function (e) {
+                var startDate = e.date;
                 $('.end_date_picker').datepicker('setStartDate', startDate);
+                $('.end_date_picker').datepicker('update', startDate);
             });
 
-            // Initialize end date picker
-            $('.end_date_picker').datepicker({
-                format: "dd-M-yyyy",
-                autoclose: true,
-                todayHighlight: true,
-                endDate: "today",
-                orientation: "bottom" 
-            }).on('changeDate', function (selected) {
-                var endDate = new Date(selected.date.valueOf());
+            $('.end_date_picker').on('changeDate', function (e) {
+                var endDate = e.date;
                 $('.start_date_picker').datepicker('setEndDate', endDate);
             });
 
-            // Set initial constraints
             var startDate = $('.start_date_picker').datepicker('getDate');
             if (startDate) {
                 $('.end_date_picker').datepicker('setStartDate', startDate);
-            }
-
-            var endDate = $('.end_date_picker').datepicker('getDate');
-            if (endDate) {
-                $('.start_date_picker').datepicker('setEndDate', endDate);
+                $('.end_date_picker').datepicker('update', startDate);
             }
         });
     </script>
