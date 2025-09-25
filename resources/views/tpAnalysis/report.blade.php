@@ -47,6 +47,7 @@
                         $allSpirit_Indian_Sizes = $response["Spirit_Indian_Sizes"] ?? [];
                         $allWine_Imported_Sizes = $response["Wine_Imported_Sizes"] ?? [];
                         $allWine_Indian_Sizes = $response["Wine_Indian_Sizes"] ?? [];
+
                         $allFermented_Imported_Sizes = $response["Fermented_Imported_Sizes"] ?? [];
                         $allFermented_Indian_Sizes = $response["Fermented_Indian_Sizes"] ?? [];
                         $allMild_Imported_Sizes = $response["Mild_Imported_Sizes"] ?? [];
@@ -111,6 +112,7 @@
                             <th class="bc-black">{{ $size['sizeName'] }}</th>
                         @endforeach
                         @foreach($allWine_Indian_Sizes as $size)
+
                             <th class="bc-black">{{ $size['sizeName'] }}</th>
                         @endforeach
                         @foreach($allFermented_Imported_Sizes as $size)
@@ -139,6 +141,7 @@
                                     'Spirit_Imported_Purchase' => $allSpirit_Imported_Sizes,
                                     'Spirit_Indian_Purchase' => $allSpirit_Indian_Sizes,
                                     'Wine_Imported_Purchase' => $allWine_Imported_Sizes,
+
                                     'Wine_Indian_Purchase' => $allWine_Indian_Sizes,
                                     'Fermented_Imported_Purchase' => $allFermented_Imported_Sizes,
                                     'Fermented_Indian_Purchase' => $allFermented_Indian_Sizes,
@@ -150,11 +153,12 @@
                             @foreach($allTypes as $typeKey => $sizes)
                                 @foreach($sizes as $index => $size)
                                     @php
-                                        $value = $purchase[$typeKey][$index]['Total_Purchase_Bottle'] ?? 0;
+                                        $value = $purchase[$typeKey]['Total_Purchase_Bottle'] ?? 0;
                                     @endphp
                                     <td>{{ $value }}</td>
                                 @endforeach
                             @endforeach
+
                         </tr>
                     @endforeach
 

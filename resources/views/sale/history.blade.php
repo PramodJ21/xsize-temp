@@ -200,7 +200,7 @@
                                     {{ number_format($sdata->SaleQty, 2)}}
                                 </td>
                                 <td align='center'>
-                                    {{ number_format($sdata->SaleQty + $sdata->SaleQty, 2)}}
+                                    {{ number_format($sdata->FreeQty + $sdata->SaleQty, 2)}}
                                 </td>
                             </tr>
                         @endforeach

@@ -17,6 +17,15 @@
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @yield('reportCss')
+    <style>
+        .btn-group-xs>.btn,
+        .btn-xs {
+            padding: 1px 5px;
+            font-size: 12px;
+            line-height: 1.5;
+            border-radius: 3px;
+        }
+    </style>
 </head>
 
 <body>

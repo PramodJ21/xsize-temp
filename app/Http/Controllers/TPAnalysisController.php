@@ -36,6 +36,7 @@ class TPAnalysisController extends Controller
         if (!$hotel) {
             return response()->json(['error' => 'Hotel not found'], 404);
         }
+
         $userName = Auth::user()->name;
         $hotelName = $hotel->hotelName;
         $licenceNo = $hotel->licenceNo;
@@ -64,23 +65,26 @@ class TPAnalysisController extends Controller
             ["Mild_Indian_Sizes", 4, 1, "Mild_Indian_Purchase"]
         ];
 
+        $purchases = Purchase::with(['PDetails.GIDetails.GlobalItem'])
+            ->where('hotelId', $hotelId)
+            ->whereBetween('tpDate', [$startDate->format('y-m-d'), $endDate->format('y-m-d')])
+            ->where('isVisible', 1)
+            ->get();
+
+        $purchasesByDate = $purchases->groupBy('tpDate');
+        $allSizes = GlobalItemDetail::with('Size', 'GlobalItem')
+            ->whereHas('MyItems', fn($q) => $q->where('hotelId', $hotelId))
+            ->where('isVisible', 1)
+            ->get()
+            ->groupBy(fn($gid) => $gid->GlobalItem->typeId . '_' . $gid->GlobalItem->qualityId);
+
         $k = 1;
 
-        while ($startDate->lte($endDate)) {
-
-            // Get purchases for this hotel & date having required typeIds
-            $purchases = Purchase::with(['PDetails.GIDetails.GlobalItem'])
-                ->where('hotelId', $hotelId)
-                ->where('tpDate', $startDate)
-                ->where('isVisible', 1)
-                ->whereHas('PDetails.GIDetails.GlobalItem', fn($q) => $q->whereIn('typeId', [1, 2, 3, 4]))
-                ->get();
-
-            foreach ($purchases as $purchase) {
-
+        foreach ($purchasesByDate as $date => $dailyPurchases) {
+            foreach ($dailyPurchases as $purchase) {
                 $details = [
                     "TP_No" => $purchase->tpNo,
-                    "Start_Date" => $startDate->format('Y-m-d'),
+                    "Start_Date" => Carbon::parse($date)->format('Y-m-d'),
                     "Spirit_Imported_Purchase" => [],
                     "Spirit_Indian_Purchase" => [],
                     "Wine_Imported_Purchase" => [],
@@ -92,20 +96,13 @@ class TPAnalysisController extends Controller
                 ];
 
                 foreach ($myMultiArray as [$responseKey, $typeId, $qualityId, $purchaseKey]) {
-
-                    // Get sizes for this type & quality in hotel
-                    $sizesQuery = GlobalItemDetail::with('Size')
-                        ->whereHas('GlobalItem', fn($q) => $q->where('typeId', $typeId)->where('qualityId', $qualityId))
-                        ->whereHas('MyItems', fn($q) => $q->where('hotelId', $hotelId))
-                        ->where('isVisible', 1)
-                        ->get()
-                        ->sortByDesc(fn($gid) => (int) rtrim($gid->Size->sizeML, 'ml'));
+                    $sizesQuery = $allSizes[$typeId . '_' . $qualityId] ?? collect();
 
                     $sizesAdded = [];
+                    $totalPurchaseBottleSum = 0;
 
                     foreach ($sizesQuery as $gid) {
-
-                        // Add size info once
+                        // Add size info only once (first iteration)
                         if (!in_array($gid->sizeId, $sizesAdded)) {
                             if ($k == 1) {
                                 $response[$responseKey][] = [
@@ -116,58 +113,25 @@ class TPAnalysisController extends Controller
                             $sizesAdded[] = $gid->sizeId;
                         }
 
-                        // Filter purchase details already loaded for this purchase
-                        // $purchaseDetails = $purchase->PDetails
-                        //     ->filter(fn($d) => $d->giDetailId == $gid->giDetailId);
-
-                        // $totalPurchasePeg = $purchaseDetails
-                        //     ->sum(fn($d) => StockHelper::bottleToPeg($d->qty, $gid->relation));
-
-                        // $totalPurchaseBottle = str_replace(',', '', StockHelper::pegToBottle($totalPurchasePeg, $gid->relation));
-
-                        // $details[$purchaseKey][] = [
-                        //     "Total_Purchase_Bottle" => $totalPurchaseBottle
-                        // ];
-
-
                         $purchaseDetails = $purchase->PDetails
                             ->filter(fn($d) => $d->giDetailId == $gid->giDetailId);
-
                         $totalPurchasePeg = 0;
-
                         foreach ($purchaseDetails as $d) {
-                            // Debug qty and relation
-                            \Log::info("PurchaseDetail pdId={$d->pdId}, giDetailId={$d->giDetailId}, qty={$d->qty}, relation={$gid->relation}");
-
                             $totalPurchasePeg += StockHelper::bottleToPeg($d->qty, $gid->relation);
                         }
-
                         $totalPurchaseBottle = str_replace(',', '', StockHelper::pegToBottle($totalPurchasePeg, $gid->relation));
-
-                        // Debug total
-                        \Log::info("TP_No={$purchase->tpNo}, gidDetailId={$gid->giDetailId}, totalPurchasePeg={$totalPurchasePeg}, totalPurchaseBottle={$totalPurchaseBottle}");
-
-                        $details[$purchaseKey][] = [
-                            "Total_Purchase_Bottle" => $totalPurchaseBottle
-                        ];
-
+                        $totalPurchaseBottleSum += (float) $totalPurchaseBottle;
                     }
+
+                    $details[$purchaseKey] = [
+                        "Total_Purchase_Bottle" => $totalPurchaseBottleSum
+                    ];
                 }
 
                 $k = 0;
                 $response["Details"][] = $details;
             }
-
-            $startDate->addDay();
         }
-
-
-        $data = $response['Details'] ?? [];
-
-        // dd(
-        //     $data
-        // );
-
         return view('tpAnalysis.report', compact(
             'userName',
             'hotelName',
@@ -178,5 +142,6 @@ class TPAnalysisController extends Controller
             'response'
         ));
     }
+
 }
 
