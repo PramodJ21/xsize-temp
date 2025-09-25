@@ -19,38 +19,36 @@ class Flr3aController extends Controller
         return view('flr3a.index');
     }
 
-    
     public function report(Request $request)
     {
-
-        // dd($request->all());
         $request->validate([
             'Start_Date' => 'required|string',
             'End_Date' => 'required|string',
         ]);
 
         $hotelId = session('hotelId');
-        $startDateInput = $request->input('Start_Date');
-        $endDateInput = $request->input('End_Date');
+        $startDate = $request->input('Start_Date');
+        $endDate = $request->input('End_Date');
 
-        $startDate = date('Y-m-d', strtotime($startDateInput));
-        $endDate = date('Y-m-d', strtotime($endDateInput));
+        if (!$hotelId) {
+            return redirect()->back()->with('error', 'Hotel ID not found in session.');
+        }
 
-        $hotel = Hotel::find($hotelId);
-        $myItems = MyItem::where('hotelId', $hotelId)->with('globalItemDetail')->get();
+        // Get items with relationships
+        $myItems = MyItem::select(['hotelId', 'gItemId', 'giDetailId', 'initialStock'])
+        ->with([
+            'GItem:gItemId,gitemName,typeId,qualityId',
+            'GIDetails:giDetailId,sizeId,relation'
+        ])
+        ->where('hotelId', $hotelId)
+        ->where('isVisible', 1)
+        ->where('isActive', 1)
+        ->get();
 
-        dd($myItems);
-        $purchases = Purchase::where('hotelId', $hotelId)
-            ->whereBetween('billDate', [$startDate, $endDate])
-            ->with('purchaseDetails')
-            ->get();
-        $sales = Sale::where('hotelId', $hotelId)
-            ->whereBetween('billDate', [$startDate, $endDate])
-            ->with('saleDetails')
-            ->get();
-        
 
-        
+        dd($myItems->toArray());
+
+        // Return view with data
+        return view('flr3a.report', compact('myItems', 'startDate', 'endDate'));
     }
-    
 }
