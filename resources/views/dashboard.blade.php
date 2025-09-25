@@ -106,7 +106,7 @@
                                     <hr class="m-1">
                                     <x-menu-link permission="report.FLR-3 (Chatai)" route="" label="FLR - 3 (Chatai)" />
                                     <hr class="m-1">
-                                    <x-menu-link permission="report.FLR-4" route="" label="FLR - 4" />
+                                    <x-menu-link permission="report.FLR-4" route="flr4" label="FLR - 4" />
                                     <hr class="m-1">
                                     <x-menu-link permission="report.FLR-5" route="" label="FLR - 5" />
                                     <hr class="m-1">

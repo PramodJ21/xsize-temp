@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\FLR4Controller;
 use App\Http\Controllers\Pur_SaleController;
 use App\Http\Controllers\RetailSaleController;
 use App\Http\Controllers\TPAnalysisController;
@@ -257,7 +258,6 @@ Route::group(['middleware' => 'auth:admin'], function () {
         Route::post('/report', [RetailSaleController::class, 'report'])->name('retailSale.report');
     });
 
-
     //Daily Sale (Bulk Ltr)
     Route::group(['prefix' => 'dailySaleBLR'], function () {
         Route::get('/index', [DailySaleController::class, 'indexBLR'])->name('dailySaleBLR');
@@ -268,6 +268,12 @@ Route::group(['middleware' => 'auth:admin'], function () {
     Route::group(['prefix' => 'TPAnalysis'], function () {
         Route::get('/index', [TPAnalysisController::class, 'index'])->name('tpAnalysis');
         Route::post('/report', [TPAnalysisController::class, 'report'])->name('tpAnalysis.report');
+    });
+
+    //FLR 4
+    Route::group(['prefix' => 'flr-4'], function () {
+        Route::get('/index', [FLR4Controller::class, 'index'])->name('flr4');
+        Route::post('/report', [FLR4Controller::class, 'report'])->name('flr4.report');
     });
 
 
