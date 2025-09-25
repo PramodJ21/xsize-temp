@@ -33,6 +33,7 @@ $(document).ready(function () {
                         const size = item.extra;
                         const pieces = item.extra.split(":");
                         const sid = parseFloat(pieces[0]); //sizeId
+                        console.log(pieces);
 
                         const batch = item.Batch;
                         const mfg = item.Mfg;
@@ -53,8 +54,9 @@ $(document).ready(function () {
                                  pieces[1] +
                                  " (" +
                                  pieces[2] +
-                                 ") Rs. " +
-                                 pieces[3]
+                                 ") " +
+                                 pieces[3] +
+                                 " ml"
                              }</td>
                              <td class="text-nowrap" align='center'>${batch}</td>
                              <td class="text-nowrap" align='center'>${mfg}</td>
@@ -147,7 +149,7 @@ $(document).on("focus", ".autocomplete", function (e) {
                 for (i = 0; i < pieces.length; i++) {
                     let brkpcs = pieces[i].split(":");
                     let txt =
-                        brkpcs[1] + " (" + brkpcs[2] + ") Rs. " + brkpcs[3];
+                        brkpcs[1] + " (" + brkpcs[2] + ") " + brkpcs[3] + " ml";
                     //selectObj.options[j] = new Option(txt, pieces[i]);
                     //j += 1;
                     $("#m_size").append(
@@ -359,7 +361,7 @@ function addItem() {
        <td align='center'>${rowCount + 1}</td>
        <td>${name}</td>
        <td class="text-nowrap">${
-           pcs[1] + " (" + pcs[2] + ") Rs. " + pcs[3]
+           pcs[1] + " (" + pcs[2] + ") " + pcs[3] + " ml"
        }</td>
        <td align='center'>${batch}</td>
        <td align='center'>${mfg}</td>
@@ -482,7 +484,7 @@ function modifyItem() {
     $(x).find("td:eq(1)").html(name);
     $(x)
         .find("td:eq(2)")
-        .html(pcs[1] + " (" + pcs[2] + ") Rs. " + pcs[3]);
+        .html(pcs[1] + " (" + pcs[2] + ") " + pcs[3]) + " ml";
     $(x).find("td:eq(3)").html(batch);
     $(x).find("td:eq(4)").html(mfg);
     $(x).find("td:eq(5)").html(rate.toFixed(2));
@@ -641,7 +643,7 @@ function setRate() {
         $("#m_size option").each(function (index, obj) {
             let obj_value = obj.value;
             let pcs = obj_value.split(":");
-            let obj_desc = pcs[1] + " (" + pcs[2] + ") Rs. " + pcs[3];
+            let obj_desc = pcs[1] + " (" + pcs[2] + ") " + pcs[3] + " ml";
             // let gru = parseFloat(pcs[6]);
             let relation = parseFloat(pcs[6]);
             let gdid = parseFloat(pcs[8]);

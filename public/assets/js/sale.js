@@ -40,6 +40,8 @@ $(document).ready(function () {
                         let sqty = parseFloat(pieces[11]) || 0;
                         let gid = parseInt(pieces[9]);
 
+                        // console.log(pieces);
+
                         // console.log(fqty, sqty, gid);
 
                         const total_qty = fqty + sqty;
@@ -49,9 +51,9 @@ $(document).ready(function () {
                           <tr onClick='fillValue(this);'>
                               <td align='center'>${rowCount + 1}</td>
                               <td>${name}</td>
-                              <td align='center'>${pieces[1]} (${
+                              <td align='center'>${pieces[1]} (${pieces[2]}) ${
                             pieces[3]
-                        }) Rs. ${pieces[5]}</td>
+                        } ml</td>
                               <td align='right'>${rate.toFixed(2)}</td>
                               <td align='right'>${fqty.toFixed(2)}</td>
                               <td align='right'>${sqty.toFixed(2)}</td>
@@ -252,7 +254,7 @@ $(document).on("focus", ".autocomplete", function (e) {
                 for (i = 0; i < pieces.length; i++) {
                     let brkpcs = pieces[i].split(":");
                     let txt =
-                        brkpcs[1] + " (" + brkpcs[3] + ") Rs. " + brkpcs[5];
+                        brkpcs[1] + " (" + brkpcs[2] + ") " + brkpcs[3] + " ml";
                     // console.log(brkpcs);
 
                     if (brkpcs[8] > 0) {
@@ -421,7 +423,7 @@ function addItem() {
       <tr onClick='fillValue(this);'>
        <td align='center'>${rowCount + 1}</td>
        <td>${name}</td>
-       <td>${pieces[1] + " (" + pieces[3] + ") Rs. " + pieces[5]}</td>
+       <td>${pieces[1] + " (" + pieces[2] + ") " + pieces[5]}+ " ml"</td>
        <td align='right'>${rate.toFixed(2)}</td>
        <td align='right'>${fqty.toFixed(2)}</td>
        <td align='right'>${sqty.toFixed(2)}</td>
@@ -526,7 +528,9 @@ function fillValue(row) {
             }
         });
     }
-    cstock = bottle2bNp(giu / gru, cstock);
+    // console.log(giu, gru, cstock);
+
+    // cstock = bottle2bNp(giu / gru, cstock); //relation / qty , stock
     //$('#m_row').val(row);
     // console.log(sid);
     // console.log(gid);
@@ -539,7 +543,7 @@ function fillValue(row) {
     $("#m_rate").val(rate);
     $("#m_fqty").val(fqty);
     $("#m_sqty").val(sqty);
-    $("#m_stock").val(cstock);
+    $("#m_stock").val(cstock); //
     $("#m_cstock").val(cstock);
     $("#m_runit").val(runit);
     $("#m_iunit").val(iunit);
@@ -599,9 +603,9 @@ function modifyItem() {
         $("#m_sqty").focus();
         return;
     }
-    // console.log(this, typeName, sizeName, gru);
+    // console.log(this, typeName, sizeName, giu);
 
-    checkQty(sqtyInput[0], typeName, sizeName, gru);
+    checkQty(sqtyInput[0], typeName, sizeName, giu);
     let setsqty = parseFloat(sqtyInput.val());
     // let sizeNumber = sizeName.match(/\d+/)[0];
     // // let sizeNumber = sizeName.match(/\d+/);
@@ -641,11 +645,11 @@ function modifyItem() {
     // console.log(sizeNumber, typeName, sqty, giu, setsqty);
     // console.log(setsqty);
 
-    // if (isNaN(setsqty) || setsqty < 0) {
-    //   alert("Invalid Sale Qty...!!!3");
-    //   $("#m_sqty").focus();
-    //   return;
-    // }
+    if (isNaN(setsqty) || setsqty < 0) {
+        alert("Invalid Sale Qty...!!!3");
+        $("#m_sqty").focus();
+        return;
+    }
     add = fqty + setsqty;
 
     // console.log(setsqty);
@@ -665,7 +669,7 @@ function modifyItem() {
     $(x).find("td:eq(1)").html(name);
     $(x)
         .find("td:eq(2)")
-        .html(pieces[1] + " (" + pieces[3] + ") Rs. " + pieces[5]);
+        .html(pieces[1] + " (" + pieces[2] + ") " + pieces[5] + " ml");
     $(x).find("td:eq(3)").html(rate.toFixed(2));
     $(x).find("td:eq(4)").html(fqty.toFixed(2));
     $(x).find("td:eq(5)").html(setsqty);
@@ -886,7 +890,7 @@ function setRate() {
         $("#m_size option").each(function (index, obj) {
             let obj_value = obj.value;
             let pcs = obj_value.split(":");
-            let obj_desc = pcs[1] + " (" + pcs[3] + ") Rs. " + pcs[5];
+            let obj_desc = pcs[1] + " (" + pcs[2] + ") " + pcs[5] + " ml";
             let gru = parseFloat(pcs[6]);
             let giu = parseFloat(pcs[7]);
             let curstock = parseFloat(pcs[8]);
@@ -949,7 +953,6 @@ function setRate() {
 function modifyValue(value, relationValue) {
     let intValue = Math.floor(value);
     let decimalValue = Math.round((value - intValue) * 100);
-    // console.log(relationValue);
     let divisibleValue = Math.floor(decimalValue / relationValue);
     let beforeDecimal = intValue + divisibleValue;
     let afterDecimal = (decimalValue - divisibleValue * relationValue) / 100;
@@ -1005,7 +1008,7 @@ function checkQty(element, typename, sizeName, relationId) {
 
 $('input[id^="m_sqty"]').on("blur", function (event) {
     let typename = $("#typeName").val();
-    let relationId = $("#m_gru").val();
+    let relationId = $("#m_giu").val();
     let sizeName = $("#sizeName").val();
     checkQty(this, typename, sizeName, relationId);
 });

@@ -166,7 +166,16 @@
                             <hr class="m-1">
                             <x-menu-link permission="page.My Item List" route="myItem" label="My Item List" />
                             <hr class="m-1">
+                            <li class="bg-hover py-2 px-4 d-flex align-items-center justify-content-center dropdown-item">
+                                <a href="{{ route('changeCompany') }}" class="">
+                                    <div class="w-75 d-inline-block v-middle">
+                                        <h6 class="mb-1 fw-semibold">Change Company</h6>
+                                    </div>
+                                </a>
+                            </li>
+                            {{--
                             <x-menu-link permission="" route="changeCompany" label="Change Company" />
+                            --}}
                             <hr class="m-1">
                             {{--
                             <x-menu-link permission="" route="" label="Change Password" />
